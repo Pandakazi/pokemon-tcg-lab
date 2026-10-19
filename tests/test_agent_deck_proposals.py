@@ -48,7 +48,7 @@ def service(stores,proposal=None,premises=(),text='I would keep the concept and 
     def handle(req):
         body=json.loads(req.content);calls.append(body)
         assert body['provider']=={'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0,'request':0}}
-        assert body['max_tokens']==4096 and 'authorization' not in req.headers
+        assert body['max_tokens']==8192 and 'authorization' not in req.headers
         if hook:hook()
         value=dict(version='pokelab-conversation-answer-v1',paragraphs=[dict(text=text)],proposal=proposal,premises=list(premises))
         return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(value)},'finish_reason':'stop'}]})

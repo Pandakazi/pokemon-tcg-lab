@@ -1,0 +1,759 @@
+{
+  "provenance": "Read-only local TCGdex catalog snapshot; exact existing gameplay IDs and printing legality. Relationship oracle separately annotated from text; no external rules-expert certification.",
+  "records": [
+    {
+      "card": {
+        "category": "Pokemon",
+        "id": "me01-025",
+        "illustrator": "GIDORA",
+        "image": "https://assets.tcgdex.net/en/me/me01/025",
+        "localId": "025",
+        "name": "Volcanion",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 132,
+            "total": 188
+          },
+          "id": "me01",
+          "logo": "https://assets.tcgdex.net/en/me/me01/logo",
+          "name": "Mega Evolution",
+          "symbol": "https://assets.tcgdex.net/univ/me/me01/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 851096,
+              "tcgplayer": 654364
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 851096,
+                "avg": 0.02,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.02,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.06,
+                "avg7-holo": 0.09,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.909Z",
+                "normal": {
+                  "productId": 654364,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 999,
+                  "marketPrice": 0.06,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 654364,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.27,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.15
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 851096,
+              "tcgplayer": 654364
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 851096,
+                "avg": 0.02,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.02,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.06,
+                "avg7-holo": 0.09,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.909Z",
+                "normal": {
+                  "productId": 654364,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 999,
+                  "marketPrice": 0.06,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 654364,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.27,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.15
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          721
+        ],
+        "hp": 130,
+        "types": [
+          "Fire"
+        ],
+        "stage": "Basic",
+        "attacks": [
+          {
+            "cost": [
+              "Fire"
+            ],
+            "name": "Singe",
+            "effect": "Your opponent's Active Pokémon is now Burned."
+          },
+          {
+            "cost": [
+              "Fire",
+              "Fire",
+              "Colorless"
+            ],
+            "name": "Backfire",
+            "effect": "Put 2 {R} Energy attached to this Pokémon into your hand.",
+            "damage": 130
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Water",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-06-14T19:07:08+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.688Z",
+            "unit": "EUR",
+            "idProduct": 851096,
+            "avg": 0.02,
+            "low": 0.02,
+            "trend": 0.02,
+            "avg1": 0.02,
+            "avg7": 0.02,
+            "avg30": 0.02,
+            "avg-holo": 0.1,
+            "low-holo": 0.02,
+            "trend-holo": 0.09,
+            "avg1-holo": 0.06,
+            "avg7-holo": 0.09,
+            "avg30-holo": 0.09
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.909Z",
+            "normal": {
+              "productId": 654364,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 999,
+              "marketPrice": 0.06,
+              "directLowPrice": 0.01
+            },
+            "reverse-holofoil": {
+              "productId": 654364,
+              "lowPrice": 0.01,
+              "midPrice": 0.27,
+              "highPrice": 999,
+              "marketPrice": 0.29,
+              "directLowPrice": 0.15
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:35:33.681837+00:00",
+      "functional_identity": "gameplay:587a7020dc9fcb6f21aada9bf08668ff",
+      "standard": 1
+    },
+    {
+      "card": {
+        "category": "Pokemon",
+        "id": "sv10.5w-013",
+        "illustrator": "Teeziro",
+        "image": "https://assets.tcgdex.net/en/sv/sv10.5w/013",
+        "localId": "013",
+        "name": "Emboar",
+        "rarity": "Rare",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 173
+          },
+          "id": "sv10.5w",
+          "logo": "https://assets.tcgdex.net/en/sv/sv10.5w/logo",
+          "name": "White Flare",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv10.5w/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 835925,
+              "tcgplayer": 642128
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 835925,
+                "avg": 0.11,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.05,
+                "avg7": 0.06,
+                "avg30": 0.11,
+                "avg-holo": 0.19,
+                "low-holo": 0.02,
+                "trend-holo": 0.13,
+                "avg1-holo": 0.2,
+                "avg7-holo": 0.2,
+                "avg30-holo": 0.21
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.701Z",
+                "reverse-holofoil": {
+                  "productId": 642128,
+                  "lowPrice": 0.1,
+                  "midPrice": 0.29,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.28,
+                  "directLowPrice": 0.15
+                },
+                "holofoil": {
+                  "productId": 642128,
+                  "lowPrice": 0.03,
+                  "midPrice": 0.23,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.18,
+                  "directLowPrice": 0.04
+                }
+              }
+            }
+          },
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 835925,
+              "tcgplayer": 642128
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 835925,
+                "avg": 0.11,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.05,
+                "avg7": 0.06,
+                "avg30": 0.11,
+                "avg-holo": 0.19,
+                "low-holo": 0.02,
+                "trend-holo": 0.13,
+                "avg1-holo": 0.2,
+                "avg7-holo": 0.2,
+                "avg30-holo": 0.21
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.701Z",
+                "reverse-holofoil": {
+                  "productId": 642128,
+                  "lowPrice": 0.1,
+                  "midPrice": 0.29,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.28,
+                  "directLowPrice": 0.15
+                },
+                "holofoil": {
+                  "productId": 642128,
+                  "lowPrice": 0.03,
+                  "midPrice": 0.23,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.18,
+                  "directLowPrice": 0.04
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "pokeball",
+            "thirdParty": {
+              "cardmarket": 836515,
+              "tcgplayer": 642373
+            },
+            "variantId": "3739bbtj3i910y5ynn9xc6ryf",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 836515,
+                "avg": null,
+                "low": 3.5,
+                "trend": 7.99,
+                "avg1": 7.99,
+                "avg7": 7.99,
+                "avg30": 7.99,
+                "avg-holo": 9.68,
+                "low-holo": 3.5,
+                "trend-holo": 10.41,
+                "avg1-holo": 8,
+                "avg7-holo": 8,
+                "avg30-holo": 8.02
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.701Z",
+                "holofoil": {
+                  "productId": 642373,
+                  "lowPrice": 0.2,
+                  "midPrice": 0.54,
+                  "highPrice": 50,
+                  "marketPrice": 0.45,
+                  "directLowPrice": null
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "masterball",
+            "thirdParty": {
+              "cardmarket": 836516,
+              "tcgplayer": 642301
+            },
+            "variantId": "2asus05yghmpd1ud1sdmlq3as4e",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 836516,
+                "avg": null,
+                "low": 0.1,
+                "trend": 0.99,
+                "avg1": 0.99,
+                "avg7": 0.99,
+                "avg30": 0.99,
+                "avg-holo": 0.53,
+                "low-holo": 0.1,
+                "trend-holo": 0.55,
+                "avg1-holo": 0.51,
+                "avg7-holo": 0.42,
+                "avg30-holo": 0.5
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.701Z",
+                "holofoil": {
+                  "productId": 642301,
+                  "lowPrice": 21,
+                  "midPrice": 24.72,
+                  "highPrice": 99.99,
+                  "marketPrice": 23.29,
+                  "directLowPrice": 32.7
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          500
+        ],
+        "hp": 180,
+        "types": [
+          "Fire"
+        ],
+        "evolveFrom": "Pignite",
+        "stage": "Stage2",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Inferno Fandango",
+            "effect": "As often as you like during your turn, you may attach a Basic {R} Energy card from your hand to 1 of your Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Fire",
+              "Fire",
+              "Fire",
+              "Colorless"
+            ],
+            "name": "Heat Crash",
+            "damage": 120
+          }
+        ],
+        "retreat": 4,
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-04-21T19:45:38+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.688Z",
+            "unit": "EUR",
+            "idProduct": 835925,
+            "avg": 0.11,
+            "low": 0.02,
+            "trend": 0.05,
+            "avg1": 0.05,
+            "avg7": 0.06,
+            "avg30": 0.11,
+            "avg-holo": 0.19,
+            "low-holo": 0.02,
+            "trend-holo": 0.13,
+            "avg1-holo": 0.2,
+            "avg7-holo": 0.2,
+            "avg30-holo": 0.21
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.701Z",
+            "reverse-holofoil": {
+              "productId": 642128,
+              "lowPrice": 0.1,
+              "midPrice": 0.29,
+              "highPrice": 19.94,
+              "marketPrice": 0.28,
+              "directLowPrice": 0.15
+            },
+            "holofoil": {
+              "productId": 642128,
+              "lowPrice": 0.03,
+              "midPrice": 0.23,
+              "highPrice": 19.94,
+              "marketPrice": 0.18,
+              "directLowPrice": 0.04
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:35:08.702134+00:00",
+      "functional_identity": "gameplay:a702dbd398847e6a320e4993843539bc",
+      "standard": 1
+    },
+    {
+      "card": {
+        "category": "Pokemon",
+        "id": "sv10.5w-098",
+        "illustrator": "NC Empire",
+        "image": "https://assets.tcgdex.net/en/sv/sv10.5w/098",
+        "localId": "098",
+        "name": "Emboar",
+        "rarity": "Illustration rare",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 173
+          },
+          "id": "sv10.5w",
+          "logo": "https://assets.tcgdex.net/en/sv/sv10.5w/logo",
+          "name": "White Flare",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv10.5w/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 836088,
+              "tcgplayer": 642213
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.705Z",
+                "unit": "EUR",
+                "idProduct": 836088,
+                "avg": 35.97,
+                "low": 21,
+                "trend": 37.87,
+                "avg1": 36.95,
+                "avg7": 34.01,
+                "avg30": 34.9,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.701Z",
+                "holofoil": {
+                  "productId": 642213,
+                  "lowPrice": 37,
+                  "midPrice": 46.35,
+                  "highPrice": 319.16,
+                  "marketPrice": 43.97,
+                  "directLowPrice": 43.68
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          500
+        ],
+        "hp": 180,
+        "types": [
+          "Fire"
+        ],
+        "evolveFrom": "Pignite",
+        "stage": "Stage2",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Inferno Fandango",
+            "effect": "As often as you like during your turn, you may attach a Basic {R} Energy card from your hand to 1 of your Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Fire",
+              "Fire",
+              "Fire",
+              "Colorless"
+            ],
+            "name": "Heat Crash",
+            "damage": 120
+          }
+        ],
+        "retreat": 4,
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-04-21T19:45:38+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.705Z",
+            "unit": "EUR",
+            "idProduct": 836088,
+            "avg": 35.97,
+            "low": 21,
+            "trend": 37.87,
+            "avg1": 36.95,
+            "avg7": 34.01,
+            "avg30": 34.9,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.701Z",
+            "holofoil": {
+              "productId": 642213,
+              "lowPrice": 37,
+              "midPrice": 46.35,
+              "highPrice": 319.16,
+              "marketPrice": 43.97,
+              "directLowPrice": 43.68
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:37:46.230836+00:00",
+      "functional_identity": "gameplay:a702dbd398847e6a320e4993843539bc",
+      "standard": 1
+    },
+    {
+      "card": {
+        "category": "Pokemon",
+        "id": "bw1-20",
+        "illustrator": "5ban Graphics",
+        "image": "https://assets.tcgdex.net/en/bw/bw1/20",
+        "localId": "20",
+        "name": "Emboar",
+        "rarity": "Rare",
+        "set": {
+          "cardCount": {
+            "official": 114,
+            "total": 115
+          },
+          "id": "bw1",
+          "logo": "https://assets.tcgdex.net/en/bw/bw1/logo",
+          "name": "Black & White",
+          "symbol": "https://assets.tcgdex.net/univ/bw/bw1/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "variantId": "generated"
+          }
+        ],
+        "dexId": [
+          500
+        ],
+        "hp": 150,
+        "types": [
+          "Fire"
+        ],
+        "evolveFrom": "Pignite",
+        "description": "It can throw a fire punch by setting its fists on fire with its fiery chin. It cares deeply about its friends.",
+        "stage": "Stage2",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Inferno Fandango",
+            "effect": "As often as you like during your turn (before your attack), you may attach a Fire Energy card from your hand to 1 of your Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Fire",
+              "Fire",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Heat Crash",
+            "damage": 80
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Water",
+            "value": "×2"
+          }
+        ],
+        "retreat": 4,
+        "legal": {
+          "standard": false,
+          "expanded": true
+        },
+        "updated": "2026-08-13T20:29:41+01:00",
+        "thirdParty": {
+          "cardmarket": 279757,
+          "tcgplayer": 85182
+        },
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.696Z",
+            "unit": "EUR",
+            "idProduct": 279757,
+            "avg": 1.52,
+            "low": 0.02,
+            "trend": 1.23,
+            "avg1": 1.25,
+            "avg7": 1.17,
+            "avg30": 1.43,
+            "avg-holo": 2.43,
+            "low-holo": 0.02,
+            "trend-holo": 2.55,
+            "avg1-holo": 4,
+            "avg7-holo": 2.26,
+            "avg30-holo": 1.91
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:43.300Z",
+            "holofoil": {
+              "productId": 85182,
+              "lowPrice": 2.2,
+              "midPrice": 3.1,
+              "highPrice": 40.86,
+              "marketPrice": 2.94,
+              "directLowPrice": null
+            },
+            "reverse-holofoil": {
+              "productId": 85182,
+              "lowPrice": 2.75,
+              "midPrice": 4.58,
+              "highPrice": 50.06,
+              "marketPrice": 4.52,
+              "directLowPrice": null
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:35:22.700591+00:00",
+      "functional_identity": "gameplay:7b65f90ed6f9c8743e4df007ad0683ca",
+      "standard": 0
+    }
+  ]
+}

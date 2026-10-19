@@ -48,7 +48,7 @@ def test_every_literal_json_answer_example_in_production_prompt_validates(envelo
         position=start+consumed
     assert examples
     assert len((agent.SYSTEM+agent.canonical(envelope)).encode())<INPUT_BYTES
-    assert len(agent.SYSTEM.encode())+agent.ENVELOPE_BYTES<INPUT_BYTES
+    assert len(agent.SYSTEM.encode())+agent.ENVELOPE_BYTES<agent.STANDARD.input_bytes
 
 
 @pytest.mark.parametrize('field',['version','outcome','facts','interpretation','limitations'])
@@ -141,4 +141,4 @@ def test_individual_maxima_do_not_override_overall_transport_limit(envelope):
     text=json.dumps(value)
     agent.assess(text,envelope)
     assert len(text.encode())>OUTPUT_BYTES
-    assert '16,384 UTF-8 bytes' in agent.SYSTEM
+    assert '131,072 UTF-8 bytes' in agent.SYSTEM

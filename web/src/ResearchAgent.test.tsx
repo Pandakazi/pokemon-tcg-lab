@@ -23,7 +23,7 @@ function setup(reply:()=>Promise<unknown>,holdSave?:()=>Promise<void>,path='/dec
  return fetch
 }
 async function select() {
- fireEvent.click(await screen.findByRole('button',{name:'Ask about this card'}))
+ fireEvent.click(await screen.findByRole('button',{name:'Ask About This Card'}))
  const agent=within(screen.getByRole('complementary',{name:'PokéLab Agent'}))
  fireEvent.change(agent.getByRole('textbox'),{target:{value:'What role could this play?'}})
  await waitFor(()=>expect(agent.getByRole('button',{name:'Ask'})).toBeEnabled())

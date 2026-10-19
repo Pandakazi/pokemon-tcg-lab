@@ -30,7 +30,7 @@ test('builder reuses browsing, read-only ownership, tray, detail, research, and 
  await expect(tray).toContainText(card.name)
  await expect(page.locator('.detail-art')).toContainText('Function total:')
  await expect(page.locator('.detail-art').getByRole('button',{name:/Add one|Remove one/})).toHaveCount(0)
- await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.getByRole('tab',{name:'Variations',exact:true}).click()
  await expect(page.locator('.variation-card').first()).toBeVisible()
  await expect(page.locator('.variations-section').getByRole('button',{name:/Add one|Remove one/})).toHaveCount(0)
  await page.getByRole('heading',{name:'Competitive research',exact:true}).scrollIntoViewIfNeeded()
@@ -90,7 +90,7 @@ test('draft persistence, save-state validation, New guard, reopen and selected f
  await expect(tray).toContainText('INVALID');await expect(tray).toContainText('59 cards remaining')
  await page.reload();await expect(tray).toContainText('Phase 5 browser draft');await expect(tray).toContainText('INVALID')
  await tray.getByRole('link',{name:card.name,exact:true}).click()
- await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.getByRole('tab',{name:'Variations',exact:true}).click()
  const choice=page.locator('.variation-card').first();await expect(choice).toBeVisible()
  await expect(choice.getByRole('button',{name:/default printing/i})).toHaveCount(0)
 

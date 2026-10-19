@@ -21,6 +21,8 @@ def no_network(monkeypatch):
     for provider in p.PROVIDERS.values():
         if provider.variable: monkeypatch.delenv(provider.variable, raising=False)
     monkeypatch.delenv('POKELAB_7B_LIVE_AUTHORIZATION', raising=False)
+    monkeypatch.delenv('POKELAB_GEMINI_FREE_TIER_CONFIRMED', raising=False)
+    monkeypatch.delenv('POKELAB_OLLAMA_LOCAL_CONFIRMED', raising=False)
 
 
 def selection(provider='gemini', model='gemini-3.5-flash-lite'):

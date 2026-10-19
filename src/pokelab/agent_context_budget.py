@@ -13,11 +13,29 @@ def size(value):
     return len(canonical(value).encode())
 
 
+# These sentences repeat the hybrid contract verbatim in meaning. Keep the
+# sandbox's unique ranking, evolution, evidence and cache guidance.
+REPEATED_CONSTRUCTION_INSTRUCTIONS = (
+    'Choose only supplied candidate_id values for generated_deck entries, with exact positive integer quantities.',
+    'Do not reselect ambiguous cards by bare name.',
+    'Names are optional but must match the selected candidate; printing is backend-derived.',
+    'Total quantity must equal 60.',
+    'Sum of quantities with ace_spec=true must be <=1.',
+    'Group by copy_limit_name for the ordinary maximum of 4, except basic_energy=true.',
+)
+REPEATED_CUSTOM_GENERATION_INSTRUCTION = (
+    'This is a CUSTOM Standard build, not an established tournament consensus. '
+    'Preserve the requested legal core. Use the supplied candidate_id sandbox and construction constraints; '
+    'label strategic choices as judgment. Do not claim a recent tournament shell or consensus without supplied evidence.'
+)
+
+
 def fit(envelope, limit):
     """Shed support, never task/identity/counts/constraints/pending proposals.
 
     All candidate identities remain available in the original retrieval order.
-    The final floor removes optional printed/support data, not candidate access.
+    All supplied candidates keep complete mechanics, even for follow-ups at
+    the floor. Missing text must never be presented as a complete card context.
     Resolution/legality still reads the local database, not this projection.
     """
     e = deepcopy(envelope)
@@ -25,6 +43,8 @@ def fit(envelope, limit):
     e.pop('content_hash', None)
     e.pop('context_budget', None)
     steps = []
+    fresh_custom = bool(e.get('new_build') and e.get('generation', {}).get('build_mode') == 'custom')
+    mechanics_required = bool(e.get('candidate_sandbox'))
     # Include actual bounded accounting/hash overhead; do not refuse merely to
     # leave arbitrary headroom when the required packet still fits.
     def bounded():
@@ -48,7 +68,7 @@ def fit(envelope, limit):
             # this old raw proposal is a duplicate, not pending change authority.
             e['previous_proposal'] = None
             note('duplicate_generated_artifact')
-    if over() and e.get('generated_intent'):
+    if over() and mechanics_required:
         # Tier 3: repeated baseline/card annotations; retain baseline quantities.
         sandbox = e.get('candidate_sandbox', {})
         c = sandbox.get('consensus')
@@ -57,12 +77,24 @@ def fit(envelope, limit):
                 'status','label','source','event_ids','sample_size','placement_band',
                 'placement_weights','shape','energy','cards')}
             sandbox['consensus']['cards'] = [{k:r[k] for k in ('candidate_id','quantity') if k in r} for r in c.get('cards',[])]
-        fields = ('candidate_id','printing_id','name','category','role','ace_spec',
-            'basic_energy','copy_limit_name','requested_core','predecessor_candidate_ids',
-            'stage','evolveFrom','types','attacks','abilities','effect','rules','hp',
-            'trainerType','energyType','strategic_roles')
-        sandbox['candidates'] = [{k:r[k] for k in fields if k in r} for r in sandbox.get('candidates',[])]
-        sandbox.pop('instruction', None)  # same constraints in the system contract
+        if mechanics_required:
+            # Preserve ranking guidance and ALL mechanical/unknown fields, not
+            # an allowlist that could silently omit complex card restrictions.
+            sandbox['candidates'] = [{k:v for k,v in r.items() if k not in (
+                'rarity','ranking_provenance','presentation_provenance')}
+                for r in sandbox.get('candidates',[])]
+            if 'instruction' in sandbox:
+                instruction = sandbox['instruction']
+                for sentence in REPEATED_CONSTRUCTION_INSTRUCTIONS:
+                    instruction = instruction.replace(sentence, '')
+                sandbox['instruction'] = ' '.join(instruction.split())
+            selected_core = sandbox.get('core_resolution', {}).get('selected_core')
+            if selected_core and all(e.get('selected_core', {}).get(k) == v for k,v in selected_core.items()):
+                sandbox['core_resolution'].pop('selected_core')
+            if fresh_custom and e.get('generation_instruction') == REPEATED_CUSTOM_GENERATION_INSTRUCTION:
+                # The custom FINALIZE system contract already states the build
+                # mode, core preservation, candidate usage and evidence policy.
+                e.pop('generation_instruction', None)
         note('compact_candidate_support')
     if over():
         # Tier 3: selected card and active snapshot stay; other printed data is
@@ -73,12 +105,6 @@ def fit(envelope, limit):
     while over() and e['history']:
         e['history'] = e['history'][1:]
         note('older_conversation')
-    if over() and e.get('generated_intent'):
-        # Keep every ID/name/construction flag. Omitted text is unknown, never
-        # permission to invent mechanics; deterministic validation is unchanged.
-        for r in e.get('candidate_sandbox',{}).get('candidates',[]):
-            for k in ('attacks','abilities','effect','rules','hp'):r.pop(k,None)
-        note('optional_printed_text')
     if over():
         # Tier 2 is optional before refusing Tier 1. No complete proof graph is
         # mandatory for strategic judgment. Active/selected facts stay authority.

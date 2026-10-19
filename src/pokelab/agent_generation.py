@@ -12,7 +12,7 @@ def finish(service,request,history,envelope,answer,artifacts):
     envelope['content_hash']=digest({k:v for k,v in envelope.items() if k!='content_hash'})
     if secret_present(canonical(answer)+canonical(envelope)):return dict(status='secret_input_rejected',answer=None)
     turns=history['turns']+[dict(question=request.question,answer=answer,snapshot=envelope['content_hash'])]
-    key=service.conversations.put(request.conversation_id,turns,history['printings'],history.get('proposal'),artifacts)
+    key=service.conversations.put(request.conversation_id,turns,history['printings'],history.get('proposal'),artifacts,context=envelope)
     return dict(status='answered',answer=answer,envelope=envelope,conversation_id=key,execution=dict(mode='local_artifact',provider_called=False))
 
 
@@ -44,6 +44,8 @@ def direct_generation(service,request,history,envelope):
         # A theme-only novice request is not an arbitrary strategic constraint.
         style=bool(re.search(r'\b(?:aggressive|control|experimental|custom|weird|budget|mill|stall|toolbox)\b',request.question,re.I))
         if c or unspecified or style or len(themes)>1:return custom_generation(envelope,c,'explicit_constraint' if custom else 'no_archetype_requested')
+    if envelope.get('strategic_intent',{}).get('engine_objective') and core:
+        return custom_generation(envelope,c,'user_engine_objective',core)
     status=c['status'] if c else 'unknown_archetype'
     # A species-level cached shell cannot silently replace a user-selected
     # gameplay core. Its sampling/allocation is untouched; use custom fallback.

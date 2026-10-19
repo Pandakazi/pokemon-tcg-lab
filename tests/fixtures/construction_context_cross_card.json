@@ -1,0 +1,2144 @@
+{
+  "version": 1,
+  "source": "Read-only local Standard gameplay catalog; frozen facts, not synthetic mechanics",
+  "source_cards": 2045,
+  "selection": "Four effect-length strata per category/subtype, plus longest distinct mechanic examples; stable printing-ID tie breaks.",
+  "records": [
+    {
+      "card": {
+        "id": "me02-094",
+        "name": "Wondrous Patch",
+        "category": "Trainer",
+        "effect": "Attach a Basic {P} Energy card from your discard pile to 1 of your Benched {P} Pokémon.",
+        "trainerType": "Item",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:9c5c842f2fe9c4fcb102cee7275091c6",
+      "bucket": "Trainer:Item",
+      "mechanical_bytes": 102,
+      "labels": [
+        "energy_movement",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "me02.5-064",
+        "name": "Heliolisk",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Helioptile",
+        "types": [
+          "Lightning"
+        ],
+        "hp": 120,
+        "attacks": [
+          {
+            "cost": [
+              "Lightning",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Powerful Bolt",
+            "effect": "Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads.",
+            "damage": "70×"
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Frilled Generator",
+            "effect": "Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic {L} Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:9737f0b6d4547c48cec0e280029c41c1",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 503,
+      "labels": [
+        "energy_movement",
+        "conditional",
+        "timing",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "me02.5-191",
+        "name": "Light Ball",
+        "category": "Trainer",
+        "effect": "Attacks used by the Pikachu ex this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+        "trainerType": "Tool",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:27e6dd7c09c254bc8db0ffeba2263339",
+      "bucket": "Trainer:Tool",
+      "mechanical_bytes": 168,
+      "labels": [
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "me02.5-214",
+        "name": "Urbain",
+        "category": "Trainer",
+        "effect": "Draw 3 cards.",
+        "trainerType": "Supporter",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:ed9e3ff47690da0630e55075ea67a9b6",
+      "bucket": "Trainer:Supporter",
+      "mechanical_bytes": 27,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "me02.5-217",
+        "name": "Team Rocket's Energy",
+        "category": "Energy",
+        "effect": "This card can only be attached to a Team Rocket's Pokémon. If this card is attached to anything other than a Team Rocket's Pokémon, discard this card.\n\nAs long as this card is attached to a Pokémon, it provides 2 in any combination of {P} Energy and {D} Energy.",
+        "energyType": "Normal",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:920ba2b21377d5426d9d048b1f9d407a",
+      "bucket": "Energy:Normal",
+      "mechanical_bytes": 280,
+      "labels": [
+        "energy_movement",
+        "conditional",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "me03-047",
+        "name": "Mega Zygarde ex",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Fighting"
+        ],
+        "hp": 310,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Fighting",
+              "Fighting",
+              "Fighting"
+            ],
+            "name": "Gaia Wave",
+            "effect": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+            "damage": 200
+          },
+          {
+            "cost": [
+              "Fighting",
+              "Fighting",
+              "Fighting",
+              "Fighting",
+              "Fighting"
+            ],
+            "name": "Nullifying Zero",
+            "effect": "For each of your opponent's Pokémon, flip a coin. If heads, this attack does 150 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:962f54f2e911bbf8eff5ff23052069e7",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 513,
+      "labels": [
+        "conditional",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "me03-062",
+        "name": "Meowth ex",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Colorless"
+        ],
+        "hp": 170,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Colorless",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Tuck Tail",
+            "effect": "Put this Pokémon and all attached cards into your hand.",
+            "damage": 60
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Last-Ditch Catch",
+            "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:c28494fd2caf2474b15fd633ef4c05ff",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 538,
+      "labels": [
+        "timing",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "me03-074",
+        "name": "Hole-Digging Shovel",
+        "category": "Trainer",
+        "effect": "Discard the top 2 cards of your deck.",
+        "trainerType": "Item",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:651826aeb2b1f59e2bea79ded8b5ac99",
+      "bucket": "Trainer:Item",
+      "mechanical_bytes": 51,
+      "labels": [
+        "discard_recovery"
+      ]
+    },
+    {
+      "card": {
+        "id": "me04-007",
+        "name": "Chesnaught",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Quilladin",
+        "types": [
+          "Grass"
+        ],
+        "hp": 180,
+        "attacks": [
+          {
+            "cost": [
+              "Grass",
+              "Grass",
+              "Colorless"
+            ],
+            "name": "Impound",
+            "effect": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+            "damage": 160
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Needly Armor",
+            "effect": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each {G} Energy attached to this Pokémon."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "retreat": 4,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:7a34ef627b386a23502ce0e0aa7cbe76",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 482,
+      "labels": [
+        "energy_movement",
+        "damage_counters",
+        "conditional",
+        "multipart",
+        "targeting",
+        "retreat"
+      ]
+    },
+    {
+      "card": {
+        "id": "me04-022",
+        "name": "Mega Greninja ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Frogadier",
+        "types": [
+          "Water"
+        ],
+        "hp": 350,
+        "suffix": "EX",
+        "attacks": [
+          {
+            "cost": [
+              "Water",
+              "Water"
+            ],
+            "name": "Ninja Spinner",
+            "effect": "You may put a {W} Energy attached to this Pokémon into your hand and have this attack do 80 more damage.",
+            "damage": "120+"
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Mortal Shuriken",
+            "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic {W} Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Lightning",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:14dca0e362d14f16db8b06409715d1c4",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 487,
+      "labels": [
+        "energy_movement",
+        "damage_counters",
+        "discard_recovery",
+        "conditional",
+        "timing",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "me04-063",
+        "name": "Ferrothorn",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Ferroseed",
+        "types": [
+          "Metal"
+        ],
+        "hp": 130,
+        "attacks": [
+          {
+            "cost": [
+              "Metal",
+              "Metal"
+            ],
+            "name": "Special Whip",
+            "effect": "If this Pokémon has any Special Energy attached, this attack does 70 more damage.",
+            "damage": "70+"
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Startling Drop",
+            "effect": "During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "resistances": [
+          {
+            "type": "Grass",
+            "value": "-30"
+          }
+        ],
+        "retreat": 3,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:ef5481aeac44836fdab856d416ca519c",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 506,
+      "labels": [
+        "energy_movement",
+        "discard_recovery",
+        "conditional",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "me04-079",
+        "name": "Philippe",
+        "category": "Trainer",
+        "effect": "Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon.",
+        "trainerType": "Supporter",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:7bacc9c097e9d617a984756446a66a2c",
+      "bucket": "Trainer:Supporter",
+      "mechanical_bytes": 101,
+      "labels": [
+        "energy_movement"
+      ]
+    },
+    {
+      "card": {
+        "id": "me04-085",
+        "name": "Magnetic Metal Energy",
+        "category": "Energy",
+        "effect": "As long as this card is attached to a Pokémon, it provides {M} Energy.\n\nThe {M} Pokémon this card is attached to has no Retreat Cost.",
+        "energyType": "Normal",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:cabbc4743cc266cf5777728197f4e4ef",
+      "bucket": "Energy:Normal",
+      "mechanical_bytes": 151,
+      "labels": [
+        "energy_movement",
+        "retreat"
+      ]
+    },
+    {
+      "card": {
+        "id": "me05-045",
+        "name": "Rampardos ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Cranidos",
+        "types": [
+          "Fighting"
+        ],
+        "hp": 330,
+        "suffix": "EX",
+        "attacks": [
+          {
+            "cost": [
+              "Fighting",
+              "Fighting"
+            ],
+            "name": "Rowdy Hammer",
+            "effect": "During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+            "damage": 150
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Destructive Headbutting",
+            "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:6baebe5795b40a0f67782578e8a00b32",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 503,
+      "labels": [
+        "conditional",
+        "timing",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "me05-073",
+        "name": "Antique Skull Fossil",
+        "category": "Trainer",
+        "hp": 60,
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Spiny Skull",
+            "effect": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon."
+          }
+        ],
+        "effect": "Play this card as if it were a 60-HP Basic {C} Pokémon. This card can't be affected by any Special Conditions and can't retreat.\n\nAt any time during your turn, you may discard this card from play.",
+        "trainerType": "Item",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:8f7e545b5f4585f65873aa19770b79d2",
+      "bucket": "Trainer:Item",
+      "mechanical_bytes": 473,
+      "labels": [
+        "damage_counters",
+        "conditional",
+        "timing",
+        "multipart",
+        "targeting",
+        "retreat"
+      ]
+    },
+    {
+      "card": {
+        "id": "me05-080",
+        "name": "Misty's Vitality",
+        "category": "Trainer",
+        "effect": "Search your deck for up to 4 Basic {W} Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. Your turn ends.",
+        "trainerType": "Supporter",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:54e83f5d0e0a9283562eaeec90e15fea",
+      "bucket": "Trainer:Supporter",
+      "mechanical_bytes": 145,
+      "labels": [
+        "energy_movement",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "mee-001",
+        "name": "Grass Energy",
+        "category": "Energy",
+        "energyType": "Normal",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "deck-basic-energy:Grass",
+      "bucket": "Energy:Normal",
+      "mechanical_bytes": 2,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "mep-071",
+        "name": "Mega Zygarde ex",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Fighting"
+        ],
+        "hp": 310,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Fighting",
+              "Fighting",
+              "Fighting"
+            ],
+            "name": "Gaia Wave",
+            "effect": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+            "damage": 200
+          },
+          {
+            "cost": [
+              "Fighting",
+              "Fighting",
+              "Fighting",
+              "Fighting",
+              "Fighting"
+            ],
+            "name": "Nullifying Zero",
+            "effect": "For each of your opponent's Pokémon, flip a coin. If heads, this attack does 150 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "x2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Promo",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:eef488d5ed036ae381bec1c30fbca3f9",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 513,
+      "labels": [
+        "conditional",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "mep-081",
+        "name": "Mega Greninja ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Frogadier",
+        "types": [
+          "Water"
+        ],
+        "hp": 350,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Water",
+              "Water"
+            ],
+            "name": "Ninja Spinner",
+            "effect": "You may put a {W} Energy attached to this Pokémon into your hand and have this attack do 80 more damage.",
+            "damage": "120+"
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Mortal Shuriken",
+            "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic {W} Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Lightning",
+            "value": "x2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "J",
+        "rarity": "Promo",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:928967be49c74705ea671a93c18b048a",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 487,
+      "labels": [
+        "energy_movement",
+        "damage_counters",
+        "discard_recovery",
+        "conditional",
+        "timing",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv05-081",
+        "name": "Iron Crown ex",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Psychic"
+        ],
+        "hp": 220,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Psychic",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Twin Shotels",
+            "effect": "This attack does 50 damage to 2 of your opponent's Pokémon. This attack's damage isn't affected by Weakness or Resistance, or by any effects on those Pokémon."
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Cobalt Command",
+            "effect": "Attacks used by your Future Pokémon, except any Iron Crown ex, do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Darkness",
+            "value": "×2"
+          }
+        ],
+        "resistances": [
+          {
+            "type": "Fighting",
+            "value": "-30"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:7f8d9c91cd077c9d27c22ac725db1289",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 495,
+      "labels": [
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv05-152",
+        "name": "Hero's Cape",
+        "category": "Trainer",
+        "effect": "The Pokémon this card is attached to gets +100 HP.",
+        "trainerType": "Tool",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "ACE SPEC Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:91a15a3cfd584ddb58fd94999f986206",
+      "bucket": "Trainer:Tool",
+      "mechanical_bytes": 65,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "sv05-162",
+        "name": "Neo Upper Energy",
+        "category": "Energy",
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
+        "energyType": "Special",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "ACE SPEC Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:a2571fa2b2c632c80c3002fa83690203",
+      "bucket": "Energy:Special",
+      "mechanical_bytes": 214,
+      "labels": [
+        "energy_movement",
+        "conditional"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06-060",
+        "name": "Palafin",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Finizen",
+        "types": [
+          "Water"
+        ],
+        "hp": 100,
+        "attacks": [
+          {
+            "cost": [
+              "Water",
+              "Colorless"
+            ],
+            "name": "Wave Splash",
+            "damage": 30
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Zero to Hero",
+            "effect": "Once during your turn, when this Pokémon moves from the Active Spot to the Bench, you may search your deck for a Palafin ex and switch it with this Pokémon. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon. If you switched a Pokémon in this way, put this card into your deck. Then, shuffle your deck."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Lightning",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:9e6a0acab4c0b3882e752702beb39663",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 533,
+      "labels": [
+        "damage_counters",
+        "conditional",
+        "timing",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06-068",
+        "name": "Luxray ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Luxio",
+        "types": [
+          "Lightning"
+        ],
+        "hp": 310,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Piercing Gaze",
+            "effect": "Your opponent reveals their hand. Discard a card you find there.",
+            "damage": 120
+          },
+          {
+            "cost": [
+              "Lightning",
+              "Lightning"
+            ],
+            "name": "Volt Strike",
+            "effect": "Discard all Energy from this Pokémon.",
+            "damage": 250
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:949b30cce801f56840f68f7d35bb5565",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 297,
+      "labels": [
+        "discard_recovery",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06-146",
+        "name": "Community Center",
+        "category": "Trainer",
+        "effect": "Once during each player's turn, if they played a Supporter card from their hand this turn, they may heal 10 damage from each of their Pokémon.",
+        "trainerType": "Stadium",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:5600986bd5ba89ef80fc78d62385c7d2",
+      "bucket": "Trainer:Stadium",
+      "mechanical_bytes": 157,
+      "labels": [
+        "conditional",
+        "timing"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06-166",
+        "name": "Boomerang Energy",
+        "category": "Energy",
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is discarded by an effect of an attack used by the Pokémon this card is attached to, attach this card from your discard pile to that Pokémon after attacking.",
+        "energyType": "Special",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:f16ae5f7daa4794724bf22575fab3070",
+      "bucket": "Energy:Special",
+      "mechanical_bytes": 261,
+      "labels": [
+        "energy_movement",
+        "conditional"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06-167",
+        "name": "Legacy Energy",
+        "category": "Energy",
+        "effect": "As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time.\n\nIf the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. This effect of your Legacy Energy can't be applied more than once per game.",
+        "energyType": "Special",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "ACE SPEC Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:12d73f8882fb726f91bed562a2f8e530",
+      "bucket": "Energy:Special",
+      "mechanical_bytes": 361,
+      "labels": [
+        "energy_movement",
+        "conditional",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06.5-039",
+        "name": "Pecharunt ex",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Darkness"
+        ],
+        "hp": 190,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Darkness",
+              "Darkness"
+            ],
+            "name": "Irritated Outburst",
+            "effect": "This attack does 60 damage for each Prize card your opponent has taken.",
+            "damage": "60×"
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Subjugating Chains",
+            "effect": "Once during your turn, you may switch 1 of your Benched {D} Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:8ebb3dedad7b653931604fa75de03a54",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 499,
+      "labels": [
+        "conditional",
+        "timing",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06.5-053",
+        "name": "Bewear",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Stufful",
+        "types": [
+          "Colorless"
+        ],
+        "hp": 130,
+        "attacks": [
+          {
+            "cost": [
+              "Colorless"
+            ],
+            "name": "Power Charger",
+            "effect": "Search your deck for a Basic Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+            "damage": 30
+          },
+          {
+            "cost": [
+              "Colorless",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Hammer In",
+            "damage": 130
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 3,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:141df7c9e02fafea7273c78b8cd4d612",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 275,
+      "labels": [
+        "energy_movement",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv06.5-054",
+        "name": "Academy at Night",
+        "category": "Trainer",
+        "effect": "Once during each player's turn, that player may put a card from their hand on top of their deck.",
+        "trainerType": "Stadium",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:0ff63e1264335b23d7bb04807c5b192c",
+      "bucket": "Trainer:Stadium",
+      "mechanical_bytes": 110,
+      "labels": [
+        "timing"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv07-003",
+        "name": "Ledian",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Ledyba",
+        "types": [
+          "Grass"
+        ],
+        "hp": 90,
+        "attacks": [
+          {
+            "cost": [
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Swift",
+            "effect": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon.",
+            "damage": 70
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Glittering Star Pattern",
+            "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon that has 90 HP or less remaining to the Active Spot."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "retreat": 0,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:a27446dab6046e44572b204528994634",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 495,
+      "labels": [
+        "evolution",
+        "timing",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv07-004",
+        "name": "Celebi",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Grass"
+        ],
+        "hp": 80,
+        "attacks": [
+          {
+            "cost": [
+              "Colorless"
+            ],
+            "name": "Collect",
+            "effect": "Draw a card."
+          },
+          {
+            "cost": [
+              "Grass"
+            ],
+            "name": "Leaf Step",
+            "damage": 30
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:116f457249e878b2794a60dd9d6df346",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 139,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "sv07-019",
+        "name": "Ponyta",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Fire"
+        ],
+        "hp": 70,
+        "attacks": [
+          {
+            "cost": [
+              "Fire"
+            ],
+            "name": "Flop",
+            "damage": 10
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Water",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:47cc2d382c453cfc4193203abada615d",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 63,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "sv07-136",
+        "name": "Grand Tree",
+        "category": "Trainer",
+        "effect": "Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.)",
+        "trainerType": "Stadium",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "ACE SPEC Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:8db5676da9374c5be5788141e44b1bd7",
+      "bucket": "Trainer:Stadium",
+      "mechanical_bytes": 522,
+      "labels": [
+        "evolution",
+        "conditional",
+        "timing",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv07-141",
+        "name": "Payapa Berry",
+        "category": "Trainer",
+        "effect": "If the Pokémon this card is attached to is damaged by an attack from your opponent's {P} Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card.",
+        "trainerType": "Tool",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:91358c7e494d5e1397cff435727db85d",
+      "bucket": "Trainer:Tool",
+      "mechanical_bytes": 202,
+      "labels": [
+        "conditional",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv08-171",
+        "name": "Deduction Kit",
+        "category": "Trainer",
+        "effect": "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+        "trainerType": "Item",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:5fb9655a5fc0cffd32294db443062532",
+      "bucket": "Trainer:Item",
+      "mechanical_bytes": 139,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "sv08-188",
+        "name": "Technical Machine: Fluorite",
+        "category": "Trainer",
+        "attacks": [
+          {
+            "cost": [
+              "Grass",
+              "Water",
+              "Psychic"
+            ],
+            "name": "Fluorite",
+            "effect": "Discard all Energy from this Pokémon, and heal all damage from each of your Tera Pokémon."
+          }
+        ],
+        "effect": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+        "trainerType": "Tool",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:15d95c1dc176b1e0dfcee91265b27c9a",
+      "bucket": "Trainer:Tool",
+      "mechanical_bytes": 405,
+      "labels": [
+        "energy_movement",
+        "conditional",
+        "timing",
+        "multipart"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv08-190",
+        "name": "Tyme",
+        "category": "Trainer",
+        "effect": "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand.",
+        "trainerType": "Supporter",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:cf5b24eb7d098b0ed251d4c852c34fb7",
+      "bucket": "Trainer:Supporter",
+      "mechanical_bytes": 315,
+      "labels": [
+        "conditional",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv08-191",
+        "name": "Enriching Energy",
+        "category": "Energy",
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to a Pokémon, draw 4 cards.",
+        "energyType": "Special",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "ACE SPEC Rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:b8d30cf3d61a8158cf42cec2ed90fd2d",
+      "bucket": "Energy:Special",
+      "mechanical_bytes": 158,
+      "labels": [
+        "energy_movement"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv08.5-041",
+        "name": "Sylveon ex",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Eevee",
+        "types": [
+          "Psychic"
+        ],
+        "hp": 270,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Psychic",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Magical Charm",
+            "effect": "During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance).",
+            "damage": 160
+          },
+          {
+            "cost": [
+              "Water",
+              "Lightning",
+              "Psychic"
+            ],
+            "name": "Angelite",
+            "effect": "Choose 2 of your opponent's Benched Pokémon. Shuffle those Pokémon and all attached cards into your opponent's deck. If 1 of your Pokémon used Angelite during your last turn, this attack can't be used."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Metal",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:223d9a5a595060fc814de41b5b8e15ea",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 533,
+      "labels": [
+        "conditional",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv08.5-053",
+        "name": "Hippowdon",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Hippopotas",
+        "types": [
+          "Fighting"
+        ],
+        "hp": 150,
+        "attacks": [
+          {
+            "cost": [
+              "Colorless",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Sand Spray",
+            "damage": 90
+          },
+          {
+            "cost": [
+              "Fighting",
+              "Colorless",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Land Crush",
+            "damage": 140
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 3,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:bc650e169b95f61d3604c0728345aa01",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 200,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "sv10-112",
+        "name": "Team Rocket's Ekans",
+        "category": "Pokemon",
+        "stage": "Basic",
+        "types": [
+          "Darkness"
+        ],
+        "hp": 70,
+        "attacks": [
+          {
+            "cost": [
+              "Colorless"
+            ],
+            "name": "Drag Down",
+            "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+          },
+          {
+            "cost": [
+              "Darkness"
+            ],
+            "name": "Gnaw",
+            "damage": 10
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:519003f5755199d1f043f9af421a5fc4",
+      "bucket": "Pokemon:Basic",
+      "mechanical_bytes": 199,
+      "labels": [
+        "conditional",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv10-119",
+        "name": "Team Rocket's Nidoking ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Team Rocket's Nidorino",
+        "types": [
+          "Darkness"
+        ],
+        "hp": 330,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Darkness",
+              "Darkness",
+              "Colorless"
+            ],
+            "name": "Tainted Horn",
+            "effect": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 8 damage counters on that Pokémon instead of 1.",
+            "damage": 100
+          },
+          {
+            "cost": [
+              "Darkness",
+              "Darkness",
+              "Darkness",
+              "Colorless"
+            ],
+            "name": "Kingly Impact",
+            "damage": 240
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 3,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:86e75246ab797a53e5c690edef2e54f9",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 342,
+      "labels": [
+        "damage_counters",
+        "multipart",
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv10-136",
+        "name": "Marnie's Grimmsnarl ex",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Marnie's Morgrem",
+        "types": [
+          "Darkness"
+        ],
+        "hp": 320,
+        "suffix": "ex",
+        "attacks": [
+          {
+            "cost": [
+              "Darkness",
+              "Darkness"
+            ],
+            "name": "Shadow Bullet",
+            "effect": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+            "damage": 180
+          }
+        ],
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Punk Up",
+            "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic {D} Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck."
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Double rare",
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:e3be8d0a6964860230ab7f938f16112a",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 542,
+      "labels": [
+        "energy_movement",
+        "evolution",
+        "timing",
+        "multipart",
+        "targeting",
+        "weakness"
+      ]
+    },
+    {
+      "card": {
+        "id": "sv10-180",
+        "name": "Team Rocket's Watchtower",
+        "category": "Trainer",
+        "effect": "{C} Pokémon in play (both yours and your opponent's) have no Abilities.",
+        "trainerType": "Stadium",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "I",
+        "rarity": "Uncommon",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:ebff7e9368a1b9079be22765af796ce7",
+      "bucket": "Trainer:Stadium",
+      "mechanical_bytes": 86,
+      "labels": [
+        "targeting"
+      ]
+    },
+    {
+      "card": {
+        "id": "svp-109",
+        "name": "Ampharos",
+        "category": "Pokemon",
+        "stage": "Stage2",
+        "evolveFrom": "Flaaffy",
+        "types": [
+          "Lightning"
+        ],
+        "hp": 160,
+        "attacks": [
+          {
+            "cost": [
+              "Lightning",
+              "Colorless"
+            ],
+            "name": "Electric Ball",
+            "damage": 110
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Promo",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:bd43c396694c975792523a521a15b286",
+      "bucket": "Pokemon:Stage2",
+      "mechanical_bytes": 91,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "svp-112",
+        "name": "Bisharp",
+        "category": "Pokemon",
+        "stage": "Stage1",
+        "evolveFrom": "Pawniard",
+        "types": [
+          "Darkness"
+        ],
+        "hp": 100,
+        "attacks": [
+          {
+            "cost": [
+              "Darkness"
+            ],
+            "name": "Cut",
+            "damage": 30
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "regulationMark": "H",
+        "rarity": "Promo",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "gameplay:e66b00b9020bf610647368d33c6e3358",
+      "bucket": "Pokemon:Stage1",
+      "mechanical_bytes": 66,
+      "labels": []
+    },
+    {
+      "card": {
+        "id": "tk-sm-r-2",
+        "name": "Lightning Energy",
+        "category": "Energy",
+        "energyType": "Normal",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "rarity": "Common",
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        }
+      },
+      "candidate_id": "deck-basic-energy:Lightning",
+      "bucket": "Energy:Normal",
+      "mechanical_bytes": 2,
+      "labels": []
+    }
+  ],
+  "records_sha256": "db919404755e8023bd91f4a12b43047ebebb5d61bf2f5c66ef44863bbf2b13a1"
+}

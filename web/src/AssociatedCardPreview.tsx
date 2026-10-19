@@ -1,11 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 export const CARD_PREVIEW_WIDTH=350
 export const CARD_PREVIEW_DELAY=500
 
 // Reading artwork only. This component never requests competitive statistics.
-export function useCardPreview(name:string,imageUrl?:string|null,printedText?:string) {
+export function useCardPreview(name:string,imageUrl?:string|null,printedText?:string,content?:ReactNode) {
  const [position,setPosition]=useState<{left:number;top:number;width:number}|null>(null)
  const [failed,setFailed]=useState(false)
  const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined)
@@ -30,7 +30,7 @@ export function useCardPreview(name:string,imageUrl?:string|null,printedText?:st
  const leave=()=>{clearTimeout(timer.current);timer.current=setTimeout(close,150)}
  const preview=<>
  {position&&createPortal(<div id={tooltipId} role="tooltip" aria-label={`${name} ${printedText?'printed text':'card preview'}`} className="associated-card-preview" style={position} onPointerEnter={()=>clearTimeout(timer.current)} onPointerLeave={leave}>
-  <strong>{name}</strong>{printedText?<p>{printedText}</p>:imageUrl&&!failed?<img src={imageUrl} alt={`${name} card artwork`} onError={()=>setFailed(true)}/>:<p>Image unavailable</p>}
+  <strong>{name}</strong>{content??(printedText?<p>{printedText}</p>:imageUrl&&!failed?<img src={imageUrl} alt={`${name} card artwork`} onError={()=>setFailed(true)}/>:<p>Image unavailable</p>)}
  </div>,document.body)}</>
  return {enter,leave,show,preview,tooltipId,open:!!position}
 }

@@ -5,7 +5,7 @@ async function loaded(image:Locator){await expect(image).toBeVisible();await exp
 test('real Gumshoos finishes, pointer light, settled frames, reduced motion and navigation',async({page,request},info)=>{
  const before=await (await request.get('/api/v1/deck-workspace')).json()
  await page.goto('/deck-builder/cards/me01-110?variant=normal')
- await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.getByRole('tab',{name:'Variations',exact:true}).click()
  const grid=page.locator('.deck-variation-grid')
  await grid.scrollIntoViewIfNeeded()
  const normal=grid.locator('[data-variation="me01-110:normal"]'),reverse=grid.locator('[data-variation="me01-110:reverse"]'),holo=grid.locator('[data-variation="me01-153:holo"]')
@@ -36,14 +36,14 @@ test('real Gumshoos finishes, pointer light, settled frames, reduced motion and 
   const box=(await tile.locator('img').boundingBox())!,surface=tile.locator('.finish-surface')
   await page.mouse.move(box.x+box.width*.2,box.y+box.height*.3)
   await expect(surface).toHaveAttribute('data-lit','true')
-  await expect(tile.locator('.finish-shimmer')).toHaveCSS('opacity','0.1')
+  await expect(tile.locator('.finish-shimmer')).toHaveCSS('opacity',label==='holo'?'0.15':'0.1')
   expect(await surface.evaluate(e=>parseFloat((e as HTMLElement).style.getPropertyValue('--foil-x')))).toBeCloseTo(20,0)
   await page.mouse.move(box.x+box.width*.8,box.y+box.height*.2,{steps:12})
   expect(await surface.evaluate(e=>parseFloat((e as HTMLElement).style.getPropertyValue('--foil-x')))).toBeCloseTo(80,0)
   await page.waitForTimeout(200);await grid.screenshot({path:info.outputPath(`gumshoos-${label}-pointer.png`)})
   await page.mouse.move(1,1);await expect(surface).not.toHaveAttribute('data-lit')
   await expect.poll(()=>surface.evaluate(e=>getComputedStyle(e).getPropertyValue('--foil-x').trim())).toBe('50%')
-  await expect(tile.locator('.finish-shimmer')).toHaveCSS('opacity',label==='holo'?'0.25':'0.28')
+  await expect(tile.locator('.finish-shimmer')).toHaveCSS('opacity',label==='holo'?'0.375':'0.28')
   await expect(tile.locator('.finish-shimmer')).toHaveCSS('animation-play-state','running')
  }
  await reverse.hover({position:{x:3,y:3}});await page.waitForTimeout(600)
@@ -67,7 +67,7 @@ test('real Gumshoos finishes, pointer light, settled frames, reduced motion and 
 
 test('autonomous foil aligns after resizing with many visible cards',async({page},info)=>{
  await page.goto('/deck-builder/cards/me01-114?variant=reverse')
- await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.getByRole('tab',{name:'Variations',exact:true}).click()
  const grid=page.locator('.deck-variation-grid');await grid.scrollIntoViewIfNeeded()
  await expect.poll(()=>grid.locator('.finish-surface').count()).toBeGreaterThan(5)
  for(const width of [1440,1280,1100]){
@@ -109,7 +109,7 @@ test('a touch device autonomously shimmers without gestures and respects reduced
   await offlineArtwork(context)
  const page=await context.newPage()
   await page.goto('/deck-builder/cards/me01-110?variant=reverse')
-  await page.getByRole('button',{name:'Variations',exact:true}).click()
+  await page.getByRole('tab',{name:'Variations',exact:true}).click()
   const grid=page.locator('.deck-variation-grid');await grid.scrollIntoViewIfNeeded()
   expect(await page.evaluate(()=>matchMedia('(hover: none)').matches)).toBe(true)
   for(const finish of ['reverse','holo']){

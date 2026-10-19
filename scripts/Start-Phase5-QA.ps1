@@ -49,7 +49,7 @@ if (-not (Test-Path -LiteralPath $collectionCopy)) {
     # is open. It never writes to the source collection database.
     $sourceState = Join-Path $SourceRepository 'data\user-state.sqlite3'
     if (Test-Path -LiteralPath $sourceState) {
-        & $python -c 'import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+"?mode=ro",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()' $sourceState $collectionCopy
+       & $python -c "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+'?mode=ro',uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()" $sourceState $collectionCopy
         if ($LASTEXITCODE -ne 0) { throw 'Unable to snapshot collection for QA.' }
     }
 }
@@ -59,7 +59,7 @@ $env:POKELAB_USER_DB_PATH = $collectionCopy
 $env:POKELAB_DECK_DB_PATH = Join-Path $qaRoot 'deck-workspace.sqlite3'
 $env:PYTHONPATH = Join-Path $phase5Root 'src'
 # Prepare derived gameplay/format mappings offline before the read-only API starts.
-& $python -c 'import os; from tcg_lab.card_db import SQLiteCards; SQLiteCards(os.environ["TCG_CARDS_DB_PATH"])'
+& $python -c "import os; from tcg_lab.card_db import SQLiteCards; SQLiteCards(os.environ['TCG_CARDS_DB_PATH'])"
 if ($LASTEXITCODE -ne 0) { throw 'Unable to prepare the local gameplay index.' }
 $revision = git -c "safe.directory=$($phase5Root.Replace('\','/'))" -C $phase5Root rev-parse HEAD
 if ($LASTEXITCODE -ne 0 -or -not $revision) { throw 'Unable to identify the current QA commit.' }

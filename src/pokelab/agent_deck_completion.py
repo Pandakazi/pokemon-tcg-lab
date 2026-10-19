@@ -1,5 +1,6 @@
 """Exact additions to a validated partial generated artifact; no workspace writes."""
 import json
+from .agent_capacity import COMPLETION_BYTES
 import re
 from typing import Literal
 from pydantic import Field,ValidationError
@@ -48,7 +49,7 @@ def fillable(report):
         and not report['unresolved'] and not report.get('construction_violations')
         and 0<counts['true_missing_count']<60
         and report.get('validation_status') in ('PARTIAL','NEEDS_REPAIR')
-        and all(s==f"{counts['true_missing_count']} cards remaining"
+        and all(s==f"{counts['true_missing_count']} cards remaining" or report.get('engine_plan') and s.startswith('Required engine components are missing: ')
                 for s in report['hard_validation'])
         and bool(report.get('candidate_sandbox')))
 
@@ -58,7 +59,7 @@ def apply(text,requirements):
     matches=list(re.finditer(r'<POKELAB_ACTIONS>\s*(.*?)\s*</POKELAB_ACTIONS>',text,re.S))
     if len(matches)!=1 or text.count('<POKELAB_ACTIONS')!=1:raise CompletionError('repair_parse_failed')
     match=matches[0]
-    if len(match[1].encode())>8192:raise CompletionError('repair_parse_failed')
+    if len(match[1].encode())>COMPLETION_BYTES:raise CompletionError('repair_parse_failed')
     try:data=json.loads(match[1])
     except (ValueError,TypeError):raise CompletionError('repair_parse_failed') from None
     if isinstance(data,dict) and isinstance(data.get('adds'),list):
@@ -117,6 +118,8 @@ def final_fill(report):
         occupied=set().union(*(roles(r) for r in current)) if current else set()
         present={normalized_name(r['name']) for r in current}
         missing={normalized_name(r['evolveFrom']) for r in current if r.get('evolveFrom') and normalized_name(r['evolveFrom']) not in present}
+        engine_missing={normalized_name(r['name']) for r in report.get('engine_plan',{}).get('required_components',[]) if quantities[r['candidate_id']]<r['minimum']}
+        missing.update(engine_missing)
         # If a missing predecessor itself evolves, fill its ancestors first.
         for _depth in range(3):
             missing.update(normalized_name(r['evolveFrom']) for r in candidates if normalized_name(r['name']) in missing and r.get('evolveFrom') and normalized_name(r['evolveFrom']) not in present)

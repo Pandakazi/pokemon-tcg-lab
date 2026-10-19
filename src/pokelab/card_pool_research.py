@@ -14,7 +14,8 @@ from .rules.models import digest
 
 CAP = 5
 COMPONENT_CAP = 2
-BYTES = 24576
+from .agent_capacity import DEEP
+BYTES = DEEP.context_bytes
 
 
 class PoolPacket(Frozen):

@@ -26,7 +26,10 @@ def remember(history, report, envelope):
         turn=history.get('turn_number',0)+1
         item=dict(type=kind,pending=report['validation_status']!='VALIDATED',source_turn=turn,source_snapshot=envelope['content_hash'],report=saved)
         item['id']=digest(item)
-        if len(json.dumps(item).encode())<=65536:
+        # M6 retains a bounded evidence-linked plan and expanded candidate package.
+        # Full discovery/evaluation proofs stay in the separate session cache.
+        cap=262144 if report.get('engine_plan') else 65536
+        if len(json.dumps(item).encode())<=cap:
             artifacts[kind]=item
             if kind=='generated_deck':
                 artifacts.pop('deck_referent',None)
@@ -82,6 +85,9 @@ def present(prose,parsed,report,rejected,issues,envelope,sources,request):
         for unit in re.split(r'(?<=[.!?])\s+|\n+',text):
             unit=unit.strip()
             if not unit or not re.search(r'\w',unit):continue
+            if envelope.get('engine_plan') and re.search(r'\b(?:guaranteed|infinite (?:loop|engine)|(?:fully |mechanically )?verified (?:engine|combo)|always works|sustainable indefinitely)\b',unit,re.I):
+                if 'engine_certainty_claim_withheld' not in answer['notices']:answer['notices'].append('engine_certainty_claim_withheld')
+                continue
             generation=envelope.get('generation') or envelope.get('current_generated_deck',{})
             if generation.get('build_mode')=='custom' and re.search(r'recent (?:competitive )?consensus|current tournament shell|average archetype list',unit,re.I):
                 # Custom provenance is server-owned; provider wording cannot
@@ -164,7 +170,7 @@ def repair_requirements(report):
     if not report:return dict(format='standard',target_total=60,failures=['A generated_deck artifact is required.'])
     from .agent_deck_sandbox import accounting
     from .agent_deck_completion import eligible
-    return dict(generation={k:report[k] for k in ('build_mode','generation_source','consensus_status','fallback_reason','requested_core_ids') if k in report},mode='additive_completion' if eligible(report) else 'replacement',required_delta=accounting(report)['true_missing_count'] if eligible(report) else None,format='standard',target_total=60,name=report['name'],accounting=accounting(report),
+    return dict(engine_plan=deepcopy(report.get('engine_plan')),generation={k:report[k] for k in ('build_mode','generation_source','consensus_status','fallback_reason','requested_core_ids') if k in report},mode='additive_completion' if eligible(report) else 'replacement',required_delta=accounting(report)['true_missing_count'] if eligible(report) else None,format='standard',target_total=60,name=report['name'],accounting=accounting(report),
         missing_copies=accounting(report)['true_missing_count'],construction_violations=report.get('construction_violations',[]),candidate_sandbox=report.get('candidate_sandbox'),
         cards=[{k:r.get(k) for k in ('candidate_id','canonical_name','printing_id','quantity','category')} for r in report['cards']],
         total=report['total_cards'],unresolved=report['unresolved'],

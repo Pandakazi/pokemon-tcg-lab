@@ -126,7 +126,8 @@ def retry_context(source,envelope,sources,attempt,proposal):
         eligible_add_candidate_ids=available,source_artifact_id=source['id'],source_artifact_hash=source_hash(source))
     # Retry is a compact new transaction. Required IDs survive existing budget fit.
     from .agent_context_budget import fit
-    retry=fit(retry,23000)
+    from .agent_capacity import STANDARD
+    retry=fit(retry,STANDARD.context_bytes)
     from .rules.models import digest
     retry['content_hash']=digest({k:v for k,v in retry.items() if k!='content_hash'})
     return retry

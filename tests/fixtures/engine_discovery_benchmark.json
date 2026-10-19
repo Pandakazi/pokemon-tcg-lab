@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "protocol": "Frozen source-based transformations and adversarial opaque-identity ordering; never label candidates from interpreter or planner output. Expected reference chains are distinct from any other independently valid chains. No external rules-expert certification.",
+  "families": [
+    {"id": "counter-pair", "base": "counters-direct-two", "helper": "place", "kind": "unpaid_counter_cost"},
+    {"id": "counter-bridge", "base": "counters-bridge-three", "helper": "bridge", "kind": "opponent_source"},
+    {"id": "energy-bridge", "base": "energy-bridge-three", "helper": "return", "kind": "insufficient_attached_energy"},
+    {"id": "card-four", "base": "cards-bridge-four", "helper": "mill", "kind": "insufficient_top_cards"}
+  ],
+  "variants": [
+    {"id": "fire-one", "symbol": "R", "type": "Fire", "scale": 1},
+    {"id": "water-two", "symbol": "W", "type": "Water", "scale": 2},
+    {"id": "psychic-three", "symbol": "P", "type": "Psychic", "scale": 3},
+    {"id": "metal-one", "symbol": "M", "type": "Metal", "scale": 1},
+    {"id": "darkness-two", "symbol": "D", "type": "Darkness", "scale": 2}
+  ],
+  "partitions": [
+    {"id": "development", "salt": "opaque-alpha", "distractors": 4},
+    {"id": "heldout", "salt": "opaque-omega", "distractors": 8}
+  ],
+  "negative_mutations": "Unavailable quantities or costs; counter-bridge counters start on opponent Active, which no declared bridge consumes. This avoids accidentally enabling the opponent-Bench decoys.",
+  "controls": "All 25 frozen Milestone 4 source scenarios, including published unresolved cards; Volcanion is only one control and is absent from the new challenge families.",
+  "limits": {"cards": 4, "hypotheses": 8, "retrieval_calls": 16, "branching": 4, "expansions": 64, "actions": 16, "seconds": 10, "evidence_bytes": 23000, "retrieval_bytes": 2000000, "pages": 3},
+  "selection": "Require zero annotated negative completions, independent flow violations, source losses, and budget violations. Then compare heldout and overall reference-chain recall, valid complete-combination diversity, runtime, and traced memory. This selects a search algorithm, never ranks cards or engines strategically."
+}

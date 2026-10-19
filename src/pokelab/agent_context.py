@@ -53,9 +53,11 @@ def finish(request, evidence, references, requested, omitted, unavailable, cap, 
     return packet
 
 
-def build(request: Request, sources, *, cap_bytes=24576, trusted_rules=None):
+def build(request: Request, sources, *, cap_bytes=24576, trusted_rules=None, workload=None):
     request=Request.model_validate(request.model_dump())
-    if type(cap_bytes) is not int or not 4096 <= cap_bytes <= 24576: raise ValueError('Budget must be 4096..24576 bytes')
+    from .agent_capacity import capacity
+    ceiling=24576 if workload is None else capacity(workload).context_bytes
+    if type(cap_bytes) is not int or not 4096 <= cap_bytes <= ceiling: raise ValueError('Invalid evidence byte budget')
     items, refs, omissions, unavailable = [], [], [], []
     requested=['card','deck','ownership','competitive','rules']
     if request.archetype or request.observation: requested.append('observation')

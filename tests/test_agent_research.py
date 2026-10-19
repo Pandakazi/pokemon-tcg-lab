@@ -46,7 +46,7 @@ def service(sources, callback=None, provider='openrouter', model='organization/m
     def handle(request):
         body=json.loads(request.content)
         assert 'authorization' not in request.headers
-        assert body['model'] == model and body['max_tokens'] == 4096
+        assert body['model'] == model and body['max_tokens'] == 8192
         if provider == 'openrouter':
             assert body['provider'] == {'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0,'request':0}}
         envelope=json.loads(body['messages'][1]['content'])
@@ -102,7 +102,7 @@ def test_gemini_structured_research_still_validates_locally(setup,monkeypatch,ca
         calls.append(1);body=json.loads(request.content)
         assert str(request.url)=='https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
         assert 'authorization' not in request.headers
-        assert body['model']=='gemini-3.5-flash-lite' and body['max_tokens']==4096
+        assert body['model']=='gemini-3.5-flash-lite' and body['max_tokens']==8192
         assert body['response_format']=={'type':'json_schema','json_schema':{
             'name':'pokelab_research_answer','strict':True,'schema':agent.Answer.model_json_schema()}}
         schema=body['response_format']['json_schema']['schema']

@@ -102,20 +102,29 @@ export function UsageTrend({series,start,end}:{series:Research['trend'];start?:s
  {point&&<div className="trend-point" aria-live="polite">{point}{series.filter(s=>!hidden.includes(s.window)).map(s=>{const p=s.points.find(p=>p.date===point);return <span key={s.window}>{label(s.window)}: {p?.usage_percent===null||p?.usage_percent===undefined?'Unavailable':`${pct(p.usage_percent)}`} · {p?.sample_size??0} eligible decklists</span>})}</div>}
  <p className="source-note">Rolling calendar-day windows; Format is cumulative from the configured start. Points are observed event dates; connecting lines are guides, not additional observations. Empty samples remain unavailable.</p></>
 }
+export const competitiveSections = [
+ {id:'competitive-overview',label:'Competitive Overview'},
+ {id:'competitive-copy-distribution',label:'Copy Distribution'},
+ {id:'competitive-usage-trend',label:'Usage Trend'},
+ {id:'competitive-archetypes',label:'Archetypes'},
+ {id:'competitive-associated-cards',label:'Associated Cards'},
+ {id:'competitive-evidence',label:'Evidence / Dataset'},
+] as const
+
 export function CompetitiveDashboard({id}:{id:string}) {
  const {data,error}=useResearch(id)
  return <section className="competitive-dashboard" aria-label="Competitive research"><h2>Competitive research</h2><CompetitiveWindows formatAvailable={data?.format_available}/><State data={data} error={error}/>
  {data&&<>
-  <section><h3>Competitive Overview</h3><dl><dt>Usage</dt><dd>{pct(data.usage_percent)}</dd><dt>Average copies in decks using card</dt><dd>{decimal(data.average_copies)}</dd><dt>Decks using card</dt><dd>{data.included_decks}</dd><dt>Eligible sample</dt><dd>{data.sample_size}</dd></dl></section>
-  <section><h3>Copy Distribution</h3><p>Among decks using this functional card.</p><ul className="copy-distribution">{data.copy_distribution.map(d=><li key={d.copies}><strong>{d.copies}</strong> {pct(d.percent)} · {d.decks} decks</li>)}</ul></section>
-  <section><h3>Usage Trend</h3><UsageTrend series={data.trend} start={data.trend_start} end={data.trend_end}/></section>
-  <section><h3>Archetypes</h3><p>Where played: share of decks containing this card. Prevalence: share within the archetype; at least {data.archetype_prevalence_min_decks} eligible archetype decklists required.</p>
+  <section id={competitiveSections[0].id} tabIndex={-1}><h3>{competitiveSections[0].label}</h3><dl><dt>Usage</dt><dd>{pct(data.usage_percent)}</dd><dt>Average copies in decks using card</dt><dd>{decimal(data.average_copies)}</dd><dt>Decks using card</dt><dd>{data.included_decks}</dd><dt>Eligible sample</dt><dd>{data.sample_size}</dd></dl></section>
+  <section id={competitiveSections[1].id} tabIndex={-1}><h3>{competitiveSections[1].label}</h3><p>Among decks using this functional card.</p><ul className="copy-distribution">{data.copy_distribution.map(d=><li key={d.copies}><strong>{d.copies}</strong> {pct(d.percent)} · {d.decks} decks</li>)}</ul></section>
+  <section id={competitiveSections[2].id} tabIndex={-1}><h3>{competitiveSections[2].label}</h3><UsageTrend series={data.trend} start={data.trend_start} end={data.trend_end}/></section>
+  <section id={competitiveSections[3].id} tabIndex={-1}><h3>{competitiveSections[3].label}</h3><p>Where played: share of decks containing this card. Prevalence: share within the archetype; at least {data.archetype_prevalence_min_decks} eligible archetype decklists required.</p>
    {!data.archetypes.length?<p>No archetype observations.</p>:<div className="research-table"><table><thead><tr><th>Archetype</th><th>Where played</th><th>Prevalence within archetype</th><th>Eligible decks</th></tr></thead><tbody>{data.archetypes.map(a=><tr key={a.id}><th><ArchetypeLink archetype={a}/></th><td>{pct(a.share_percent)}</td><td>{a.status==='insufficient_sample'?`Insufficient sample for prevalence — ${decklists(a.eligible_decks)}`:a.status==='unclassified'?'Unclassified':pct(a.prevalence_percent)}</td><td>{a.eligible_decks}{a.eligible_decks>0&&a.research_id&&<p><ArchetypeLink archetype={a}>Explore {a.eligible_decks} decks →</ArchetypeLink></p>}</td></tr>)}</tbody></table></div>}</section>
 
-  <section><h3>Associated Cards</h3><p>Co-occurrence is the percentage of decks using this card that also use the associated card. Lift compares that frequency with the overall eligible field. It does not establish causation.</p>
+  <section id={competitiveSections[4].id} tabIndex={-1}><h3>{competitiveSections[4].label}</h3><p>Co-occurrence is the percentage of decks using this card that also use the associated card. Lift compares that frequency with the overall eligible field. It does not establish causation.</p>
    {data.associated_cards.length?<div className="research-table"><table><thead><tr><th>Card</th><th>Co-occurrence</th><th>Field usage</th><th>Association / lift</th><th>Joint decks</th></tr></thead><tbody>{data.associated_cards.map(p=><tr key={p.functional_id}><th><AssociatedCardPreview name={p.name} imageUrl={p.image_url}/></th><td>{pct(p.cooccurrence_percent)}</td><td>{pct(p.field_percent)}</td><td>{p.lift.toFixed(2)}×</td><td>{p.decks}</td></tr>)}</tbody></table></div>:<p>{data.association_status==='insufficient_sample'?`Insufficient sample — ${data.included_decks} decks using this card`:'No pairs meet the sample safeguards.'}</p>}
    <p className="source-note">Minimum 5 decks using this card and 3 joint observations. Ordered by conservative association (95% Wilson lower bound / field frequency), then lift.</p></section>
-  <section><h3>Evidence / Dataset</h3><p>Source: <a href="https://limitlesstcg.com/tournaments" target="_blank" rel="noreferrer">Limitless tournament database</a> · {label(data.window)} · {data.period_start??'Start unavailable'} through {data.period_end}</p><Sample data={data}/><p>Last updated: {data.last_updated??'Not yet ingested'}<br/>Published lists: {data.published_decklists}<br/>Format start: {data.format_start??'Not configured'}</p>
+  <section id={competitiveSections[5].id} tabIndex={-1}><h3>{competitiveSections[5].label}</h3><p>Source: <a href="https://limitlesstcg.com/tournaments" target="_blank" rel="noreferrer">Limitless tournament database</a> · {label(data.window)} · {data.period_start??'Start unavailable'} through {data.period_end}</p><Sample data={data}/><p>Last updated: {data.last_updated??'Not yet ingested'}<br/>Published lists: {data.published_decklists}<br/>Format start: {data.format_start??'Not configured'}</p>
    <p>Usage = fully mapped published lists containing this functional card / all fully mapped published lists in the selected window. This is a cached sample of international Standard tournament results, not all tournament entrants. Unknown archetypes remain in the field denominator.</p>
    <details><summary>Tournament provenance</summary><ul>{data.provenance.map(e=><li key={e.id}><a href={e.url} target="_blank" rel="noreferrer">{e.name}</a> · {e.date} · fetched {e.fetched_at}</li>)}</ul></details></section>
  </>}

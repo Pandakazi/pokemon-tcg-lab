@@ -301,7 +301,9 @@ def classify(question, profile):
     return Intent(categories=tuple(i for i in INTENTS if i in found) or ('UNKNOWN',),card_references=references)
 
 
-def select_evidence(profile, question):
+def select_evidence(profile, question, *, cap_bytes=EVIDENCE_BYTES):
+    from .agent_capacity import DEEP
+    if type(cap_bytes) is not int or not 4096<=cap_bytes<=DEEP.context_bytes:raise ValueError("Invalid evidence byte budget")
     if profile.configuration_hash != digest(configuration()):
         raise ValueError('Profile configuration differs; rebuild from the local snapshot')
     intent = classify(question,profile); categories = set(intent.categories); candidates = []
@@ -390,7 +392,7 @@ def select_evidence(profile, question):
     def assemble(items):
         used = {r for item in items for r in item.references}; size = 0
         for _ in range(12):
-            value = Packet(profile_hash=profile.content_hash,question=question,intent=intent,evidence=tuple(items),
+            value = Packet(profile_hash=profile.content_hash,question=question,intent=intent,evidence=tuple(items),cap_bytes=cap_bytes,
                 references=tuple(references[r] for r in sorted(used)),serialized_bytes=size,content_hash='0'*64,
                 coverage=Coverage(requested=intent.categories,included=tuple(sorted({i.kind for i in items})),
                     omitted=tuple(f'{k}:{v}' for k,v in sorted(omissions.items())),unavailable=profile.unavailable))
@@ -404,10 +406,10 @@ def select_evidence(profile, question):
             omissions['dependency/deviation']+=1
             continue
         if counts[item.kind] >= caps.get(item.kind,1): omissions['cap/'+item.kind]+=1; continue
-        if len(canonical(assemble([*kept,item])).encode()) > EVIDENCE_BYTES-512:
+        if len(canonical(assemble([*kept,item])).encode()) > cap_bytes-512:
             omissions['budget/'+item.kind]+=1; continue
         kept.append(item);counts[item.kind]+=1
     result=assemble(kept)
-    if result.serialized_bytes>EVIDENCE_BYTES or not {'deck','population'} <= set(result.coverage.included):
+    if result.serialized_bytes>cap_bytes or not {'deck','population'} <= set(result.coverage.included):
         raise ValueError('Mandatory evidence exceeds budget')
     return result

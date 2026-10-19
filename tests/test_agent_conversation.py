@@ -23,7 +23,7 @@ def service(sources, transform=lambda value:value, finish='stop'):
         body=json.loads(req.content);calls.append(body)
         assert 'authorization' not in req.headers
         assert body['provider']=={'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0,'request':0}}
-        assert body['max_tokens']==4096 and body['messages'][0]['content']==c.provider_contract(json.loads(body['messages'][1]['content'])['lifecycle'])[0]
+        assert body['max_tokens']==8192 and body['messages'][0]['content']==c.provider_contract(json.loads(body['messages'][1]['content'])['lifecycle'])[0]
         envelope=json.loads(body['messages'][1]['content'])
         assert len((c.SYSTEM+a.canonical(envelope)).encode())<=32768
         return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(transform(output(envelope)))},'finish_reason':finish}]})

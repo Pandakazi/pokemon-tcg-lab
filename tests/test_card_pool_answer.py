@@ -21,7 +21,7 @@ def run(sources,monkeypatch,body):
     def handle(request):
         calls.append(json.loads(request.content))
         assert calls[-1]['provider']=={'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0,'request':0}}
-        assert calls[-1]['max_tokens']==4096
+        assert calls[-1]['max_tokens']==16384
         assert calls[-1]['messages'][0]['content']==c.SYSTEM
         assert json.loads(calls[-1]['messages'][1]['content'])['content_hash']==e.content_hash
         return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(body)},'finish_reason':'stop'}]})

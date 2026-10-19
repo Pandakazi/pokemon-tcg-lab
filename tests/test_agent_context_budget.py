@@ -32,7 +32,7 @@ def test_pm_exact_change_preserves_task_under_pressure_and_applies(cohort):
     r=ask(svc,CHANGES,key)
     assert r['status']=='answered' and len(calls)==1,r
     e=calls[0]
-    assert len(canonical(e).encode())<=23000
+    assert len(canonical(e).encode())<=131072
     assert e['context_budget']['before_bytes']>23000
     assert e['question']==CHANGES and e['generated_intent']=='RECOMMEND'
     assert e['build_constraints']==dict(format='standard',target_total=60,all_slots_resolved=True,all_slots_standard_legal=True)
@@ -42,7 +42,7 @@ def test_pm_exact_change_preserves_task_under_pressure_and_applies(cohort):
     assert deck['cards']==[{k:r[k] for k in ('candidate_id','canonical_name','printing_id','quantity')} for r in original['report']['cards']]
     assert [r['candidate_id'] for r in e['candidate_sandbox']['candidates']]==[r['candidate_id'] for r in original['report']['candidate_sandbox']['candidates']]
     trims=e['context_budget']['trims']
-    assert trims.index('deduplicate_provenance')<trims.index('compact_candidate_support')
+    assert trims==[]  # Below the new ceiling: retain support without forced compaction.
     assert 'printed_fact_review' not in r['answer']['notices'] and not r['answer']['facts'] and not e['proof_requested']
     text=' '.join(p['text'] for p in r['answer']['paragraphs'])
     assert 'Cut: 1' in text and 'Add: 1' in text
@@ -103,18 +103,24 @@ def test_all_optional_tiers_can_degrade_without_mutating_saved_context(cohort):
     from pokelab.agent_conversation import context
     from pokelab.agent_context_sources import Sources
     envelope=context(ResearchRequest(scope='conversation',question=CHANGES),Sources(**cohort.paths),svc.conversations.get(key))
+    # Discussion, like construction and changes, retains complete mechanics.
+    envelope['generated_intent']='DISCUSS';envelope['lifecycle']='EXPLORE'
     # Force the floor by huge support fields, but keep current task and IDs small.
-    for r in envelope['candidate_sandbox']['candidates']:r['effect']='optional printed '*2000
+    for r in envelope['candidate_sandbox']['candidates']:r['ranking_provenance']='duplicate provenance '*2000
     envelope['candidate_sandbox']['competitive_prior']={'optional':'x'*30000}
     envelope['evidence'].append(dict(id='extra',kind='evidence',value='x'*30000))
     envelope['history']=[dict(optional='x'*30000)]
     envelope['artifacts']['old']={'optional':'x'*30000}
-    before=deepcopy(envelope);compacted=fit(envelope,14000)
+    before=deepcopy(envelope);compacted=fit(envelope,23000)
     assert envelope==before
     assert compacted['current_generated_deck']==before['current_generated_deck']
-    assert compacted['context_budget']['trims']==['deduplicate_provenance','duplicate_generated_artifact','compact_candidate_support','optional_card_evidence','older_conversation','optional_printed_text','optional_competitive_support','other_historical_artifacts']
-    assert len(canonical(compacted).encode())<14000
+    assert compacted['context_budget']['trims']==['deduplicate_provenance','duplicate_generated_artifact','compact_candidate_support','optional_card_evidence','older_conversation','optional_competitive_support','other_historical_artifacts']
+    assert len(canonical(compacted).encode())<=23000
+    from pokelab.agent_context_budget import RequiredContextOverflow
+    with pytest.raises(RequiredContextOverflow):fit(envelope,14000)
     assert [r['candidate_id'] for r in compacted['candidate_sandbox']['candidates']]==[r['candidate_id'] for r in before['candidate_sandbox']['candidates']]
+    for old,new in zip(before['candidate_sandbox']['candidates'],compacted['candidate_sandbox']['candidates'],strict=True):
+        assert new=={k:v for k,v in old.items() if k not in ('rarity','ranking_provenance','presentation_provenance')}
 
 
 def test_card_question_containing_sandbox_is_not_system_route(cohort):
@@ -128,7 +134,7 @@ def test_local_product_question_does_not_require_provider_configuration(stores,m
     monkeypatch.setattr(svc,'configured',lambda:pytest.fail('local explanation must not configure provider'))
     r=ask(svc,'What is the evidence budget?')
     assert r['status']=='answered' and not calls
-    assert '23,000 bytes' in r['answer']['paragraphs'][0]['text']
+    assert '131,072 bytes' in r['answer']['paragraphs'][0]['text']
 
 
 def test_selected_printing_and_active_snapshot_survive_last_optional_tier():

@@ -40,7 +40,7 @@ test('real variation allocations, defaults, aggregate tooltip and reload persist
  const a=variants[0],b=variants.find((v:any)=>v.id!==a.id||v.ownership.variant!==a.ownership.variant)
  expect(b).toBeTruthy()
  const detail=`/deck-builder/cards/${card.id}`
- await page.goto(detail);await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.goto(detail);await page.getByRole('tab',{name:'Variations',exact:true}).click()
  const first=page.locator(`[data-variation="${a.id}:${a.ownership.variant}"]`),second=page.locator(`[data-variation="${b.id}:${b.ownership.variant}"]`)
  const checkSettled=async()=>{
   await expect(first).toHaveCSS('border-top-width','1px')
@@ -62,7 +62,7 @@ test('real variation allocations, defaults, aggregate tooltip and reload persist
  await tray.getByRole('button',{name:'Save',exact:true}).click();await expect(tray.locator('footer')).toContainText('Saved')
  const saved=await (await request.get('/api/v1/deck-workspace')).json()
  expect(saved.defaults[card.deck_identity]).toMatchObject({printing_id:b.id,variant:b.ownership.variant})
- await page.reload();await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.reload();await page.getByRole('tab',{name:'Variations',exact:true}).click()
  await expect(first.getByRole('status')).toHaveText('1');await expect(second.getByRole('status')).toHaveText('2')
  expect((await (await request.get('/api/v1/deck-workspace')).json()).deck.entries).toEqual(saved.deck.entries)
  await checkSettled()
@@ -102,7 +102,7 @@ test('real variation allocations, defaults, aggregate tooltip and reload persist
  expect(updated.deck.entries[0].allocations.find((v:any)=>v.printing_id===b.id&&v.variant===b.ownership.variant).quantity).toBe(3)
  await tile.locator('.card-art img').hover()
  await expect(page.locator('.competitive-popup strong').filter({hasText:'4 Cards in deck'})).toBeVisible()
- await page.goto(detail);await page.getByRole('button',{name:'Variations',exact:true}).click()
+ await page.goto(detail);await page.getByRole('tab',{name:'Variations',exact:true}).click()
  await checkSettled()
  await expect(first.getByRole('status')).toHaveText('1');await expect(second.getByRole('status')).toHaveText('3')
  // At 1100px the established Agent drawer overlays the tray. Dismiss it

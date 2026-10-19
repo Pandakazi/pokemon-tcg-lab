@@ -19,6 +19,7 @@ from .decks import Decks, DeckCommand, DeckConflict, ResearchCopy, deck_identity
 from .images import TCGdexImages
 from .library_identity import library_signature, basic_image_priority, REPRESENTATIVE_ORDER_SQL
 from .variation_families import variation_members
+from .card_name_references import CardReferenceQuery, named_card_references
 from .web_models import LibraryQuery, CardPage, CardDetail, Status, Ownership, QuantityWrite, Preference, VariationPage, Category
 
 
@@ -459,6 +460,15 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
             result['filter_options'] = filter_options(cards, query.category)
             return result
         except (sqlite3.Error, OSError, ValueError):
+            raise unavailable() from None
+
+    @app.post('/api/v1/card-name-references')
+    def card_references(query: CardReferenceQuery):
+        try:
+            with closing(cards.connect()) as db:
+                cards._ready(db)
+                return named_card_references(db, query.text)
+        except (sqlite3.Error, OSError, ValueError, CardLookupError):
             raise unavailable() from None
 
     @app.get('/api/v1/cards/{printing_id}', response_model=CardDetail, response_model_exclude_unset=True)

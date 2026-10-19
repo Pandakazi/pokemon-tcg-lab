@@ -1,3 +1,4 @@
+import {WorkspacePanes} from './WorkspacePanes'
 import { useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { LibraryControls, TopBar } from './Shell'
@@ -105,6 +106,9 @@ function ApplicationWorkspace({agentPolicy}:{agentPolicy:'conversational_default
  const panelOpen=builder?builderAgentOpen:agentOpen
  const {selected}=useResearchAgent()
  useEffect(()=>{if(selected){setAgentOpen(true);setBuilderAgentOpen(true)}},[selected])
+ useEffect(()=>{
+  if(selected&&panelOpen)document.getElementById(agentPolicy==='strict_research'||selected.pool?'research-question':'conversation-question')?.focus()
+ },[selected,panelOpen,agentPolicy])
  const navigate=useNavigate(), location=useLocation()
  const lastLibrary=useRef('/'),lastCollection=useRef('/collection'),lastBuilder=useRef('/deck-builder')
  useEffect(()=>{if(location.pathname==='/')lastLibrary.current='/'+location.search;if(location.pathname==='/collection')lastCollection.current='/collection'+location.search;if(location.pathname==='/deck-builder')lastBuilder.current='/deck-builder'+location.search},[location])
@@ -121,10 +125,10 @@ function ApplicationWorkspace({agentPolicy}:{agentPolicy:'conversational_default
    <Route path="/deck-builder/tournament-decks/:key" element={<TournamentDeckResearch/>}/>
    <Route path="*" element={<main className="gallery-scroll"><h1>Page not found</h1><Link to="/">Open library</Link></main>}/>
   </Routes>
-  <DeckTray/>
-  {agentPolicy==='strict_research'?<ResearchPanel open={panelOpen} toggle={()=>builder?setBuilderAgentOpen(v=>!v):setAgentOpen(v=>!v)}/>:<ConversationPanel open={panelOpen} toggle={()=>builder?setBuilderAgentOpen(v=>!v):setAgentOpen(v=>!v)}/>}</div>
+  <WorkspacePanes deck={builder?<DeckTray/>:undefined} agentOpen={panelOpen} onAgentOpenChange={open=>builder?setBuilderAgentOpen(open):setAgentOpen(open)}>
+  {agentPolicy==='strict_research'?<ResearchPanel open={panelOpen} toggle={()=>builder?setBuilderAgentOpen(v=>!v):setAgentOpen(v=>!v)}/>:<><div style={{display:selected?.pool?'none':'contents'}}><ConversationPanel open={panelOpen} toggle={()=>builder?setBuilderAgentOpen(v=>!v):setAgentOpen(v=>!v)}/></div>{selected?.pool&&<ResearchPanel open={panelOpen} toggle={()=>builder?setBuilderAgentOpen(v=>!v):setAgentOpen(v=>!v)}/>}</>}</WorkspacePanes></div>
  </div>
 }
-export function Application({agentPolicy='conversational_default'}:{agentPolicy?:'conversational_default'|'strict_research'}={}) {return <DeckProvider><ResearchAgentProvider><ApplicationWorkspace agentPolicy={agentPolicy}/></ResearchAgentProvider></DeckProvider>}
+export function Application({agentPolicy='conversational_default'}:{agentPolicy?:'conversational_default'|'strict_research'}={}) {return <DeckProvider><ResearchAgentProvider preserveSelection={agentPolicy==='conversational_default'}><ApplicationWorkspace agentPolicy={agentPolicy}/></ResearchAgentProvider></DeckProvider>}
 // Query controls must update synchronously with the URL, not in a delayed transition.
 export default function App() {return <BrowserRouter useTransitions={false}><CompetitiveProvider><Application/></CompetitiveProvider></BrowserRouter>}

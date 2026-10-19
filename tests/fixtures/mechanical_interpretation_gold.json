@@ -1,0 +1,5194 @@
+{
+  "version": 1,
+  "oracle": "Expected actions and fields manually authored from printed source text, independently of interpreter output. Not an external rules-expert certification.",
+  "cards": {
+    "me02-094": {
+      "card": {
+        "category": "Trainer",
+        "id": "me02-094",
+        "illustrator": "Studio Bora Inc.",
+        "image": "https://assets.tcgdex.net/en/me/me02/094",
+        "localId": "094",
+        "name": "Wondrous Patch",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 94,
+            "total": 130
+          },
+          "id": "me02",
+          "logo": "https://assets.tcgdex.net/en/me/me02/logo",
+          "name": "Phantasmal Flames"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 857669,
+              "tcgplayer": 662241,
+              "cardtrader": 356880
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 857669,
+                "avg": 0.06,
+                "low": 0.02,
+                "trend": 0.04,
+                "avg1": 0.04,
+                "avg7": 0.04,
+                "avg30": 0.05,
+                "avg-holo": 0.15,
+                "low-holo": 0.02,
+                "trend-holo": 0.14,
+                "avg1-holo": 0.13,
+                "avg7-holo": 0.11,
+                "avg30-holo": 0.15
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.993Z",
+                "normal": {
+                  "productId": 662241,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.21,
+                  "highPrice": 999,
+                  "marketPrice": 0.25,
+                  "directLowPrice": 0.12
+                },
+                "reverse-holofoil": {
+                  "productId": 662241,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.26,
+                  "highPrice": 999,
+                  "marketPrice": 0.24,
+                  "directLowPrice": 0.25
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 857669,
+              "tcgplayer": 662241,
+              "cardtrader": 356880
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 857669,
+                "avg": 0.06,
+                "low": 0.02,
+                "trend": 0.04,
+                "avg1": 0.04,
+                "avg7": 0.04,
+                "avg30": 0.05,
+                "avg-holo": 0.15,
+                "low-holo": 0.02,
+                "trend-holo": 0.14,
+                "avg1-holo": 0.13,
+                "avg7-holo": 0.11,
+                "avg30-holo": 0.15
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.993Z",
+                "normal": {
+                  "productId": 662241,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.21,
+                  "highPrice": 999,
+                  "marketPrice": 0.25,
+                  "directLowPrice": 0.12
+                },
+                "reverse-holofoil": {
+                  "productId": 662241,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.26,
+                  "highPrice": 999,
+                  "marketPrice": 0.24,
+                  "directLowPrice": 0.25
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Attach a Basic {P} Energy card from your discard pile to 1 of your Benched {P} Pokémon.",
+        "trainerType": "Item",
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-16T13:05:43+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.696Z",
+            "unit": "EUR",
+            "idProduct": 857669,
+            "avg": 0.06,
+            "low": 0.02,
+            "trend": 0.04,
+            "avg1": 0.04,
+            "avg7": 0.04,
+            "avg30": 0.05,
+            "avg-holo": 0.15,
+            "low-holo": 0.02,
+            "trend-holo": 0.14,
+            "avg1-holo": 0.13,
+            "avg7-holo": 0.11,
+            "avg30-holo": 0.15
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.993Z",
+            "normal": {
+              "productId": 662241,
+              "lowPrice": 0.01,
+              "midPrice": 0.21,
+              "highPrice": 999,
+              "marketPrice": 0.25,
+              "directLowPrice": 0.12
+            },
+            "reverse-holofoil": {
+              "productId": 662241,
+              "lowPrice": 0.01,
+              "midPrice": 0.26,
+              "highPrice": 999,
+              "marketPrice": 0.24,
+              "directLowPrice": 0.25
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:37:39.407793+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me02-094"
+    },
+    "me04-079": {
+      "card": {
+        "category": "Trainer",
+        "id": "me04-079",
+        "illustrator": "Souichirou Gunjima",
+        "image": "https://assets.tcgdex.net/en/me/me04/079",
+        "localId": "079",
+        "name": "Philippe",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 122
+          },
+          "id": "me04",
+          "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+          "name": "Chaos Rising",
+          "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886471,
+              "tcgplayer": 693532
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 886471,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.16,
+                "avg7-holo": 0.08,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "reverse-holofoil": {
+                  "productId": 693532,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.23,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.19,
+                  "directLowPrice": 0.04
+                },
+                "normal": {
+                  "productId": 693532,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 4,
+                  "marketPrice": 0.09,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886471,
+              "tcgplayer": 693532
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 886471,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.16,
+                "avg7-holo": 0.08,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "reverse-holofoil": {
+                  "productId": 693532,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.23,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.19,
+                  "directLowPrice": 0.04
+                },
+                "normal": {
+                  "productId": 693532,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 4,
+                  "marketPrice": 0.09,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon.",
+        "trainerType": "Supporter",
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-16T13:47:50+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.696Z",
+            "unit": "EUR",
+            "idProduct": 886471,
+            "avg": 0.05,
+            "low": 0.02,
+            "trend": 0.05,
+            "avg1": 0.02,
+            "avg7": 0.03,
+            "avg30": 0.04,
+            "avg-holo": 0.1,
+            "low-holo": 0.02,
+            "trend-holo": 0.09,
+            "avg1-holo": 0.16,
+            "avg7-holo": 0.08,
+            "avg30-holo": 0.09
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.707Z",
+            "reverse-holofoil": {
+              "productId": 693532,
+              "lowPrice": 0.01,
+              "midPrice": 0.23,
+              "highPrice": 6.99,
+              "marketPrice": 0.19,
+              "directLowPrice": 0.04
+            },
+            "normal": {
+              "productId": 693532,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 4,
+              "marketPrice": 0.09,
+              "directLowPrice": 0.03
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:37:13.876105+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me04-079"
+    },
+    "me02.5-214": {
+      "card": {
+        "category": "Trainer",
+        "id": "me02.5-214",
+        "illustrator": "Teeziro",
+        "image": "https://assets.tcgdex.net/en/me/me02.5/214",
+        "localId": "214",
+        "name": "Urbain",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 217,
+            "total": 295
+          },
+          "id": "me02.5",
+          "logo": "https://assets.tcgdex.net/en/me/me02.5/logo",
+          "name": "Ascended Heroes",
+          "symbol": "https://assets.tcgdex.net/univ/me/me02.5/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 869825,
+              "tcgplayer": 676026
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.678Z",
+                "unit": "EUR",
+                "idProduct": 869825,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.03,
+                "avg7": 0.02,
+                "avg30": 0.04,
+                "avg-holo": 0.24,
+                "low-holo": 0.02,
+                "trend-holo": 0.24,
+                "avg1-holo": 0.24,
+                "avg7-holo": 0.28,
+                "avg30-holo": 0.23
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.405Z",
+                "reverse-holofoil": {
+                  "productId": 676026,
+                  "lowPrice": 0.12,
+                  "midPrice": 0.32,
+                  "highPrice": 2.18,
+                  "marketPrice": 0.33,
+                  "directLowPrice": null
+                },
+                "normal": {
+                  "productId": 676026,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.18,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.16,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 869825,
+              "tcgplayer": 676026
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.678Z",
+                "unit": "EUR",
+                "idProduct": 869825,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.05,
+                "avg1": 0.03,
+                "avg7": 0.02,
+                "avg30": 0.04,
+                "avg-holo": 0.24,
+                "low-holo": 0.02,
+                "trend-holo": 0.24,
+                "avg1-holo": 0.24,
+                "avg7-holo": 0.28,
+                "avg30-holo": 0.23
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.405Z",
+                "reverse-holofoil": {
+                  "productId": 676026,
+                  "lowPrice": 0.12,
+                  "midPrice": 0.32,
+                  "highPrice": 2.18,
+                  "marketPrice": 0.33,
+                  "directLowPrice": null
+                },
+                "normal": {
+                  "productId": 676026,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.18,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.16,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Draw 3 cards.",
+        "trainerType": "Supporter",
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:34:26+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.678Z",
+            "unit": "EUR",
+            "idProduct": 869825,
+            "avg": 0.05,
+            "low": 0.02,
+            "trend": 0.05,
+            "avg1": 0.03,
+            "avg7": 0.02,
+            "avg30": 0.04,
+            "avg-holo": 0.24,
+            "low-holo": 0.02,
+            "trend-holo": 0.24,
+            "avg1-holo": 0.24,
+            "avg7-holo": 0.28,
+            "avg30-holo": 0.23
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.405Z",
+            "reverse-holofoil": {
+              "productId": 676026,
+              "lowPrice": 0.12,
+              "midPrice": 0.32,
+              "highPrice": 2.18,
+              "marketPrice": 0.33,
+              "directLowPrice": null
+            },
+            "normal": {
+              "productId": 676026,
+              "lowPrice": 0.01,
+              "midPrice": 0.18,
+              "highPrice": 19.94,
+              "marketPrice": 0.16,
+              "directLowPrice": 0.03
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:39:06.904667+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me02.5-214"
+    },
+    "me03-074": {
+      "card": {
+        "category": "Trainer",
+        "id": "me03-074",
+        "illustrator": "Toyste Beach",
+        "image": "https://assets.tcgdex.net/en/me/me03/074",
+        "localId": "074",
+        "name": "Hole-Digging Shovel",
+        "rarity": "Common",
+        "set": {
+          "cardCount": {
+            "official": 88,
+            "total": 124
+          },
+          "id": "me03",
+          "logo": "https://assets.tcgdex.net/en/me/me03/logo",
+          "name": "Perfect Order",
+          "symbol": "https://assets.tcgdex.net/univ/me/me03/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "tcgplayer": 684330,
+              "cardmarket": 877490
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 877490,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.03,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.08,
+                "low-holo": 0.02,
+                "trend-holo": 0.08,
+                "avg1-holo": 0.12,
+                "avg7-holo": 0.09,
+                "avg30-holo": 0.08
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.491Z",
+                "normal": {
+                  "productId": 684330,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.11,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 684330,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.22,
+                  "highPrice": 26,
+                  "marketPrice": 0.23,
+                  "directLowPrice": 0.15
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "tcgplayer": 684330,
+              "cardmarket": 877490
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 877490,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.03,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.08,
+                "low-holo": 0.02,
+                "trend-holo": 0.08,
+                "avg1-holo": 0.12,
+                "avg7-holo": 0.09,
+                "avg30-holo": 0.08
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.491Z",
+                "normal": {
+                  "productId": 684330,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.11,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 684330,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.22,
+                  "highPrice": 26,
+                  "marketPrice": 0.23,
+                  "directLowPrice": 0.15
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Discard the top 2 cards of your deck.",
+        "trainerType": "Item",
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:34:47+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.690Z",
+            "unit": "EUR",
+            "idProduct": 877490,
+            "avg": 0.04,
+            "low": 0.02,
+            "trend": 0.03,
+            "avg1": 0.03,
+            "avg7": 0.03,
+            "avg30": 0.04,
+            "avg-holo": 0.08,
+            "low-holo": 0.02,
+            "trend-holo": 0.08,
+            "avg1-holo": 0.12,
+            "avg7-holo": 0.09,
+            "avg30-holo": 0.08
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.491Z",
+            "normal": {
+              "productId": 684330,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 19.94,
+              "marketPrice": 0.11,
+              "directLowPrice": 0.01
+            },
+            "reverse-holofoil": {
+              "productId": 684330,
+              "lowPrice": 0.01,
+              "midPrice": 0.22,
+              "highPrice": 26,
+              "marketPrice": 0.23,
+              "directLowPrice": 0.15
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:37:05.699684+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me03-074"
+    },
+    "sv05-152": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv05-152",
+        "illustrator": "Toyste Beach",
+        "image": "https://assets.tcgdex.net/en/sv/sv05/152",
+        "localId": "152",
+        "name": "Hero's Cape",
+        "rarity": "ACE SPEC Rare",
+        "set": {
+          "cardCount": {
+            "official": 162,
+            "total": 218
+          },
+          "id": "sv05",
+          "name": "Temporal Forces",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv05/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 760782,
+              "tcgplayer": 542667
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 760782,
+                "avg": 14.42,
+                "low": 10,
+                "trend": 15.84,
+                "avg1": 11.25,
+                "avg7": 15.93,
+                "avg30": 14.74,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.443Z",
+                "holofoil": {
+                  "productId": 542667,
+                  "lowPrice": 23,
+                  "midPrice": 31.84,
+                  "highPrice": 123.84,
+                  "marketPrice": 30.15,
+                  "directLowPrice": 30.15
+                }
+              }
+            }
+          },
+          {
+            "type": "holo",
+            "size": "standard",
+            "stamp": [
+              "player-rewards-program"
+            ],
+            "variantId": "mtltux8quqoc7vwp24c9zzhgmzduu8xcik8"
+          }
+        ],
+        "effect": "The Pokémon this card is attached to gets +100 HP.",
+        "trainerType": "Tool",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-05-06T18:45:51Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.688Z",
+            "unit": "EUR",
+            "idProduct": 760782,
+            "avg": 14.42,
+            "low": 10,
+            "trend": 15.84,
+            "avg1": 11.25,
+            "avg7": 15.93,
+            "avg30": 14.74,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.443Z",
+            "holofoil": {
+              "productId": 542667,
+              "lowPrice": 23,
+              "midPrice": 31.84,
+              "highPrice": 123.84,
+              "marketPrice": 30.15,
+              "directLowPrice": 30.15
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:37.512169+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv05-152"
+    },
+    "sv06.5-054": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv06.5-054",
+        "illustrator": "AYUMI ODASHIMA",
+        "image": "https://assets.tcgdex.net/en/sv/sv06.5/054",
+        "localId": "054",
+        "name": "Academy at Night",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 64,
+            "total": 99
+          },
+          "id": "sv06.5",
+          "logo": "https://assets.tcgdex.net/en/sv/sv06.5/logo",
+          "name": "Shrouded Fable",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv06.5/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 780950,
+              "tcgplayer": 560365
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.687Z",
+                "unit": "EUR",
+                "idProduct": 780950,
+                "avg": 0.1,
+                "low": 0.02,
+                "trend": 0.07,
+                "avg1": 0.05,
+                "avg7": 0.06,
+                "avg30": 0.09,
+                "avg-holo": 0.21,
+                "low-holo": 0.02,
+                "trend-holo": 0.18,
+                "avg1-holo": 0.15,
+                "avg7-holo": 0.21,
+                "avg30-holo": 0.16
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.748Z",
+                "normal": {
+                  "productId": 560365,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 999,
+                  "marketPrice": 0.22,
+                  "directLowPrice": 0.21
+                },
+                "reverse-holofoil": {
+                  "productId": 560365,
+                  "lowPrice": 0.14,
+                  "midPrice": 0.3,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.3
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 780950,
+              "tcgplayer": 560365
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.687Z",
+                "unit": "EUR",
+                "idProduct": 780950,
+                "avg": 0.1,
+                "low": 0.02,
+                "trend": 0.07,
+                "avg1": 0.05,
+                "avg7": 0.06,
+                "avg30": 0.09,
+                "avg-holo": 0.21,
+                "low-holo": 0.02,
+                "trend-holo": 0.18,
+                "avg1-holo": 0.15,
+                "avg7-holo": 0.21,
+                "avg30-holo": 0.16
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.748Z",
+                "normal": {
+                  "productId": 560365,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 999,
+                  "marketPrice": 0.22,
+                  "directLowPrice": 0.21
+                },
+                "reverse-holofoil": {
+                  "productId": 560365,
+                  "lowPrice": 0.14,
+                  "midPrice": 0.3,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.3
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Once during each player's turn, that player may put a card from their hand on top of their deck.",
+        "trainerType": "Stadium",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T00:57:43Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.687Z",
+            "unit": "EUR",
+            "idProduct": 780950,
+            "avg": 0.1,
+            "low": 0.02,
+            "trend": 0.07,
+            "avg1": 0.05,
+            "avg7": 0.06,
+            "avg30": 0.09,
+            "avg-holo": 0.21,
+            "low-holo": 0.02,
+            "trend-holo": 0.18,
+            "avg1-holo": 0.15,
+            "avg7-holo": 0.21,
+            "avg30-holo": 0.16
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.748Z",
+            "normal": {
+              "productId": 560365,
+              "lowPrice": 0.01,
+              "midPrice": 0.25,
+              "highPrice": 999,
+              "marketPrice": 0.22,
+              "directLowPrice": 0.21
+            },
+            "reverse-holofoil": {
+              "productId": 560365,
+              "lowPrice": 0.14,
+              "midPrice": 0.3,
+              "highPrice": 999,
+              "marketPrice": 0.29,
+              "directLowPrice": 0.3
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:36:30.050876+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv06.5-054"
+    },
+    "sv06-146": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv06-146",
+        "illustrator": "MARINA Chikazawa",
+        "image": "https://assets.tcgdex.net/en/sv/sv06/146",
+        "localId": "146",
+        "name": "Community Center",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 167,
+            "total": 226
+          },
+          "id": "sv06",
+          "logo": "https://assets.tcgdex.net/en/sv/sv06/logo",
+          "name": "Twilight Masquerade",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv06/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 769320,
+              "tcgplayer": 550190
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 769320,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.04,
+                "avg1": 0.03,
+                "avg7": 0.04,
+                "avg30": 0.05,
+                "avg-holo": 0.16,
+                "low-holo": 0.02,
+                "trend-holo": 0.15,
+                "avg1-holo": 0.19,
+                "avg7-holo": 0.13,
+                "avg30-holo": 0.17
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.532Z",
+                "reverse-holofoil": {
+                  "productId": 550190,
+                  "lowPrice": 0.02,
+                  "midPrice": 0.26,
+                  "highPrice": 999,
+                  "marketPrice": 0.25,
+                  "directLowPrice": 0.18
+                },
+                "normal": {
+                  "productId": 550190,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.17,
+                  "highPrice": 999,
+                  "marketPrice": 0.14,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 769320,
+              "tcgplayer": 550190
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 769320,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.04,
+                "avg1": 0.03,
+                "avg7": 0.04,
+                "avg30": 0.05,
+                "avg-holo": 0.16,
+                "low-holo": 0.02,
+                "trend-holo": 0.15,
+                "avg1-holo": 0.19,
+                "avg7-holo": 0.13,
+                "avg30-holo": 0.17
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.532Z",
+                "reverse-holofoil": {
+                  "productId": 550190,
+                  "lowPrice": 0.02,
+                  "midPrice": 0.26,
+                  "highPrice": 999,
+                  "marketPrice": 0.25,
+                  "directLowPrice": 0.18
+                },
+                "normal": {
+                  "productId": 550190,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.17,
+                  "highPrice": 999,
+                  "marketPrice": 0.14,
+                  "directLowPrice": 0.03
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Once during each player's turn, if they played a Supporter card from their hand this turn, they may heal 10 damage from each of their Pokémon.",
+        "trainerType": "Stadium",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T00:53:54Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.690Z",
+            "unit": "EUR",
+            "idProduct": 769320,
+            "avg": 0.05,
+            "low": 0.02,
+            "trend": 0.04,
+            "avg1": 0.03,
+            "avg7": 0.04,
+            "avg30": 0.05,
+            "avg-holo": 0.16,
+            "low-holo": 0.02,
+            "trend-holo": 0.15,
+            "avg1-holo": 0.19,
+            "avg7-holo": 0.13,
+            "avg30-holo": 0.17
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.532Z",
+            "reverse-holofoil": {
+              "productId": 550190,
+              "lowPrice": 0.02,
+              "midPrice": 0.26,
+              "highPrice": 999,
+              "marketPrice": 0.25,
+              "directLowPrice": 0.18
+            },
+            "normal": {
+              "productId": 550190,
+              "lowPrice": 0.01,
+              "midPrice": 0.17,
+              "highPrice": 999,
+              "marketPrice": 0.14,
+              "directLowPrice": 0.03
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:33.179161+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv06-146"
+    },
+    "sv06-167": {
+      "card": {
+        "category": "Energy",
+        "id": "sv06-167",
+        "image": "https://assets.tcgdex.net/en/sv/sv06/167",
+        "localId": "167",
+        "name": "Legacy Energy",
+        "rarity": "ACE SPEC Rare",
+        "set": {
+          "cardCount": {
+            "official": 167,
+            "total": 226
+          },
+          "id": "sv06",
+          "logo": "https://assets.tcgdex.net/en/sv/sv06/logo",
+          "name": "Twilight Masquerade",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv06/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 769341,
+              "tcgplayer": 550211
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 769341,
+                "avg": 4.9,
+                "low": 1.99,
+                "trend": 4.47,
+                "avg1": 4.57,
+                "avg7": 4.97,
+                "avg30": 4.89,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.532Z",
+                "holofoil": {
+                  "productId": 550211,
+                  "lowPrice": 2.68,
+                  "midPrice": 4.89,
+                  "highPrice": 1000,
+                  "marketPrice": 4.15,
+                  "directLowPrice": null
+                }
+              }
+            }
+          }
+        ],
+        "effect": "As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time.\n\nIf the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. This effect of your Legacy Energy can't be applied more than once per game.",
+        "energyType": "Special",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T00:53:54Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.685Z",
+            "unit": "EUR",
+            "idProduct": 769341,
+            "avg": 4.9,
+            "low": 1.99,
+            "trend": 4.47,
+            "avg1": 4.57,
+            "avg7": 4.97,
+            "avg30": 4.89,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.532Z",
+            "holofoil": {
+              "productId": 550211,
+              "lowPrice": 2.68,
+              "midPrice": 4.89,
+              "highPrice": 1000,
+              "marketPrice": 4.15,
+              "directLowPrice": null
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:47.214180+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv06-167"
+    },
+    "sv05-162": {
+      "card": {
+        "category": "Energy",
+        "id": "sv05-162",
+        "image": "https://assets.tcgdex.net/en/sv/sv05/162",
+        "localId": "162",
+        "name": "Neo Upper Energy",
+        "rarity": "ACE SPEC Rare",
+        "set": {
+          "cardCount": {
+            "official": 162,
+            "total": 218
+          },
+          "id": "sv05",
+          "name": "Temporal Forces",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv05/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": true,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 760792,
+              "tcgplayer": 542682
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.705Z",
+                "unit": "EUR",
+                "idProduct": 760792,
+                "avg": 9.13,
+                "low": 6,
+                "trend": 7.39,
+                "avg1": 8.03,
+                "avg7": 8.15,
+                "avg30": 8.94,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.443Z",
+                "holofoil": {
+                  "productId": 542682,
+                  "lowPrice": 12.59,
+                  "midPrice": 17,
+                  "highPrice": 361.4,
+                  "marketPrice": 15.03,
+                  "directLowPrice": 16.99
+                }
+              }
+            }
+          },
+          {
+            "type": "normal",
+            "size": "standard",
+            "stamp": [
+              "player-rewards-program"
+            ],
+            "variantId": "gx8bq2hegum3q6irsxlvqxm955ikw9gd1h311"
+          }
+        ],
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
+        "energyType": "Special",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-05-06T18:45:51Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.705Z",
+            "unit": "EUR",
+            "idProduct": 760792,
+            "avg": 9.13,
+            "low": 6,
+            "trend": 7.39,
+            "avg1": 8.03,
+            "avg7": 8.15,
+            "avg30": 8.94,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.443Z",
+            "holofoil": {
+              "productId": 542682,
+              "lowPrice": 12.59,
+              "midPrice": 17,
+              "highPrice": 361.4,
+              "marketPrice": 15.03,
+              "directLowPrice": 16.99
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:43.939908+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv05-162"
+    },
+    "sv08-191": {
+      "card": {
+        "category": "Energy",
+        "id": "sv08-191",
+        "image": "https://assets.tcgdex.net/en/sv/sv08/191",
+        "localId": "191",
+        "name": "Enriching Energy",
+        "rarity": "ACE SPEC Rare",
+        "set": {
+          "cardCount": {
+            "official": 191,
+            "total": 252
+          },
+          "id": "sv08",
+          "logo": "https://assets.tcgdex.net/en/sv/sv08/logo",
+          "name": "Surging Sparks"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794564,
+              "tcgplayer": 589934
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 794564,
+                "avg": 4.22,
+                "low": 2.5,
+                "trend": 4.76,
+                "avg1": 4.89,
+                "avg7": 4.73,
+                "avg30": 4.48,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "holofoil": {
+                  "productId": 589934,
+                  "lowPrice": 2.65,
+                  "midPrice": 4.58,
+                  "highPrice": 4320.83,
+                  "marketPrice": 5.77,
+                  "directLowPrice": 22
+                }
+              }
+            }
+          }
+        ],
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to a Pokémon, draw 4 cards.",
+        "energyType": "Special",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:28:18+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.683Z",
+            "unit": "EUR",
+            "idProduct": 794564,
+            "avg": 4.22,
+            "low": 2.5,
+            "trend": 4.76,
+            "avg1": 4.89,
+            "avg7": 4.73,
+            "avg30": 4.48,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.942Z",
+            "holofoil": {
+              "productId": 589934,
+              "lowPrice": 2.65,
+              "midPrice": 4.58,
+              "highPrice": 4320.83,
+              "marketPrice": 5.77,
+              "directLowPrice": 22
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:59.176591+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv08-191"
+    },
+    "sv06-166": {
+      "card": {
+        "category": "Energy",
+        "id": "sv06-166",
+        "image": "https://assets.tcgdex.net/en/sv/sv06/166",
+        "localId": "166",
+        "name": "Boomerang Energy",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 167,
+            "total": 226
+          },
+          "id": "sv06",
+          "logo": "https://assets.tcgdex.net/en/sv/sv06/logo",
+          "name": "Twilight Masquerade",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv06/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 769340,
+              "tcgplayer": 550210
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 769340,
+                "avg": 0.12,
+                "low": 0.02,
+                "trend": 0.1,
+                "avg1": 0.15,
+                "avg7": 0.09,
+                "avg30": 0.11,
+                "avg-holo": 0.36,
+                "low-holo": 0.03,
+                "trend-holo": 0.29,
+                "avg1-holo": 0.23,
+                "avg7-holo": 0.41,
+                "avg30-holo": 0.34
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.532Z",
+                "reverse-holofoil": {
+                  "productId": 550210,
+                  "lowPrice": 0.09,
+                  "midPrice": 0.34,
+                  "highPrice": 999,
+                  "marketPrice": 0.32,
+                  "directLowPrice": null
+                },
+                "normal": {
+                  "productId": 550210,
+                  "lowPrice": 0.09,
+                  "midPrice": 0.2,
+                  "highPrice": 999,
+                  "marketPrice": 0.17,
+                  "directLowPrice": null
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 769340,
+              "tcgplayer": 550210
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 769340,
+                "avg": 0.12,
+                "low": 0.02,
+                "trend": 0.1,
+                "avg1": 0.15,
+                "avg7": 0.09,
+                "avg30": 0.11,
+                "avg-holo": 0.36,
+                "low-holo": 0.03,
+                "trend-holo": 0.29,
+                "avg1-holo": 0.23,
+                "avg7-holo": 0.41,
+                "avg30-holo": 0.34
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.532Z",
+                "reverse-holofoil": {
+                  "productId": 550210,
+                  "lowPrice": 0.09,
+                  "midPrice": 0.34,
+                  "highPrice": 999,
+                  "marketPrice": 0.32,
+                  "directLowPrice": null
+                },
+                "normal": {
+                  "productId": 550210,
+                  "lowPrice": 0.09,
+                  "midPrice": 0.2,
+                  "highPrice": 999,
+                  "marketPrice": 0.17,
+                  "directLowPrice": null
+                }
+              }
+            }
+          }
+        ],
+        "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is discarded by an effect of an attack used by the Pokémon this card is attached to, attach this card from your discard pile to that Pokémon after attacking.",
+        "energyType": "Special",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T00:53:54Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.689Z",
+            "unit": "EUR",
+            "idProduct": 769340,
+            "avg": 0.12,
+            "low": 0.02,
+            "trend": 0.1,
+            "avg1": 0.15,
+            "avg7": 0.09,
+            "avg30": 0.11,
+            "avg-holo": 0.36,
+            "low-holo": 0.03,
+            "trend-holo": 0.29,
+            "avg1-holo": 0.23,
+            "avg7-holo": 0.41,
+            "avg30-holo": 0.34
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.532Z",
+            "reverse-holofoil": {
+              "productId": 550210,
+              "lowPrice": 0.09,
+              "midPrice": 0.34,
+              "highPrice": 999,
+              "marketPrice": 0.32,
+              "directLowPrice": null
+            },
+            "normal": {
+              "productId": 550210,
+              "lowPrice": 0.09,
+              "midPrice": 0.2,
+              "highPrice": 999,
+              "marketPrice": 0.17,
+              "directLowPrice": null
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:46.680820+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv06-166"
+    },
+    "sv07-136": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv07-136",
+        "illustrator": "AYUMI ODASHIMA",
+        "image": "https://assets.tcgdex.net/en/sv/sv07/136",
+        "localId": "136",
+        "name": "Grand Tree",
+        "rarity": "ACE SPEC Rare",
+        "set": {
+          "cardCount": {
+            "official": 142,
+            "total": 175
+          },
+          "id": "sv07",
+          "logo": "https://assets.tcgdex.net/en/sv/sv07/logo",
+          "name": "Stellar Crown"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 785990,
+              "tcgplayer": 567397
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.670Z",
+                "unit": "EUR",
+                "idProduct": 785990,
+                "avg": 0.49,
+                "low": 0.09,
+                "trend": 0.41,
+                "avg1": 0.46,
+                "avg7": 0.35,
+                "avg30": 0.46,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.849Z",
+                "holofoil": {
+                  "productId": 567397,
+                  "lowPrice": 0.15,
+                  "midPrice": 0.58,
+                  "highPrice": 33,
+                  "marketPrice": 0.47,
+                  "directLowPrice": 0.5
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.)",
+        "trainerType": "Stadium",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:27:15+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.670Z",
+            "unit": "EUR",
+            "idProduct": 785990,
+            "avg": 0.49,
+            "low": 0.09,
+            "trend": 0.41,
+            "avg1": 0.46,
+            "avg7": 0.35,
+            "avg30": 0.46,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.849Z",
+            "holofoil": {
+              "productId": 567397,
+              "lowPrice": 0.15,
+              "midPrice": 0.58,
+              "highPrice": 33,
+              "marketPrice": 0.47,
+              "directLowPrice": 0.5
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:26.447380+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv07-136"
+    },
+    "sv10-180": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv10-180",
+        "illustrator": "AYUMI ODASHIMA",
+        "image": "https://assets.tcgdex.net/en/sv/sv10/180",
+        "localId": "180",
+        "name": "Team Rocket's Watchtower",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 182,
+            "total": 244
+          },
+          "id": "sv10",
+          "logo": "https://assets.tcgdex.net/en/sv/sv10/logo",
+          "name": "Destined Rivals",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv10/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 826054,
+              "tcgplayer": 632980
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.695Z",
+                "unit": "EUR",
+                "idProduct": 826054,
+                "avg": 0.09,
+                "low": 0.02,
+                "trend": 0.08,
+                "avg1": 0.05,
+                "avg7": 0.08,
+                "avg30": 0.08,
+                "avg-holo": 0.25,
+                "low-holo": 0.02,
+                "trend-holo": 0.3,
+                "avg1-holo": 0.32,
+                "avg7-holo": 0.31,
+                "avg30-holo": 0.28
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.389Z",
+                "normal": {
+                  "productId": 632980,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 20,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.14
+                },
+                "reverse-holofoil": {
+                  "productId": 632980,
+                  "lowPrice": 0.08,
+                  "midPrice": 0.39,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.36,
+                  "directLowPrice": 0.43
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 826054,
+              "tcgplayer": 632980
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.695Z",
+                "unit": "EUR",
+                "idProduct": 826054,
+                "avg": 0.09,
+                "low": 0.02,
+                "trend": 0.08,
+                "avg1": 0.05,
+                "avg7": 0.08,
+                "avg30": 0.08,
+                "avg-holo": 0.25,
+                "low-holo": 0.02,
+                "trend-holo": 0.3,
+                "avg1-holo": 0.32,
+                "avg7-holo": 0.31,
+                "avg30-holo": 0.28
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.389Z",
+                "normal": {
+                  "productId": 632980,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 20,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.14
+                },
+                "reverse-holofoil": {
+                  "productId": 632980,
+                  "lowPrice": 0.08,
+                  "midPrice": 0.39,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.36,
+                  "directLowPrice": 0.43
+                }
+              }
+            }
+          }
+        ],
+        "effect": "{C} Pokémon in play (both yours and your opponent's) have no Abilities.",
+        "trainerType": "Stadium",
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-15T22:48:19+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.695Z",
+            "unit": "EUR",
+            "idProduct": 826054,
+            "avg": 0.09,
+            "low": 0.02,
+            "trend": 0.08,
+            "avg1": 0.05,
+            "avg7": 0.08,
+            "avg30": 0.08,
+            "avg-holo": 0.25,
+            "low-holo": 0.02,
+            "trend-holo": 0.3,
+            "avg1-holo": 0.32,
+            "avg7-holo": 0.31,
+            "avg30-holo": 0.28
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.389Z",
+            "normal": {
+              "productId": 632980,
+              "lowPrice": 0.01,
+              "midPrice": 0.25,
+              "highPrice": 20,
+              "marketPrice": 0.26,
+              "directLowPrice": 0.14
+            },
+            "reverse-holofoil": {
+              "productId": 632980,
+              "lowPrice": 0.08,
+              "midPrice": 0.39,
+              "highPrice": 19.94,
+              "marketPrice": 0.36,
+              "directLowPrice": 0.43
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:54.359873+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv10-180"
+    },
+    "sv08-171": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv08-171",
+        "illustrator": "AYUMI ODASHIMA",
+        "image": "https://assets.tcgdex.net/en/sv/sv08/171",
+        "localId": "171",
+        "name": "Deduction Kit",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 191,
+            "total": 252
+          },
+          "id": "sv08",
+          "logo": "https://assets.tcgdex.net/en/sv/sv08/logo",
+          "name": "Surging Sparks"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794544,
+              "tcgplayer": 589915
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 794544,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.13,
+                "low-holo": 0.02,
+                "trend-holo": 0.18,
+                "avg1-holo": 0.04,
+                "avg7-holo": 0.12,
+                "avg30-holo": 0.13
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 589915,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.05,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 589915,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.24,
+                  "directLowPrice": 0.14
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794544,
+              "tcgplayer": 589915
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.696Z",
+                "unit": "EUR",
+                "idProduct": 794544,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.04,
+                "avg-holo": 0.13,
+                "low-holo": 0.02,
+                "trend-holo": 0.18,
+                "avg1-holo": 0.04,
+                "avg7-holo": 0.12,
+                "avg30-holo": 0.13
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 589915,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.05,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 589915,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.25,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.24,
+                  "directLowPrice": 0.14
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+        "trainerType": "Item",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:28:18+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.696Z",
+            "unit": "EUR",
+            "idProduct": 794544,
+            "avg": 0.04,
+            "low": 0.02,
+            "trend": 0.03,
+            "avg1": 0.02,
+            "avg7": 0.03,
+            "avg30": 0.04,
+            "avg-holo": 0.13,
+            "low-holo": 0.02,
+            "trend-holo": 0.18,
+            "avg1-holo": 0.04,
+            "avg7-holo": 0.12,
+            "avg30-holo": 0.13
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.942Z",
+            "normal": {
+              "productId": 589915,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 19.94,
+              "marketPrice": 0.05,
+              "directLowPrice": 0.01
+            },
+            "reverse-holofoil": {
+              "productId": 589915,
+              "lowPrice": 0.01,
+              "midPrice": 0.25,
+              "highPrice": 19.94,
+              "marketPrice": 0.24,
+              "directLowPrice": 0.14
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:49.558033+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv08-171"
+    },
+    "sv08-190": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv08-190",
+        "illustrator": "Akira Komayama",
+        "image": "https://assets.tcgdex.net/en/sv/sv08/190",
+        "localId": "190",
+        "name": "Tyme",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 191,
+            "total": 252
+          },
+          "id": "sv08",
+          "logo": "https://assets.tcgdex.net/en/sv/sv08/logo",
+          "name": "Surging Sparks"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794563,
+              "tcgplayer": 590083
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 794563,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.04,
+                "avg30": 0.04,
+                "avg-holo": 0.13,
+                "low-holo": 0.02,
+                "trend-holo": 0.16,
+                "avg1-holo": 0.14,
+                "avg7-holo": 0.12,
+                "avg30-holo": 0.13
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 590083,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.17,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.14,
+                  "directLowPrice": 0.03
+                },
+                "reverse-holofoil": {
+                  "productId": 590083,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.28,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.19
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794563,
+              "tcgplayer": 590083
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.690Z",
+                "unit": "EUR",
+                "idProduct": 794563,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.04,
+                "avg30": 0.04,
+                "avg-holo": 0.13,
+                "low-holo": 0.02,
+                "trend-holo": 0.16,
+                "avg1-holo": 0.14,
+                "avg7-holo": 0.12,
+                "avg30-holo": 0.13
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 590083,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.17,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.14,
+                  "directLowPrice": 0.03
+                },
+                "reverse-holofoil": {
+                  "productId": 590083,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.28,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.19
+                }
+              }
+            }
+          }
+        ],
+        "effect": "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand.",
+        "trainerType": "Supporter",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:28:18+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.690Z",
+            "unit": "EUR",
+            "idProduct": 794563,
+            "avg": 0.04,
+            "low": 0.02,
+            "trend": 0.02,
+            "avg1": 0.02,
+            "avg7": 0.04,
+            "avg30": 0.04,
+            "avg-holo": 0.13,
+            "low-holo": 0.02,
+            "trend-holo": 0.16,
+            "avg1-holo": 0.14,
+            "avg7-holo": 0.12,
+            "avg30-holo": 0.13
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.942Z",
+            "normal": {
+              "productId": 590083,
+              "lowPrice": 0.01,
+              "midPrice": 0.17,
+              "highPrice": 19.94,
+              "marketPrice": 0.14,
+              "directLowPrice": 0.03
+            },
+            "reverse-holofoil": {
+              "productId": 590083,
+              "lowPrice": 0.04,
+              "midPrice": 0.28,
+              "highPrice": 19.94,
+              "marketPrice": 0.26,
+              "directLowPrice": 0.19
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:58.892348+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv08-190"
+    },
+    "mee-001": {
+      "card": {
+        "category": "Energy",
+        "id": "mee-001",
+        "localId": "001",
+        "name": "Grass Energy",
+        "rarity": "Common",
+        "set": {
+          "cardCount": {
+            "official": 8,
+            "total": 8
+          },
+          "id": "mee",
+          "name": "Mega Evolution Energy"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 851008,
+              "tcgplayer": 656263
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 851008,
+                "avg": 0.03,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.03,
+                "avg-holo": 0.17,
+                "low-holo": 0.02,
+                "trend-holo": 0.1,
+                "avg1-holo": 0.02,
+                "avg7-holo": 0.19,
+                "avg30-holo": 0.15
+              },
+              "tcgplayer": null
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 851008,
+              "tcgplayer": 656263
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 851008,
+                "avg": 0.03,
+                "low": 0.02,
+                "trend": 0.03,
+                "avg1": 0.02,
+                "avg7": 0.03,
+                "avg30": 0.03,
+                "avg-holo": 0.17,
+                "low-holo": 0.02,
+                "trend-holo": 0.1,
+                "avg1-holo": 0.02,
+                "avg7-holo": 0.19,
+                "avg30-holo": 0.15
+              },
+              "tcgplayer": null
+            }
+          }
+        ],
+        "energyType": "Normal",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-09-16T20:25:32Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.683Z",
+            "unit": "EUR",
+            "idProduct": 851008,
+            "avg": 0.03,
+            "low": 0.02,
+            "trend": 0.03,
+            "avg1": 0.02,
+            "avg7": 0.03,
+            "avg30": 0.03,
+            "avg-holo": 0.17,
+            "low-holo": 0.02,
+            "trend-holo": 0.1,
+            "avg1-holo": 0.02,
+            "avg7-holo": 0.19,
+            "avg30-holo": 0.15
+          },
+          "tcgplayer": null
+        }
+      },
+      "checked_at": "2026-09-23T02:34:38.438763+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/mee-001"
+    },
+    "me04-022": {
+      "card": {
+        "category": "Pokemon",
+        "id": "me04-022",
+        "illustrator": "takuyoa",
+        "image": "https://assets.tcgdex.net/en/me/me04/022",
+        "localId": "022",
+        "name": "Mega Greninja ex",
+        "rarity": "Double rare",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 122
+          },
+          "id": "me04",
+          "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+          "name": "Chaos Rising",
+          "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886414,
+              "tcgplayer": 693515
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.688Z",
+                "unit": "EUR",
+                "idProduct": 886414,
+                "avg": 1.04,
+                "low": 0.35,
+                "trend": 0.97,
+                "avg1": 0.87,
+                "avg7": 1.02,
+                "avg30": 0.99,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "holofoil": {
+                  "productId": 693515,
+                  "lowPrice": 0.25,
+                  "midPrice": 1.05,
+                  "highPrice": 20,
+                  "marketPrice": 0.81,
+                  "directLowPrice": null
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          658
+        ],
+        "hp": 350,
+        "types": [
+          "Water"
+        ],
+        "evolveFrom": "Frogadier",
+        "stage": "Stage2",
+        "suffix": "EX",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Mortal Shuriken",
+            "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic {W} Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Water",
+              "Water"
+            ],
+            "name": "Ninja Spinner",
+            "effect": "You may put a {W} Energy attached to this Pokémon into your hand and have this attack do 80 more damage.",
+            "damage": "120+"
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Lightning",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-19T19:49:30Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.688Z",
+            "unit": "EUR",
+            "idProduct": 886414,
+            "avg": 1.04,
+            "low": 0.35,
+            "trend": 0.97,
+            "avg1": 0.87,
+            "avg7": 1.02,
+            "avg30": 0.99,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.707Z",
+            "holofoil": {
+              "productId": 693515,
+              "lowPrice": 0.25,
+              "midPrice": 1.05,
+              "highPrice": 20,
+              "marketPrice": 0.81,
+              "directLowPrice": null
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:35:27.357040+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me04-022"
+    },
+    "me02.5-064": {
+      "card": {
+        "category": "Pokemon",
+        "id": "me02.5-064",
+        "illustrator": "svlt",
+        "image": "https://assets.tcgdex.net/en/me/me02.5/064",
+        "localId": "064",
+        "name": "Heliolisk",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 217,
+            "total": 295
+          },
+          "id": "me02.5",
+          "logo": "https://assets.tcgdex.net/en/me/me02.5/logo",
+          "name": "Ascended Heroes",
+          "symbol": "https://assets.tcgdex.net/univ/me/me02.5/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 869675,
+              "tcgplayer": 675876
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 869675,
+                "avg": 0.03,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.03,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.405Z",
+                "normal": {
+                  "productId": 675876,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.05,
+                  "directLowPrice": 0.01
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "quickball",
+            "thirdParty": {
+              "cardmarket": 870238,
+              "tcgplayer": 676903
+            },
+            "variantId": "2s4jojpn6zrx594qz3p3fnrqcz",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 870238,
+                "avg": 0.15,
+                "low": 0.02,
+                "trend": 0.16,
+                "avg1": 0.14,
+                "avg7": 0.14,
+                "avg30": 0.14,
+                "avg-holo": 0.12,
+                "low-holo": 0.02,
+                "trend-holo": 0.11,
+                "avg1-holo": 0.1,
+                "avg7-holo": 0.14,
+                "avg30-holo": 0.12
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.405Z",
+                "reverse-holofoil": {
+                  "productId": 676903,
+                  "lowPrice": 0.08,
+                  "midPrice": 0.25,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.22,
+                  "directLowPrice": 0.16
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "energy",
+            "thirdParty": {
+              "cardmarket": 870237,
+              "tcgplayer": 677043
+            },
+            "variantId": "3wehmjjju11cdaad92gj82f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 870237,
+                "avg": 0.15,
+                "low": 0.02,
+                "trend": 0.15,
+                "avg1": 0.16,
+                "avg7": 0.15,
+                "avg30": 0.15,
+                "avg-holo": 0.25,
+                "low-holo": 0.02,
+                "trend-holo": 0.24,
+                "avg1-holo": 0.27,
+                "avg7-holo": 0.31,
+                "avg30-holo": 0.28
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.405Z",
+                "reverse-holofoil": {
+                  "productId": 677043,
+                  "lowPrice": 0.1,
+                  "midPrice": 0.3,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.25,
+                  "directLowPrice": 0.26
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          695
+        ],
+        "hp": 120,
+        "types": [
+          "Lightning"
+        ],
+        "evolveFrom": "Helioptile",
+        "description": "They flare their frills and generate energy. A single Heliolisk can generate sufficient electricity to power a skyscraper.",
+        "stage": "Stage1",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Frilled Generator",
+            "effect": "Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic {L} Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Lightning",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Powerful Bolt",
+            "effect": "Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads.",
+            "damage": "70×"
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:34:26+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.685Z",
+            "unit": "EUR",
+            "idProduct": 869675,
+            "avg": 0.03,
+            "low": 0.02,
+            "trend": 0.02,
+            "avg1": 0.02,
+            "avg7": 0.02,
+            "avg30": 0.03,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.405Z",
+            "normal": {
+              "productId": 675876,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 19.94,
+              "marketPrice": 0.05,
+              "directLowPrice": 0.01
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:36:47.855006+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me02.5-064"
+    },
+    "me04-007": {
+      "card": {
+        "category": "Pokemon",
+        "id": "me04-007",
+        "illustrator": "Uta",
+        "image": "https://assets.tcgdex.net/en/me/me04/007",
+        "localId": "007",
+        "name": "Chesnaught",
+        "rarity": "Rare",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 122
+          },
+          "id": "me04",
+          "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+          "name": "Chaos Rising",
+          "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886399,
+              "tcgplayer": 693460
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 886399,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.06,
+                "avg1": 0.06,
+                "avg7": 0.06,
+                "avg30": 0.05,
+                "avg-holo": 0.09,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.08,
+                "avg7-holo": 0.08,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "holofoil": {
+                  "productId": 693460,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.2,
+                  "highPrice": 7,
+                  "marketPrice": 0.21,
+                  "directLowPrice": 0.04
+                },
+                "reverse-holofoil": {
+                  "productId": 693460,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.26,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.04
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886399,
+              "tcgplayer": 693460
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 886399,
+                "avg": 0.05,
+                "low": 0.02,
+                "trend": 0.06,
+                "avg1": 0.06,
+                "avg7": 0.06,
+                "avg30": 0.05,
+                "avg-holo": 0.09,
+                "low-holo": 0.02,
+                "trend-holo": 0.09,
+                "avg1-holo": 0.08,
+                "avg7-holo": 0.08,
+                "avg30-holo": 0.09
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "holofoil": {
+                  "productId": 693460,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.2,
+                  "highPrice": 7,
+                  "marketPrice": 0.21,
+                  "directLowPrice": 0.04
+                },
+                "reverse-holofoil": {
+                  "productId": 693460,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.26,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.04
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          652
+        ],
+        "hp": 180,
+        "types": [
+          "Grass"
+        ],
+        "evolveFrom": "Quilladin",
+        "description": "Its tackle is forceful enough to flip a 50-ton tank. It shields its allies from danger with its own body.",
+        "stage": "Stage2",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Needly Armor",
+            "effect": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each {G} Energy attached to this Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Grass",
+              "Grass",
+              "Colorless"
+            ],
+            "name": "Impound",
+            "effect": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+            "damage": 160
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "retreat": 4,
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-19T19:49:30Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.683Z",
+            "unit": "EUR",
+            "idProduct": 886399,
+            "avg": 0.05,
+            "low": 0.02,
+            "trend": 0.06,
+            "avg1": 0.06,
+            "avg7": 0.06,
+            "avg30": 0.05,
+            "avg-holo": 0.09,
+            "low-holo": 0.02,
+            "trend-holo": 0.09,
+            "avg1-holo": 0.08,
+            "avg7-holo": 0.08,
+            "avg30-holo": 0.09
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.707Z",
+            "holofoil": {
+              "productId": 693460,
+              "lowPrice": 0.01,
+              "midPrice": 0.2,
+              "highPrice": 7,
+              "marketPrice": 0.21,
+              "directLowPrice": 0.04
+            },
+            "reverse-holofoil": {
+              "productId": 693460,
+              "lowPrice": 0.01,
+              "midPrice": 0.26,
+              "highPrice": 6.99,
+              "marketPrice": 0.26,
+              "directLowPrice": 0.04
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:34:52.814029+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me04-007"
+    },
+    "sv10-136": {
+      "card": {
+        "category": "Pokemon",
+        "id": "sv10-136",
+        "illustrator": "PLANETA Mochizuki",
+        "image": "https://assets.tcgdex.net/en/sv/sv10/136",
+        "localId": "136",
+        "name": "Marnie's Grimmsnarl ex",
+        "rarity": "Double rare",
+        "set": {
+          "cardCount": {
+            "official": 182,
+            "total": 244
+          },
+          "id": "sv10",
+          "logo": "https://assets.tcgdex.net/en/sv/sv10/logo",
+          "name": "Destined Rivals",
+          "symbol": "https://assets.tcgdex.net/univ/sv/sv10/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 826010,
+              "tcgplayer": 630823
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.683Z",
+                "unit": "EUR",
+                "idProduct": 826010,
+                "avg": 0.71,
+                "low": 0.02,
+                "trend": 0.73,
+                "avg1": 0.83,
+                "avg7": 0.75,
+                "avg30": 0.74,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.389Z",
+                "holofoil": {
+                  "productId": 630823,
+                  "lowPrice": 0.3,
+                  "midPrice": 0.92,
+                  "highPrice": 50,
+                  "marketPrice": 0.8,
+                  "directLowPrice": 1.29
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          861
+        ],
+        "hp": 320,
+        "types": [
+          "Darkness"
+        ],
+        "evolveFrom": "Marnie's Morgrem",
+        "stage": "Stage2",
+        "suffix": "ex",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Punk Up",
+            "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic {D} Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Darkness",
+              "Darkness"
+            ],
+            "name": "Shadow Bullet",
+            "effect": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+            "damage": 180
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Grass",
+            "value": "×2"
+          }
+        ],
+        "retreat": 2,
+        "regulationMark": "I",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-06-14T19:10:29+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.683Z",
+            "unit": "EUR",
+            "idProduct": 826010,
+            "avg": 0.71,
+            "low": 0.02,
+            "trend": 0.73,
+            "avg1": 0.83,
+            "avg7": 0.75,
+            "avg30": 0.74,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.389Z",
+            "holofoil": {
+              "productId": 630823,
+              "lowPrice": 0.3,
+              "midPrice": 0.92,
+              "highPrice": 50,
+              "marketPrice": 0.8,
+              "directLowPrice": 1.29
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:26.506523+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv10-136"
+    },
+    "sv08-188": {
+      "card": {
+        "category": "Trainer",
+        "id": "sv08-188",
+        "illustrator": "Studio Bora Inc.",
+        "image": "https://assets.tcgdex.net/en/sv/sv08/188",
+        "localId": "188",
+        "name": "Technical Machine: Fluorite",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 191,
+            "total": 252
+          },
+          "id": "sv08",
+          "logo": "https://assets.tcgdex.net/en/sv/sv08/logo",
+          "name": "Surging Sparks"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794561,
+              "tcgplayer": 590075
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 794561,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.03,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.11,
+                "avg1-holo": 0.04,
+                "avg7-holo": 0.1,
+                "avg30-holo": 0.11
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 590075,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.07,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 590075,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.25,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.1
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 794561,
+              "tcgplayer": 590075
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.685Z",
+                "unit": "EUR",
+                "idProduct": 794561,
+                "avg": 0.04,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.03,
+                "avg-holo": 0.1,
+                "low-holo": 0.02,
+                "trend-holo": 0.11,
+                "avg1-holo": 0.04,
+                "avg7-holo": 0.1,
+                "avg30-holo": 0.11
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:56.942Z",
+                "normal": {
+                  "productId": 590075,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.07,
+                  "directLowPrice": 0.01
+                },
+                "reverse-holofoil": {
+                  "productId": 590075,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.25,
+                  "highPrice": 19.94,
+                  "marketPrice": 0.26,
+                  "directLowPrice": 0.1
+                }
+              }
+            }
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Grass",
+              "Water",
+              "Psychic"
+            ],
+            "name": "Fluorite",
+            "effect": "Discard all Energy from this Pokémon, and heal all damage from each of your Tera Pokémon."
+          }
+        ],
+        "effect": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+        "trainerType": "Tool",
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:28:18+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.685Z",
+            "unit": "EUR",
+            "idProduct": 794561,
+            "avg": 0.04,
+            "low": 0.02,
+            "trend": 0.02,
+            "avg1": 0.02,
+            "avg7": 0.02,
+            "avg30": 0.03,
+            "avg-holo": 0.1,
+            "low-holo": 0.02,
+            "trend-holo": 0.11,
+            "avg1-holo": 0.04,
+            "avg7-holo": 0.1,
+            "avg30-holo": 0.11
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:56.942Z",
+            "normal": {
+              "productId": 590075,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 19.94,
+              "marketPrice": 0.07,
+              "directLowPrice": 0.01
+            },
+            "reverse-holofoil": {
+              "productId": 590075,
+              "lowPrice": 0.04,
+              "midPrice": 0.25,
+              "highPrice": 19.94,
+              "marketPrice": 0.26,
+              "directLowPrice": 0.1
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:38:58.240834+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv08-188"
+    },
+    "me04-063": {
+      "card": {
+        "category": "Pokemon",
+        "id": "me04-063",
+        "illustrator": "Haru Akasaka",
+        "image": "https://assets.tcgdex.net/en/me/me04/063",
+        "localId": "063",
+        "name": "Ferrothorn",
+        "rarity": "Uncommon",
+        "set": {
+          "cardCount": {
+            "official": 86,
+            "total": 122
+          },
+          "id": "me04",
+          "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+          "name": "Chaos Rising",
+          "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": false,
+          "normal": true,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "normal",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886455,
+              "tcgplayer": 693486
+            },
+            "variantId": "endfynwn4n10gzq",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 886455,
+                "avg": 0.02,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.02,
+                "avg-holo": 0.09,
+                "low-holo": 0.02,
+                "trend-holo": 0.08,
+                "avg1-holo": 0.07,
+                "avg7-holo": 0.07,
+                "avg30-holo": 0.08
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "reverse-holofoil": {
+                  "productId": 693486,
+                  "lowPrice": 0.02,
+                  "midPrice": 0.23,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.23,
+                  "directLowPrice": 0.04
+                },
+                "normal": {
+                  "productId": 693486,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.07,
+                  "directLowPrice": 0.01
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 886455,
+              "tcgplayer": 693486
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 886455,
+                "avg": 0.02,
+                "low": 0.02,
+                "trend": 0.02,
+                "avg1": 0.02,
+                "avg7": 0.02,
+                "avg30": 0.02,
+                "avg-holo": 0.09,
+                "low-holo": 0.02,
+                "trend-holo": 0.08,
+                "avg1-holo": 0.07,
+                "avg7-holo": 0.07,
+                "avg30-holo": 0.08
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.707Z",
+                "reverse-holofoil": {
+                  "productId": 693486,
+                  "lowPrice": 0.02,
+                  "midPrice": 0.23,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.23,
+                  "directLowPrice": 0.04
+                },
+                "normal": {
+                  "productId": 693486,
+                  "lowPrice": 0.01,
+                  "midPrice": 0.15,
+                  "highPrice": 6.99,
+                  "marketPrice": 0.07,
+                  "directLowPrice": 0.01
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          598
+        ],
+        "hp": 130,
+        "types": [
+          "Metal"
+        ],
+        "evolveFrom": "Ferroseed",
+        "description": "This Pokémon scrapes its spikes across rocks, and then uses the tips of its feelers to absorb the nutrients it finds within the stone.",
+        "stage": "Stage1",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Startling Drop",
+            "effect": "During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Metal",
+              "Metal"
+            ],
+            "name": "Special Whip",
+            "effect": "If this Pokémon has any Special Energy attached, this attack does 70 more damage.",
+            "damage": "70+"
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fire",
+            "value": "×2"
+          }
+        ],
+        "resistances": [
+          {
+            "type": "Grass",
+            "value": "-30"
+          }
+        ],
+        "retreat": 3,
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-19T19:49:30Z",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.689Z",
+            "unit": "EUR",
+            "idProduct": 886455,
+            "avg": 0.02,
+            "low": 0.02,
+            "trend": 0.02,
+            "avg1": 0.02,
+            "avg7": 0.02,
+            "avg30": 0.02,
+            "avg-holo": 0.09,
+            "low-holo": 0.02,
+            "trend-holo": 0.08,
+            "avg1-holo": 0.07,
+            "avg7-holo": 0.07,
+            "avg30-holo": 0.08
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.707Z",
+            "reverse-holofoil": {
+              "productId": 693486,
+              "lowPrice": 0.02,
+              "midPrice": 0.23,
+              "highPrice": 6.99,
+              "marketPrice": 0.23,
+              "directLowPrice": 0.04
+            },
+            "normal": {
+              "productId": 693486,
+              "lowPrice": 0.01,
+              "midPrice": 0.15,
+              "highPrice": 6.99,
+              "marketPrice": 0.07,
+              "directLowPrice": 0.01
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:36:46.223802+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me04-063"
+    },
+    "me03-062": {
+      "card": {
+        "category": "Pokemon",
+        "id": "me03-062",
+        "illustrator": "5ban Graphics",
+        "image": "https://assets.tcgdex.net/en/me/me03/062",
+        "localId": "062",
+        "name": "Meowth ex",
+        "rarity": "Double rare",
+        "set": {
+          "cardCount": {
+            "official": 88,
+            "total": 124
+          },
+          "id": "me03",
+          "logo": "https://assets.tcgdex.net/en/me/me03/logo",
+          "name": "Perfect Order",
+          "symbol": "https://assets.tcgdex.net/univ/me/me03/symbol"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": false,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "tcgplayer": 684340,
+              "cardmarket": 877478
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.678Z",
+                "unit": "EUR",
+                "idProduct": 877478,
+                "avg": 4.33,
+                "low": 2.6,
+                "trend": 4.62,
+                "avg1": 4.74,
+                "avg7": 4.26,
+                "avg30": 4.32,
+                "avg-holo": null,
+                "low-holo": null,
+                "trend-holo": 0,
+                "avg1-holo": null,
+                "avg7-holo": null,
+                "avg30-holo": null
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:58.491Z",
+                "holofoil": {
+                  "productId": 684340,
+                  "lowPrice": 1.4,
+                  "midPrice": 2.85,
+                  "highPrice": 113.54,
+                  "marketPrice": 2.56,
+                  "directLowPrice": null
+                }
+              }
+            }
+          },
+          {
+            "type": "holo",
+            "size": "standard",
+            "stamp": [
+              "player-rewards-program"
+            ],
+            "variantId": "mtltux8quqoc7vwp24c9zzhgmzduu8xcik8"
+          }
+        ],
+        "dexId": [
+          52
+        ],
+        "hp": 170,
+        "types": [
+          "Colorless"
+        ],
+        "stage": "Basic",
+        "suffix": "ex",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Last-Ditch Catch",
+            "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Colorless",
+              "Colorless",
+              "Colorless"
+            ],
+            "name": "Tuck Tail",
+            "effect": "Put this Pokémon and all attached cards into your hand.",
+            "damage": 60
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Fighting",
+            "value": "×2"
+          }
+        ],
+        "retreat": 1,
+        "regulationMark": "J",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-08-20T08:34:47+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.678Z",
+            "unit": "EUR",
+            "idProduct": 877478,
+            "avg": 4.33,
+            "low": 2.6,
+            "trend": 4.62,
+            "avg1": 4.74,
+            "avg7": 4.26,
+            "avg30": 4.32,
+            "avg-holo": null,
+            "low-holo": null,
+            "trend-holo": 0,
+            "avg1-holo": null,
+            "avg7-holo": null,
+            "avg30-holo": null
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:58.491Z",
+            "holofoil": {
+              "productId": 684340,
+              "lowPrice": 1.4,
+              "midPrice": 2.85,
+              "highPrice": 113.54,
+              "marketPrice": 2.56,
+              "directLowPrice": null
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:36:44.655335+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/me03-062"
+    },
+    "sv08.5-044": {
+      "card": {
+        "category": "Pokemon",
+        "id": "sv08.5-044",
+        "illustrator": "kodama",
+        "image": "https://assets.tcgdex.net/en/sv/sv08.5/044",
+        "localId": "044",
+        "name": "Munkidori",
+        "rarity": "Rare",
+        "set": {
+          "cardCount": {
+            "official": 131,
+            "total": 180
+          },
+          "id": "sv08.5",
+          "logo": "https://assets.tcgdex.net/en/sv/sv08.5/logo",
+          "name": "Prismatic Evolutions"
+        },
+        "variants": {
+          "firstEdition": false,
+          "holo": true,
+          "normal": false,
+          "reverse": true,
+          "wPromo": false
+        },
+        "variants_detailed": [
+          {
+            "type": "reverse",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 805433,
+              "tcgplayer": 610399
+            },
+            "variantId": "cm4kqul3x1bwlz1f",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 805433,
+                "avg": 0.22,
+                "low": 0.02,
+                "trend": 0.17,
+                "avg1": 0.25,
+                "avg7": 0.17,
+                "avg30": 0.21,
+                "avg-holo": 0.27,
+                "low-holo": 0.02,
+                "trend-holo": 0.28,
+                "avg1-holo": 0.18,
+                "avg7-holo": 0.29,
+                "avg30-holo": 0.27
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.199Z",
+                "reverse-holofoil": {
+                  "productId": 610399,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.33,
+                  "highPrice": 999,
+                  "marketPrice": 0.28,
+                  "directLowPrice": 0.25
+                },
+                "holofoil": {
+                  "productId": 610399,
+                  "lowPrice": 0.05,
+                  "midPrice": 0.3,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.25
+                }
+              }
+            }
+          },
+          {
+            "type": "holo",
+            "size": "standard",
+            "thirdParty": {
+              "cardmarket": 805433,
+              "tcgplayer": 610399
+            },
+            "variantId": "jr7oetx1mqug9",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 805433,
+                "avg": 0.22,
+                "low": 0.02,
+                "trend": 0.17,
+                "avg1": 0.25,
+                "avg7": 0.17,
+                "avg30": 0.21,
+                "avg-holo": 0.27,
+                "low-holo": 0.02,
+                "trend-holo": 0.28,
+                "avg1-holo": 0.18,
+                "avg7-holo": 0.29,
+                "avg30-holo": 0.27
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.199Z",
+                "reverse-holofoil": {
+                  "productId": 610399,
+                  "lowPrice": 0.04,
+                  "midPrice": 0.33,
+                  "highPrice": 999,
+                  "marketPrice": 0.28,
+                  "directLowPrice": 0.25
+                },
+                "holofoil": {
+                  "productId": 610399,
+                  "lowPrice": 0.05,
+                  "midPrice": 0.3,
+                  "highPrice": 999,
+                  "marketPrice": 0.29,
+                  "directLowPrice": 0.25
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "pokeball",
+            "thirdParty": {
+              "cardmarket": 806466,
+              "tcgplayer": 610566
+            },
+            "variantId": "3739bbtj3i910y5ynn9xc6ryf",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 806466,
+                "avg": null,
+                "low": 0.1,
+                "trend": 1.97,
+                "avg1": 3.15,
+                "avg7": 1.42,
+                "avg30": 1.42,
+                "avg-holo": 0.69,
+                "low-holo": 0.1,
+                "trend-holo": 0.8,
+                "avg1-holo": 0.48,
+                "avg7-holo": 0.72,
+                "avg30-holo": 0.7
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.199Z",
+                "holofoil": {
+                  "productId": 610566,
+                  "lowPrice": 0.2,
+                  "midPrice": 0.75,
+                  "highPrice": 999,
+                  "marketPrice": 0.69,
+                  "directLowPrice": null
+                }
+              }
+            }
+          },
+          {
+            "type": "reverse",
+            "size": "standard",
+            "foil": "masterball",
+            "thirdParty": {
+              "cardmarket": 806467,
+              "tcgplayer": 610667
+            },
+            "variantId": "2asus05yghmpd1ud1sdmlq3as4e",
+            "pricing": {
+              "cardmarket": {
+                "updated": "2026-09-22T22:54:32.689Z",
+                "unit": "EUR",
+                "idProduct": 806467,
+                "avg": null,
+                "low": 3.99,
+                "trend": 5.98,
+                "avg1": 5.98,
+                "avg7": 5.98,
+                "avg30": 5.98,
+                "avg-holo": 7.58,
+                "low-holo": 3.99,
+                "trend-holo": 6.14,
+                "avg1-holo": 6,
+                "avg7-holo": 6.42,
+                "avg30-holo": 7.31
+              },
+              "tcgplayer": {
+                "unit": "USD",
+                "updated": "2026-09-22T22:54:57.199Z",
+                "holofoil": {
+                  "productId": 610667,
+                  "lowPrice": 10,
+                  "midPrice": 12.3,
+                  "highPrice": 999,
+                  "marketPrice": 11.69,
+                  "directLowPrice": null
+                }
+              }
+            }
+          }
+        ],
+        "dexId": [
+          1015
+        ],
+        "hp": 110,
+        "types": [
+          "Psychic"
+        ],
+        "stage": "Basic",
+        "abilities": [
+          {
+            "type": "Ability",
+            "name": "Adrena-Brain",
+            "effect": "Once during your turn, if this Pokémon has any {D} Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon."
+          }
+        ],
+        "attacks": [
+          {
+            "cost": [
+              "Psychic",
+              "Colorless"
+            ],
+            "name": "Mind Bend",
+            "effect": "Your opponent's Active Pokémon is now Confused.",
+            "damage": 60
+          }
+        ],
+        "weaknesses": [
+          {
+            "type": "Darkness",
+            "value": "×2"
+          }
+        ],
+        "resistances": [
+          {
+            "type": "Fighting",
+            "value": "-30"
+          }
+        ],
+        "retreat": 1,
+        "regulationMark": "H",
+        "legal": {
+          "standard": true,
+          "expanded": true
+        },
+        "updated": "2026-06-14T19:08:43+01:00",
+        "pricing": {
+          "cardmarket": {
+            "updated": "2026-09-22T22:54:32.689Z",
+            "unit": "EUR",
+            "idProduct": 805433,
+            "avg": 0.22,
+            "low": 0.02,
+            "trend": 0.17,
+            "avg1": 0.25,
+            "avg7": 0.17,
+            "avg30": 0.21,
+            "avg-holo": 0.27,
+            "low-holo": 0.02,
+            "trend-holo": 0.28,
+            "avg1-holo": 0.18,
+            "avg7-holo": 0.29,
+            "avg30-holo": 0.27
+          },
+          "tcgplayer": {
+            "unit": "USD",
+            "updated": "2026-09-22T22:54:57.199Z",
+            "reverse-holofoil": {
+              "productId": 610399,
+              "lowPrice": 0.04,
+              "midPrice": 0.33,
+              "highPrice": 999,
+              "marketPrice": 0.28,
+              "directLowPrice": 0.25
+            },
+            "holofoil": {
+              "productId": 610399,
+              "lowPrice": 0.05,
+              "midPrice": 0.3,
+              "highPrice": 999,
+              "marketPrice": 0.29,
+              "directLowPrice": 0.25
+            }
+          }
+        }
+      },
+      "checked_at": "2026-09-23T02:36:11.050147+00:00",
+      "source_url": "https://api.tcgdex.net/v2/en/cards/sv08.5-044"
+    }
+  },
+  "cases": [
+    {
+      "id": "psychic_discard_attachment",
+      "printing": "me02-094",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "operations.0.consumed.0.resource": "energy_card",
+        "operations.0.consumed.0.types": [
+          "Psychic"
+        ],
+        "operations.0.consumed.0.quantity.value": 1,
+        "operations.0.consumed.0.zone": "discard_pile",
+        "operations.0.produced.0.zone": "attached_pokemon",
+        "operations.0.targets.0.zone": "bench",
+        "operations.0.targets.0.owner": "controller",
+        "operations.0.targets.0.types": [
+          "Psychic"
+        ]
+      },
+      "requires_uncertainty": false,
+      "source_quote": "Attach a Basic {P} Energy card from your discard pile to 1 of your Benched {P} Pokémon.",
+      "legacy_representation_sha256": "5a8abe17ddb27ed1f17007d2010c3b400911268ace8b76958b2c673aa88a8a63"
+    },
+    {
+      "id": "metal_attachment_cap",
+      "printing": "me04-079",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "operations.0.consumed.0.types": [
+          "Metal"
+        ],
+        "operations.0.consumed.0.quantity.mode": "up_to",
+        "operations.0.consumed.0.quantity.value": 2,
+        "operations.0.targets.0.types": [
+          "Metal"
+        ]
+      },
+      "requires_uncertainty": false,
+      "source_quote": "Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon.",
+      "legacy_representation_sha256": "42c42a40c772bf0b8be083417d93092ae7e16429e98d3bcec11fbc8d4bf5aa07"
+    },
+    {
+      "id": "supporter_draw",
+      "printing": "me02.5-214",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "draw"
+      ],
+      "checks": {
+        "operations.0.produced.0.quantity.value": 3,
+        "operations.0.produced.0.zone": "hand",
+        "operations.0.consumed.0.zone": "deck"
+      },
+      "requires_uncertainty": false,
+      "source_quote": "Draw 3 cards.",
+      "legacy_representation_sha256": "2ec5591d242ca7995d012766eb4f964a6fa5d9edd5e22d862554203dc3b135f3"
+    },
+    {
+      "id": "self_mill",
+      "printing": "me03-074",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "mill"
+      ],
+      "checks": {
+        "operations.0.consumed.0.zone": "deck_top",
+        "operations.0.consumed.0.owner": "controller",
+        "operations.0.produced.0.zone": "discard_pile",
+        "operations.0.produced.0.quantity.value": 2
+      },
+      "requires_uncertainty": false,
+      "source_quote": "Discard the top 2 cards of your deck.",
+      "legacy_representation_sha256": "5dcfbcc5db94a793b5ce0d830da0cbb5d16ac86eedb06f0082b40eec059b4c7d"
+    },
+    {
+      "id": "tool_hp_not_healing",
+      "printing": "sv05-152",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "modify_hp"
+      ],
+      "checks": {
+        "operations.0.board_changes": [
+          "hp_modifier:+100"
+        ],
+        "operations.0.targets.0.zone": "attached_carrier",
+        "operations.0.targets.0.owner": "unknown",
+        "operations.0.consumed": []
+      },
+      "requires_uncertainty": false,
+      "source_quote": "The Pokémon this card is attached to gets +100 HP.",
+      "legacy_representation_sha256": "62be4e335417e7af4f47b02d602684fbf96f3b336da3f36c7f0e17cca74b0357"
+    },
+    {
+      "id": "stadium_each_player",
+      "printing": "sv06.5-054",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "move_cards"
+      ],
+      "checks": {
+        "usage_limits.0.maximum": 1,
+        "usage_limits.0.window": "each_players_turn",
+        "operations.0.actor": "current_player",
+        "operations.0.consumed.0.owner": "current_player",
+        "operations.0.produced.0.zone": "deck_top"
+      },
+      "requires_uncertainty": false,
+      "source_quote": "Once during each player's turn, that player may put a card from their hand on top of their deck.",
+      "legacy_representation_sha256": "8e41882e9ccffec24edf3351580e5fe218b155df5bf0f2f23599791b56b60385"
+    },
+    {
+      "id": "conditional_stadium_healing",
+      "printing": "sv06-146",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "heal_damage"
+      ],
+      "checks": {
+        "usage_limits.0.window": "each_players_turn",
+        "operations.0.action": "heal_damage",
+        "operations.0.consumed.0.resource": "damage",
+        "operations.0.consumed.0.quantity.value": 10,
+        "operations.0.targets.0.quantity.mode": "each"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during each player's turn, if they played a Supporter card from their hand this turn, they may heal 10 damage from each of their Pokémon.",
+      "legacy_representation_sha256": "4bc3dff20d6febea51c8d985717f6f66ed2b6431d94aaf4932a9b408b21970b5"
+    },
+    {
+      "id": "legacy_units_not_cards",
+      "printing": "sv06-167",
+      "component": "energy_effect",
+      "index": 0,
+      "allowed_actions": [
+        "provide_energy"
+      ],
+      "checks": {
+        "operations.0.produced.0.resource": "energy_unit",
+        "operations.0.produced.0.quantity.value": 1,
+        "operations.0.produced.0.types": [
+          "every_type"
+        ],
+        "usage_limits.0.maximum": 1,
+        "usage_limits.0.window": "game"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time.\n\nIf the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. This effect of your Legacy Energy can't be applied more than once per game.",
+      "legacy_representation_sha256": "c72b6b62168c06da8e7a83b043a09f815131510366c09f5b13b331b7177ad760"
+    },
+    {
+      "id": "conditional_two_energy",
+      "printing": "sv05-162",
+      "component": "energy_effect",
+      "index": 0,
+      "allowed_actions": [
+        "provide_energy",
+        "provide_energy"
+      ],
+      "checks": {
+        "operations.0.produced.0.quantity.value": 1,
+        "operations.1.produced.0.quantity.value": 2,
+        "operations.1.produced.0.types": [
+          "every_type"
+        ]
+      },
+      "requires_uncertainty": true,
+      "source_quote": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
+      "legacy_representation_sha256": "687756bd77fbc493822a4e100011b204774ec4538819577107926df1d6c37057"
+    },
+    {
+      "id": "energy_attach_trigger_draw",
+      "printing": "sv08-191",
+      "component": "energy_effect",
+      "index": 0,
+      "allowed_actions": [
+        "provide_energy",
+        "draw"
+      ],
+      "checks": {
+        "operations.1.produced.0.quantity.value": 4,
+        "requirements.1.kind": "attached_from_hand_trigger",
+        "requirements.1.source_zone": "hand"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to a Pokémon, draw 4 cards.",
+      "legacy_representation_sha256": "45277ac07dfbadb8490c161d3dd00d750c42cbed02f2f08ccf5570ab0964d486"
+    },
+    {
+      "id": "boomerang_conditional_return",
+      "printing": "sv06-166",
+      "component": "energy_effect",
+      "index": 0,
+      "allowed_actions": [
+        "provide_energy"
+      ],
+      "checks": {
+        "operations.0.produced.0.types": [
+          "Colorless"
+        ]
+      },
+      "requires_uncertainty": true,
+      "source_quote": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is discarded by an effect of an attack used by the Pokémon this card is attached to, attach this card from your discard pile to that Pokémon after attacking.",
+      "legacy_representation_sha256": "2325bc966cd633878cb94598bdef41bf556626923ef505f0cd1307f0ff6cde7d"
+    },
+    {
+      "id": "tree_complex_scope",
+      "printing": "sv07-136",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "shuffle_deck"
+      ],
+      "checks": {
+        "usage_limits.0.window": "each_players_turn"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.)",
+      "legacy_representation_sha256": "88ff7017d7525cbf79c93be42bc6dd20ee8b12656cf6c251102839cc7b23ea10"
+    },
+    {
+      "id": "watchtower_ability_disable",
+      "printing": "sv10-180",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "disable_abilities"
+      ],
+      "checks": {
+        "operations.0.targets.0.owner": "both_players",
+        "operations.0.targets.0.selector": "none",
+        "operations.0.board_changes": [
+          "abilities_disabled"
+        ]
+      },
+      "requires_uncertainty": false,
+      "source_quote": "{C} Pokémon in play (both yours and your opponent's) have no Abilities.",
+      "legacy_representation_sha256": "d158b61904293542ba1e372a8d9918f200816a0baae7e38386c9904b625bd8af"
+    },
+    {
+      "id": "mixed_choice_unresolved",
+      "printing": "sv08-171",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "source_quote": "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+      "legacy_representation_sha256": "738e822986e2286c4adec2cc8b1c121a914d25d7a3cc9c10aede113854fe3b7c"
+    },
+    {
+      "id": "guessing_branches_unresolved",
+      "printing": "sv08-190",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "draw"
+      ],
+      "checks": {
+        "operations.0.actor": "controller",
+        "operations.0.produced.0.quantity.value": 4,
+        "operations.0.requirements.0.text": "If they guessed wrong",
+        "operations.0.status": "partial"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand.",
+      "legacy_representation_sha256": "66ef393da89d43e42757a28c388f9a137c36dec9842ae5dbb22f7ee147637fed"
+    },
+    {
+      "id": "basic_energy_missing_effect",
+      "printing": "mee-001",
+      "component": "energy_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "effect_field.state": "missing"
+      },
+      "requires_uncertainty": true,
+      "source_quote": null,
+      "legacy_representation_sha256": "ff5514b0ea2be9eb3165021820bb3847aedd25504f971cfafc12f8510f14ce3a"
+    },
+    {
+      "id": "pokemon_ability_cost",
+      "printing": "me04-022",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "discard",
+        "place_damage_counters"
+      ],
+      "checks": {
+        "operations.0.role": "activation_cost",
+        "operations.0.consumed.0.resource": "energy_card",
+        "operations.0.consumed.0.types": [
+          "Water"
+        ],
+        "operations.0.consumed.0.zone": "hand",
+        "operations.1.produced.0.resource": "damage_counter",
+        "operations.1.produced.0.quantity.value": 6,
+        "operations.1.targets.0.owner": "opponent",
+        "operations.1.targets.0.selector": "controller",
+        "evolution_predecessor.value": "Frogadier"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic {W} Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon.",
+      "legacy_representation_sha256": "8ca8190c0f72b9468e7df0f9e42c694673d17c711827cb0dcb8bc3b8046e3f76"
+    },
+    {
+      "id": "conditional_attack_return_not_assumed",
+      "printing": "me04-022",
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_cost.state": "value",
+        "attack_energy_requirements": [
+          [
+            "Water",
+            2
+          ]
+        ],
+        "printed_damage.value": "120+"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "You may put a {W} Energy attached to this Pokémon into your hand and have this attack do 80 more damage.",
+      "legacy_representation_sha256": "780b1422031df8d17d5ac23b739e2da60cbe14bc4785c2e2da153fedd71b8b78"
+    },
+    {
+      "id": "pokemon_search_attach",
+      "printing": "me02.5-064",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "activate_ability",
+        "search_and_attach_energy",
+        "shuffle_deck"
+      ],
+      "checks": {
+        "operations.1.consumed.0.zone": "deck",
+        "operations.1.produced.0.types": [
+          "Lightning"
+        ],
+        "operations.1.produced.0.quantity.mode": "up_to",
+        "operations.1.produced.0.quantity.value": 2,
+        "usage_limits.0.window": "controller_turn"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic {L} Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+      "legacy_representation_sha256": "b42eb4733a1e157e146d193e7ff1f7deb1eb54155a407f01f6dac512d7b1ecb4"
+    },
+    {
+      "id": "counter_response_conditional",
+      "printing": "me04-007",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "source_quote": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each {G} Energy attached to this Pokémon.",
+      "legacy_representation_sha256": "16c4d8258137c52e1176732acb3ccc461e754a3cf69ea621febb74759a4ccf99"
+    },
+    {
+      "id": "named_owner_evolution_trigger",
+      "printing": "sv10-136",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "search_and_attach_energy",
+        "shuffle_deck"
+      ],
+      "checks": {
+        "requirements.1.kind": "played_from_hand_to_evolve",
+        "operations.0.produced.0.quantity.value": 5,
+        "operations.0.produced.0.types": [
+          "Darkness"
+        ],
+        "evolution_predecessor.value": "Marnie's Morgrem"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic {D} Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck.",
+      "legacy_representation_sha256": "456592f3b0731dc967e8bbb6cb509dadca6a2de0bf3adcde0e13848223d06075"
+    },
+    {
+      "id": "coin_scaled_damage",
+      "printing": "me02.5-064",
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_energy_requirements": [
+          [
+            "Colorless",
+            2
+          ],
+          [
+            "Lightning",
+            1
+          ]
+        ],
+        "printed_damage.value": "70×"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads.",
+      "legacy_representation_sha256": "3b26f295dae49b9a5e8aee8c930a2f8888bac6a53c454ad5f5fc9123e53501fc"
+    },
+    {
+      "id": "multi_energy_tool_attack",
+      "printing": "sv08-188",
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "source_quote": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+      "legacy_representation_sha256": "37df1ccb5ea42e276afd72304b9d740b634facacb5f0d488c405485c66bedf24"
+    },
+    {
+      "id": "complex_opponent_discard_trigger",
+      "printing": "me04-063",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "source_quote": "During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck.",
+      "legacy_representation_sha256": "69a5e0abb1ffac083d0a8375c94f5410cf63f7c2c9dc91119f135b50828e6507"
+    },
+    {
+      "id": "basic_pokemon_play_trigger",
+      "printing": "me03-062",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "activate_ability",
+        "shuffle_deck"
+      ],
+      "checks": {
+        "requirements.0.kind": "played_from_hand_to_bench"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn.",
+      "legacy_representation_sha256": "f316cd5892e45308dc012b7bc02a05d8c83be2e91e30ec7b9786095173d75e0b"
+    },
+    {
+      "id": "pokemon_and_attached_cards_not_energy",
+      "printing": "me03-062",
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_energy_requirements": [
+          [
+            "Colorless",
+            3
+          ]
+        ]
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Put this Pokémon and all attached cards into your hand.",
+      "legacy_representation_sha256": "5ce8d1ded1a56d0644a2abc664987da60cca116662e10d2dc3127ede0771f295"
+    },
+    {
+      "id": "published_counter_movement",
+      "printing": "sv08.5-044",
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "move_damage_counters"
+      ],
+      "checks": {
+        "operations.0.consumed.0.quantity.mode": "up_to",
+        "operations.0.consumed.0.quantity.value": 3,
+        "operations.0.produced.0.resource": "damage_counter",
+        "requirements.0.kind": "requires_attached_energy",
+        "requirements.0.types": [
+          "Darkness"
+        ],
+        "requirements.0.quantity.mode": "at_least"
+      },
+      "requires_uncertainty": true,
+      "source_quote": "Once during your turn, if this Pokémon has any {D} Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon.",
+      "legacy_representation_sha256": "58a248bc5f16b2f8940530de07863e38f5f91b62751397d2fb41d7241f751420"
+    },
+    {
+      "id": "fire_return",
+      "card": {
+        "id": "fixture-fire_return",
+        "name": "Independent boundary fixture fire_return",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "attacks": [
+          {
+            "effect": "Put 2 {R} Energy attached to this Pokémon into your hand.",
+            "cost": [
+              "Fire",
+              "Fire",
+              "Colorless"
+            ],
+            "damage": 130
+          }
+        ]
+      },
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [
+        "return_energy_to_hand"
+      ],
+      "checks": {
+        "operations.0.produced.0.types": [
+          "Fire"
+        ],
+        "operations.0.produced.0.quantity.value": 2,
+        "operations.0.dependencies.0.kind": "potential_reattachment",
+        "operations.0.dependencies.0.status": "potential_not_satisfied"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "d48bc9f68977cc23f339a8308ac5654f8623fc41e38bbfafad1e4bbdb11b8baf"
+    },
+    {
+      "id": "fire_hand_attachment",
+      "card": {
+        "id": "fixture-fire_hand_attachment",
+        "name": "Independent boundary fixture fire_hand_attachment",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Attach a Basic {R} Energy card from your hand to 1 of your Benched Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "operations.0.consumed.0.zone": "hand",
+        "operations.0.consumed.0.types": [
+          "Fire"
+        ],
+        "operations.0.targets.0.zone": "bench"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "fd316152fd21026a723f38f1df42d1ab3bbd661dbe088a3496e6ef94ed5d7353"
+    },
+    {
+      "id": "fire_discard_attachment",
+      "card": {
+        "id": "fixture-fire_discard_attachment",
+        "name": "Independent boundary fixture fire_discard_attachment",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Attach a Basic {R} Energy card from your discard pile to 1 of your Benched Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "operations.0.consumed.0.zone": "discard_pile"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "8d25ed1f53cb0c06b96f9342e33543d885ce2fc4f046f7aa17db9039ab5e6ed4"
+    },
+    {
+      "id": "place_new_counters",
+      "card": {
+        "id": "fixture-place_new_counters",
+        "name": "Independent boundary fixture place_new_counters",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Place 3 damage counters on 1 of your opponent's Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "place_damage_counters"
+      ],
+      "checks": {
+        "operations.0.consumed": [],
+        "operations.0.produced.0.resource": "damage_counter",
+        "operations.0.targets.0.owner": "opponent",
+        "operations.0.targets.0.selector": "controller"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "c896c13aff0eaf67d2a42c564d6495f2373fb674301af422fcb4b7a6d5898dc4"
+    },
+    {
+      "id": "move_existing_counters",
+      "card": {
+        "id": "fixture-move_existing_counters",
+        "name": "Independent boundary fixture move_existing_counters",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "move_damage_counters"
+      ],
+      "checks": {
+        "operations.0.consumed.0.quantity.mode": "up_to",
+        "operations.0.consumed.0.resource": "damage_counter",
+        "operations.0.produced.0.resource": "damage_counter",
+        "operations.0.targets.1.selector": "controller"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "0c6e1460abd9010c9003e273ba8b463d613c1e8c70724daf0996994724144336"
+    },
+    {
+      "id": "heal_not_transfer",
+      "card": {
+        "id": "fixture-heal_not_transfer",
+        "name": "Independent boundary fixture heal_not_transfer",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Heal 30 damage from 1 of your Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "heal_damage"
+      ],
+      "checks": {
+        "operations.0.consumed.0.resource": "damage",
+        "operations.0.consumed.0.quantity.value": 30,
+        "operations.0.produced": []
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "82cdfd7223b3a7ae9780fdfb04dc2cebc158078a352fc3702fbf3d5ff0f9810b"
+    },
+    {
+      "id": "opponent_chooses",
+      "card": {
+        "id": "fixture-opponent_chooses",
+        "name": "Independent boundary fixture opponent_chooses",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Your opponent chooses 1 of their own Benched Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "choose_target"
+      ],
+      "checks": {
+        "operations.0.actor": "opponent",
+        "operations.0.targets.0.owner": "opponent",
+        "operations.0.targets.0.selector": "opponent"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "0888c4f81c0f53f7899b40c05c10c9ca3eff97fe54934e1c9d2b6164fd949bd5"
+    },
+    {
+      "id": "controller_chooses_opponent",
+      "card": {
+        "id": "fixture-controller_chooses_opponent",
+        "name": "Independent boundary fixture controller_chooses_opponent",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Choose 1 of your opponent's Benched Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "choose_target"
+      ],
+      "checks": {
+        "operations.0.actor": "controller",
+        "operations.0.targets.0.owner": "opponent",
+        "operations.0.targets.0.selector": "controller"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "469cb24a2da631739eaf330e538d7a353bcdbe73bc620e5bf59a22f1567fa46e"
+    },
+    {
+      "id": "once_attachment",
+      "card": {
+        "id": "fixture-once_attachment",
+        "name": "Independent boundary fixture once_attachment",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "abilities": [
+          {
+            "effect": "Once during your turn, you may attach a Basic {R} Energy card from your hand to this Pokémon."
+          }
+        ]
+      },
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "usage_limits.0.maximum": 1,
+        "operations.0.targets.0.selector": "none"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "1fd4bdd3f294fbc3f0b9a1f5a6ddf4b194ab6d8c13850a33838a79f626587a14"
+    },
+    {
+      "id": "repeatable_attachment",
+      "card": {
+        "id": "fixture-repeatable_attachment",
+        "name": "Independent boundary fixture repeatable_attachment",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "abilities": [
+          {
+            "effect": "As often as you like during your turn, you may attach a Basic {R} Energy card from your hand to this Pokémon."
+          }
+        ]
+      },
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "usage_limits.0.maximum": null,
+        "usage_limits.0.scope": "repeatable_explicit"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "bd852c9201683f24146c239a3f087c30e0575e2492cdb222875604d26b805bfe"
+    },
+    {
+      "id": "unspecified_attachment_limit",
+      "card": {
+        "id": "fixture-unspecified_attachment_limit",
+        "name": "Independent boundary fixture unspecified_attachment_limit",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "abilities": [
+          {
+            "effect": "Attach a Basic {R} Energy card from your hand to this Pokémon."
+          }
+        ]
+      },
+      "component": "ability",
+      "index": 0,
+      "allowed_actions": [
+        "attach_energy"
+      ],
+      "checks": {
+        "usage_limits": []
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "dbe47f23d51c06a70902e1f3ac78e9a7cea51ae2c8da0bd6369f3d43b68f59ca"
+    },
+    {
+      "id": "zero_attack_cost",
+      "card": {
+        "id": "fixture-zero_attack_cost",
+        "name": "Independent boundary fixture zero_attack_cost",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "attacks": [
+          {
+            "effect": "",
+            "cost": [],
+            "damage": 40
+          }
+        ]
+      },
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_cost.state": "empty",
+        "attack_cost.value": [],
+        "attack_energy_requirements": []
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "4dc6947212268a1c3dc1e51061ea311588a609a1544bd09a87349dd7ed8ee8a6"
+    },
+    {
+      "id": "missing_attack_cost",
+      "card": {
+        "id": "fixture-missing_attack_cost",
+        "name": "Independent boundary fixture missing_attack_cost",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "attacks": [
+          {
+            "effect": "",
+            "damage": 40
+          }
+        ]
+      },
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_cost.state": "missing",
+        "attack_energy_requirements": []
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "82e424b5e0bd1a18f8d4cd56b8defb3a043522f3cd565f1977a27172485a67c6"
+    },
+    {
+      "id": "invalid_attack_cost",
+      "card": {
+        "id": "fixture-invalid_attack_cost",
+        "name": "Independent boundary fixture invalid_attack_cost",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "attacks": [
+          {
+            "effect": "",
+            "cost": "",
+            "damage": 40
+          }
+        ]
+      },
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_cost.state": "invalid"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "84218c9151ab71b297f320891316e14138fa0db2b2d2ecbdfae47e8de9514c47"
+    },
+    {
+      "id": "unrecognized_cost_type",
+      "card": {
+        "id": "fixture-unrecognized_cost_type",
+        "name": "Independent boundary fixture unrecognized_cost_type",
+        "category": "Pokemon",
+        "legal": {
+          "standard": true
+        },
+        "attacks": [
+          {
+            "effect": "",
+            "cost": [
+              "Quantum"
+            ],
+            "damage": 40
+          }
+        ]
+      },
+      "component": "attack",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "attack_cost.state": "value"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "b21df3b087e7eba95a894286c2817db31883ddae7eb5a38cc69296395a39b027"
+    },
+    {
+      "id": "missing_effect",
+      "card": {
+        "id": "fixture-missing_effect",
+        "name": "Independent boundary fixture missing_effect",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        }
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "effect_field.state": "missing"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "65b79a94c408211ea94b9fc0bd08a107c4452a80bd6a16b7c6f88900669e0ad4"
+    },
+    {
+      "id": "empty_effect",
+      "card": {
+        "id": "fixture-empty_effect",
+        "name": "Independent boundary fixture empty_effect",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": ""
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "effect_field.state": "empty"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "91dc93c6b9a2a7fc02ce224c79d5e97720df36932bb05a54e639c432af4d59b9"
+    },
+    {
+      "id": "null_effect",
+      "card": {
+        "id": "fixture-null_effect",
+        "name": "Independent boundary fixture null_effect",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": null
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "effect_field.state": "null"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "4a1ef04165d94e73fa9f5472349cb865ce5a0560afcf7d1a1662714f71e7cf83"
+    },
+    {
+      "id": "invalid_effect",
+      "card": {
+        "id": "fixture-invalid_effect",
+        "name": "Independent boundary fixture invalid_effect",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": 7
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {
+        "effect_field.state": "invalid"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "a56e5e219ff380fd8d8092df02d62edfd71b91fec6fcc15e1b48072f30ed0962"
+    },
+    {
+      "id": "unknown_words",
+      "card": {
+        "id": "fixture-unknown_words",
+        "name": "Independent boundary fixture unknown_words",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Quantum braid the lunar sigils."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "0f644bd1a5286b593820324aef6527d3e024c954c6d59e2fff697254b106c2fe"
+    },
+    {
+      "id": "card_name_not_action",
+      "card": {
+        "id": "fixture-card_name_not_action",
+        "name": "Independent boundary fixture card_name_not_action",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Energy Search is the name of a card."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "03da5a391f780a69e0b982fdcfd112ea00333a50f8e6f287badd2790dbef5243"
+    },
+    {
+      "id": "conditional_draw",
+      "card": {
+        "id": "fixture-conditional_draw",
+        "name": "Independent boundary fixture conditional_draw",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "If tails, draw 2 cards."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "draw"
+      ],
+      "checks": {
+        "operations.0.produced.0.quantity.value": 2,
+        "operations.0.status": "partial",
+        "requirements.0.status": "unresolved"
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "4e208ec411e76a4876bead118c41c98ff3f11ea227de9ebb471f76e29302c2db"
+    },
+    {
+      "id": "negated_attachment",
+      "card": {
+        "id": "fixture-negated_attachment",
+        "name": "Independent boundary fixture negated_attachment",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Do not attach any Energy cards from your hand."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "restrict"
+      ],
+      "checks": {
+        "operations.0.consumed": [],
+        "operations.0.produced": []
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "cd9a96200aa4facc9cd6367800ff7f9aa273a1e18c2fdafbd51ad41433336e5d"
+    },
+    {
+      "id": "recover_pokemon",
+      "card": {
+        "id": "fixture-recover_pokemon",
+        "name": "Independent boundary fixture recover_pokemon",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Put up to 2 Pokémon cards from your discard pile into your hand."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "recover_cards"
+      ],
+      "checks": {
+        "operations.0.consumed.0.resource": "pokemon_card",
+        "operations.0.consumed.0.zone": "discard_pile",
+        "operations.0.produced.0.zone": "hand",
+        "operations.0.produced.0.quantity.mode": "up_to"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "de79302578db579b432df745d7e52da89c0e4b5ee36e61b364bc8ad89ebfcd5a"
+    },
+    {
+      "id": "card_play_cost",
+      "card": {
+        "id": "fixture-card_play_cost",
+        "name": "Independent boundary fixture card_play_cost",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "You can use this card only if you discard 2 other cards from your hand."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "discard"
+      ],
+      "checks": {
+        "operations.0.role": "activation_cost",
+        "operations.0.consumed.0.quantity.value": 2,
+        "operations.0.consumed.0.restrictions": [
+          "other"
+        ]
+      },
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "c198a4a7099df96d05e68620aa1fffc43361229fe054e9fbc6422958ef0eae47"
+    },
+    {
+      "id": "discard_effect_not_cost",
+      "card": {
+        "id": "fixture-discard_effect_not_cost",
+        "name": "Independent boundary fixture discard_effect_not_cost",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Discard 2 cards from your hand."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "discard"
+      ],
+      "checks": {
+        "operations.0.role": "effect"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "6e3f7cec7e0000ff5a1ac7475467f11025bfcb9ef065da4448e9477b9858664b"
+    },
+    {
+      "id": "opponent_mill",
+      "card": {
+        "id": "fixture-opponent_mill",
+        "name": "Independent boundary fixture opponent_mill",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Discard the top 2 cards of your opponent's deck."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [
+        "mill"
+      ],
+      "checks": {
+        "operations.0.consumed.0.owner": "opponent"
+      },
+      "requires_uncertainty": false,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "e429f556eb7f3c9c2822f8d32de517fb7a8f94bae05ce5e68d1f1be972512863"
+    },
+    {
+      "id": "unbound_reference",
+      "card": {
+        "id": "fixture-unbound_reference",
+        "name": "Independent boundary fixture unbound_reference",
+        "category": "Trainer",
+        "legal": {
+          "standard": true
+        },
+        "effect": "Attach it to that Pokémon."
+      },
+      "component": "trainer_effect",
+      "index": 0,
+      "allowed_actions": [],
+      "checks": {},
+      "requires_uncertainty": true,
+      "origin": "Synthetic negative/boundary fixture; not a published card",
+      "legacy_representation_sha256": "6ecab2bbca260d8da2cc492f85e1eb2647b3f8c65fa6d2cf51b3091f6facc821"
+    }
+  ],
+  "corpus_sha256": "57bc3f01fbdec75552ead81d971a17175f7dd82974349eebfa1ec423a08716b0"
+}

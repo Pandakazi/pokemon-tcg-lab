@@ -3,7 +3,7 @@ import { MemoryRouter, Routes, Route } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { CardTile } from './CardTile'
 import { CardDetail } from './CardDetail'
-import { CompetitiveProvider, CompetitiveDashboard, UsageTrend, type Research } from './Competitive'
+import { CompetitiveProvider, CompetitiveDashboard, UsageTrend, competitiveSections, type Research } from './Competitive'
 import type { Card } from './api'
 
 const card:Card={id:'test-1',name:'Test Card',category:'Trainer',localId:1,set:{id:'test'},legal:{standard:true},legality_provenance:{source:'TCGdex',checked_at:'2026-09-24'},image_url:'/image.webp'}
@@ -74,9 +74,27 @@ test('Card Detail artwork has no competitive hover and still enlarges on click',
  expect(screen.queryByRole('dialog')).toBeNull();expect(screen.getByText('Click to enlarge')).toBeInTheDocument()
  fireEvent.click(screen.getByRole('button',{name:/enlarge/i}));expect(screen.getByRole('dialog')).toBeInTheDocument()
  expect(view.container.querySelector('.competitive-popup')).toBeNull()
- const variations=screen.getByRole('button',{name:'Variations'})
- expect(variations.closest('.detail-art')).toBe(art)
+ const variations=screen.getByRole('tab',{name:'Variations'})
+ expect(variations.closest('.detail-info-panel')).not.toBeNull()
  expect(variations.closest('.competitive-dashboard')).toBeNull()
+})
+
+test('Card Detail quick links target the existing research headings without fetching or mutating',async()=>{
+ const owned={...card,ownership:{functional_id:'f1',library_id:'l1',variant:'normal',quantity:0,functional_total:0,library_total:0}}
+ vi.mocked(fetch).mockImplementation(async input=>({ok:true,json:async()=>String(input).includes('/competitive/')?data:{card:owned,source:'TCGdex'}} as Response))
+ render(<MemoryRouter initialEntries={['/cards/test-1']}><Routes><Route path="/cards/:printingId" element={<CardDetail/>}/></Routes></MemoryRouter>);await advance(0)
+ const nav=screen.getByRole('navigation',{name:'Competitive research sections'})
+ const before=vi.mocked(fetch).mock.calls.length
+ for(const section of competitiveSections){
+  const target=document.getElementById(section.id)!,scroll=vi.fn()
+  target.scrollIntoView=scroll
+  expect(target).toHaveTextContent(section.label)
+  const link=nav.querySelector(`a[href="#${section.id}"]`)!
+  fireEvent.click(link)
+  expect(scroll).toHaveBeenCalledWith({block:'start'})
+  expect(target).toHaveFocus()
+ }
+ expect(fetch).toHaveBeenCalledTimes(before)
 })
 
 test('archetype insufficient sample uses singular and plural; 15 reports prevalence',async()=>{

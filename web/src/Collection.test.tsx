@@ -68,7 +68,7 @@ test('Detail variation inspection preserves preference and exact quantities; mag
  fireEvent.click(screen.getByRole('button',{name:'Enlarge Collection test card sv01-1'}))
  expect(screen.getByRole('dialog',{name:'Artwork sv01-1'})).toBeInTheDocument()
  fireEvent.click(screen.getByRole('button',{name:'Close Artwork sv01-1'}))
- fireEvent.click(screen.getByRole('button',{name:'Variations'}))
+ fireEvent.click(screen.getByRole('tab',{name:'Variations'}))
  fireEvent.click(await screen.findByRole('link',{name:'Inspect sv02-2 reverse'}))
  await waitFor(()=>expect(window.location.pathname).toBe('/cards/sv02-2'))
  expect(window.location.search).toBe('?variant=reverse')
@@ -105,7 +105,7 @@ test('Variations keeps legacy copies outside the collectible finish gallery',asy
  const unassigned={...first,ownership:{...ownership,variant:'unspecified',quantity:3}}
  vi.stubGlobal('fetch',vi.fn(async(url:string)=>ok(url.includes('/variations')?{...page([first,other]),unassigned:[unassigned]}:{card:first,source:'TCGdex SQLite'})))
  render(<App/>);await screen.findByRole('heading',{name:first.name})
- fireEvent.click(screen.getByRole('button',{name:'Variations'}))
+ fireEvent.click(screen.getByRole('tab',{name:'Variations'}))
  expect(await screen.findByRole('region',{name:'Copies with no recorded finish'})).toBeInTheDocument()
  expect(document.querySelectorAll('.variation-card')).toHaveLength(2)
  expect(document.querySelector('.variation-grid')?.textContent).not.toContain('Finish not recorded')

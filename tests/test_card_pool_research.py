@@ -70,7 +70,7 @@ def service(sources,transform=lambda x:x,finish='stop'):
         body=json.loads(request.content);calls.append(body)
         assert 'authorization' not in request.headers
         assert body['provider']=={'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0,'request':0}}
-        assert body['max_tokens']==4096
+        assert body['max_tokens']==16384
         assert body['messages'][0]['content']==a.POOL_SYSTEM
         envelope=json.loads(body['messages'][1]['content'])
         assert len((a.POOL_SYSTEM+json.dumps(envelope,ensure_ascii=False,separators=(',',':'))).encode())<=32768

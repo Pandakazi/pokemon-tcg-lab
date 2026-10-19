@@ -92,13 +92,12 @@ def replacement_pool(path, artifact, **kwargs):
     for r in [*fresh['candidates'],*original['candidates']]:
         if len(rows)>=MAX_CANDIDATES:break
         rows.setdefault(r['candidate_id'],deepcopy(r))
-    fields=('candidate_id','printing_id','name','category','role','ace_spec','basic_energy',
-        'copy_limit_name','requested_core','predecessor_candidate_ids','stage','evolveFrom',
-        'types','attacks','abilities','effect','rules')
     fresh_by_id={r['candidate_id']:r for r in fresh['candidates']}
     projected=[]
     for r in rows.values():
-        item={k:r[k] for k in fields if k in r}
+        # Candidate membership/order and ranking are unchanged. Do not project
+        # away HP, suffix, Energy type or future mechanical restrictions.
+        item=deepcopy(r)
         item['strategic_roles']=fresh_by_id.get(r['candidate_id'],r).get('ranking',{}).get('roles',r.get('strategic_roles',[]))
         projected.append(item)
     return dict(original,candidates=projected,
@@ -130,7 +129,8 @@ def structured(text, artifact):
 
     Legacy prose is discarded, never parsed for candidates or shown as changes.
     """
-    if len(text.encode())>8192:raise ValueError('change_budget_exceeded')
+    from .agent_capacity import ACTION_BYTES
+    if len(text.encode())>ACTION_BYTES:raise ValueError('change_budget_exceeded')
     if '<POKELAB_ACTIONS>' in text:
         from .agent_hybrid import parse
         _,proposal,issues=parse(text,True)

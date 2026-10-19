@@ -48,7 +48,7 @@ synthesis: 0-5 objects, each with text (1-1600 nonblank characters), evidence
 (1-12 exact evidence IDs), and required (a boolean, never a string)
 limitations: 0-8 nonblank uncertainty strings, at most 800 characters each.
 No other fields, markdown fences, or prose outside JSON. Stay well below the
-16384-byte returned-answer ceiling. Do not generate a facts array or card data.
+262144-byte returned-answer ceiling. Do not generate a facts array or card data.
 For answered select at least one candidate. Insufficient_evidence may select
 supported partial candidates; unsupported_question must have no candidates or
 synthesis. Do not produce synthesis without selected factual candidates.

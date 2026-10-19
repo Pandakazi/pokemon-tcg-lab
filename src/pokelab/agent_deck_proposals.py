@@ -45,8 +45,10 @@ def lifecycle(question):
     if re.search(r'^\s*(?:please\s+)?(?:add|cut|remove|swap)\b',q): return 'RECOMMEND'
     # Explicit partial intent wins over the word 60 in "not ready for a 60".
     if re.search(r'not ready|just.*(?:shell|core)|sketch|partial (?:list|deck)',q): return 'DRAFT'
-    if re.search(r'(?:create|build|make).*?Standard.*?deck',question,re.I):return 'FINALIZE'
-    if re.search(r'(?:create|build|make).*?(?:complete|legal|60.card).*?(?:deck|list)|finali[sz]|finished|give me (?:the |a )?(?:final )?60|resolve.*slots|tournament legal|ptcgl',q): return 'FINALIZE'
+    from .agent_build_intent import command
+    if command(question) is not None:return 'FINALIZE'
+    discussion=bool(re.match(r"\s*(?:please\s+)?(?:how|why|explain|discuss|compare|what if|do not|don't|should|would it|could it)\b",q))
+    if not discussion and re.search(r'finali[sz]|finished|give me (?:the |a )?(?:final )?60|resolve.*slots|tournament legal|ptcgl',q): return 'FINALIZE'
     if re.search(r'recommend.*(?:deck|list)|actually play|specific cards|exact cards|quantit|cut and add|remov.*add|cards.*change|changes concrete|(?:exact|specific) changes|replace.*(?:cards?|slots?|them|these|those)|cards?.*replace|what comes out.*what goes in|exactly.*(?:comes out|goes in)',q): return 'RECOMMEND'
     if re.search(r'\bshell\b|core look|draft',q): return 'DRAFT'
     return 'EXPLORE'
@@ -256,6 +258,15 @@ def evaluate(proposal, premises, sources, request, envelope, *, consensus_ids=()
 
         def resolve(candidate, cutting=False):
             record,state,choices=resolver.resolve(candidate,active if cutting else None,generated=bool(proposal and proposal.kind=='list' and not cutting))
+            # Exact engine printing requirements are local authority, never a
+            # provider's printing hint. Keep the established functional group.
+            if record and state=='resolved' and proposal and proposal.kind=='list' and not cutting:
+                required=next((r for r in envelope.get('engine_plan',{}).get('required_components',[]) if r['candidate_id']==candidate.candidate_id and r.get('exact_printing')),None)
+                if required:
+                    exact=resolver.records.get(required['printing_id'])
+                    if exact and resolver.provider.printing_map.get(required['printing_id'])==candidate.candidate_id and exact['card'].get('legal',{}).get('standard') is True:
+                        record=dict(exact,deck_functional_id=candidate.candidate_id)
+                    else:record=None;state='required_engine_printing_unavailable'
             sandbox=envelope.get('candidate_sandbox') if proposal and proposal.kind=='list' and not cutting else None
             if sandbox and state=='resolved' and deck_identity(record) not in resolver.allowed:
                 record=None;state='outside_candidate_sandbox';choices=[]
@@ -353,6 +364,9 @@ def evaluate(proposal, premises, sources, request, envelope, *, consensus_ids=()
         report['resolution_status']='UNRESOLVED' if report['unresolved'] else 'RESOLVED'
         report['legality_status']='INVALID' if validation['reasons'] else 'UNKNOWN' if validation['unknown'] or report['unresolved'] else 'INCOMPLETE' if validation['total']!=60 else 'LEGAL_SUPPORTED_CHECKS'
         report['validation_status']='NEEDS_REPAIR' if report['hard_validation'] or report['unresolved'] else 'PARTIAL' if validation['total']!=60 else 'VALIDATED'
+        if envelope.get('engine_plan'):
+            from .professor_engine_plan import enforce
+            enforce(report,envelope['engine_plan'])
         if report['lifecycle']=='DRAFT' and validation['total']<60:
             report['repair_notes'].append('This is a partial shell, not a finished 60. Unresolved roles are deliberate slots until a later finalize request.')
         if validation['reasons']:

@@ -2,9 +2,11 @@
 import json
 import re
 from .agent_deck_proposals import Candidate, Proposal
+from .agent_capacity import ACTION_BYTES
 
 INSTRUCTIONS = '''
 Respond in natural prose, not a JSON answer envelope. Zero artifacts is normal.
+The type discriminator is mandatory in every new action block.
 For a full deck, append exactly one structured block (never a prose deck list):
 <POKELAB_ACTIONS>{"type":"generated_deck","name":"Deck concept","cards":[{"card_name":"Card name","quantity":1}]}</POKELAB_ACTIONS>
 For changes to the active deck use:
@@ -28,6 +30,46 @@ if impossible, explain it and discuss alternatives separately, not as accepted c
 For 'those three', explicitly name the cards from recent structured artifacts/context.
 If materially ambiguous, ask one concise question and emit no actions. No deck writes.
 '''
+INSTRUCTIONS=INSTRUCTIONS.replace('8192 bytes',f'{ACTION_BYTES} bytes')
+
+
+def normalize_legacy_construction(text, sandbox):
+    """Only called for an authorized fresh FINALIZE, never infer an operation.
+
+    Accept the old all-add exact-candidate wire shape atomically. This changes
+    serialization only; resolution, construction requirements and legality still
+    run through the ordinary typed proposal workflow.
+    """
+    opening='<POKELAB_ACTIONS>';closing='</POKELAB_ACTIONS>'
+    start=text.find(opening);end=text.find(closing,start+len(opening))
+    if start<0 or end<0 or text.count('<POKELAB_ACTIONS')!=1 or text.count(closing)!=1:return text
+    block=text[start+len(opening):end]
+    if len(block.encode())>ACTION_BYTES:return text
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:raise ValueError('Duplicate field')
+            result[key]=value
+        return result
+    try:
+        data=json.loads(block,object_pairs_hook=unique)
+        if not isinstance(data,dict) or 'type' in data or set(data)-{'name','changes','rationale','fact_ids'}:return text
+        rows=data.get('changes')
+        if not isinstance(rows,list) or not 1<=len(rows)<=60:return text
+        known={c['candidate_id'] for c in sandbox['candidates']};seen=set()
+        for row in rows:
+            if not isinstance(row,dict) or set(row)-{'action','candidate_id','quantity','card_name','printing_id'}:return text
+            key=row.get('candidate_id')
+            if not isinstance(key,str) or key not in known or key in seen or row.get('action')!='add':return text
+            seen.add(key)
+        typed=dict(data,type='generated_deck',cards=[{k:v for k,v in row.items() if k!='action'} for row in rows])
+        typed.pop('changes')
+        encoded=json.dumps(typed,ensure_ascii=False,separators=(',',':'))
+        normalized=text[:start]+opening+encoded+closing+text[end+len(closing):]
+        _,proposal,issues=parse(normalized,False)
+        if proposal is None or issues:return text
+        return normalized
+    except (ValueError,TypeError,KeyError):return text
 
 
 def parse(text, active, metadata=None):
@@ -36,15 +78,24 @@ def parse(text, active, metadata=None):
     prose=text if start<0 else text[:start]
     proposal=None;issues=[]
     if start<0:return prose.strip(),None,[]
-    match=re.search(r'<POKELAB_ACTIONS>\s*(.*?)\s*</POKELAB_ACTIONS>',text,re.S)
-    if not match or text.count('<POKELAB_ACTIONS')!=1:
+    opening='<POKELAB_ACTIONS>';closing='</POKELAB_ACTIONS>'
+    end=text.find(closing,start+len(opening))
+    if not text.startswith(opening,start) or end<0 or text.count('<POKELAB_ACTIONS')!=1:
         return prose.strip(),None,['action_summary_malformed']
+    # Delimiter scanning is linear even for an unterminated, whitespace-heavy
+    # block at the expanded answer ceiling. Never repair a missing closing tag.
+    block=text[start+len(opening):end].strip()
     try:
-        if len(match[1].encode())>8192:raise ValueError()
-        data=json.loads(match[1])
+        if len(block.encode())>ACTION_BYTES:return prose.strip(),None,['action_summary_overflow']
+        data=json.loads(block)
         if not isinstance(data,dict):raise ValueError()
         kind=data.get('type')
-        if kind not in (None,'generated_deck','proposed_deck_changes'):raise ValueError()
+        # Read the established untyped changes wire format only for an existing
+        # deck. Never infer a new deck from an untyped cards/changes object.
+        if kind is None and ('cards' in data or not active):
+            return prose.strip(),None,['action_discriminator_missing']
+        if kind is not None and kind not in ('generated_deck','proposed_deck_changes'):
+            return prose.strip(),None,['action_discriminator_invalid']
         if kind=='generated_deck':
             active=False
             if not isinstance(data.get('cards'),list):raise ValueError()
@@ -64,7 +115,12 @@ def parse(text, active, metadata=None):
             candidate=Candidate(name=item.get('card_name',item.get('name','')),candidate_id=item.get('candidate_id'),printing_id=item.get('printing_id'),role=item.get('role',''),quantity=item.get('quantity'))
             if not candidate.name.strip() and not candidate.role.strip() and not candidate.candidate_id:raise ValueError()
             (adds if item['action']=='add' else removes).append(candidate)
-        except (ValueError,TypeError):issues.append(f'action_{index+1}_unresolved')
+        except (ValueError,TypeError):
+            issues.append(f'action_{index+1}_unresolved')
+            if not isinstance(item,dict) or item.get('action') not in ('add','remove'):
+                issues.append('action_structure_invalid')
+            if isinstance(item,dict) and (type(item.get('quantity')) is not int or not 1<=item['quantity']<=999):
+                issues.append('action_quantity_invalid')
     rationale=data.get('rationale','')
     if not isinstance(rationale,str):rationale=''
     if adds or removes:

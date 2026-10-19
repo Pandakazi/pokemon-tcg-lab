@@ -79,6 +79,11 @@ class Effect:
     source_issues: tuple[str, ...]
     representation: str
 
+    def interpret(self, *, source_card=None):
+        """Opt-in semantic annotation; lexical identity/ranking stay unchanged."""
+        from .mechanical_interpretation import interpret
+        return interpret(self, source_card=source_card)
+
 
 # Verb families observed across the inspected English corpus. These are not a
 # gate on component retention: unknown text is emitted with unmatched spans.

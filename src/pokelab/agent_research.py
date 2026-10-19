@@ -11,8 +11,9 @@ from .agent_context_models import Frozen, Packet, FieldValue
 from . import agent_providers as providers
 from .rules.models import digest
 
-ENVELOPE_BYTES = 24576
-MAX_OUTPUT = 4096
+from .agent_capacity import STANDARD, DEEP, workload
+ENVELOPE_BYTES = STANDARD.context_bytes
+MAX_OUTPUT = STANDARD.output_tokens
 DEADLINE_SECONDS = 95
 FLIGHT = Lock()
 
@@ -25,11 +26,21 @@ class ResearchRequest(Frozen):
     archetype: str | None = Field(None, min_length=1, max_length=100)
     variant: str | None = Field(None, min_length=1, max_length=100)
     revision: int | None = Field(None, ge=0, strict=True)
+    primary_context: Literal['selected_card', 'active_deck', 'general'] | None = None
     include_deck: bool = False
     window: Literal['7', '30', '90', 'format'] = '30'
 
     @model_validator(mode='after')
     def context_shape(self):
+        if self.primary_context is not None:
+            if self.scope != 'conversation':
+                raise ValueError('Primary context belongs to conversation requests')
+            if self.primary_context == 'general' and (self.printing or self.variant or self.include_deck or self.revision is not None):
+                raise ValueError('General conversation does not attach selected card or active deck')
+            if self.primary_context == 'selected_card' and not self.printing:
+                raise ValueError('Selected Card primary context requires printing')
+            if self.primary_context == 'active_deck' and not self.include_deck:
+                raise ValueError('Active Deck primary context requires deck')
         if self.scope == 'conversation':
             if self.variant and not self.printing or self.include_deck and self.revision is None:
                 raise ValueError('Selected finish/deck requires printing/revision')
@@ -149,7 +160,7 @@ Deck/card presence and absence are factual claims: put them in facts with
 citations, never limitations. For a false premise, cite the corrective deck fact
 in facts and reserve limitations for what cannot be established. This applies
 to negative facts too. Pure epistemic boundaries do not require citations.
-The entire returned JSON answer must fit within 16,384 UTF-8 bytes, including
+The entire returned JSON answer must fit within 131,072 UTF-8 bytes, including
 syntax and escaping. Prefer concise answers well below that ceiling. Per-field
 maxima are individual limits, not a guarantee their combined maxima will fit.
 Minimal valid structure example for an in-scope question lacking enough evidence
@@ -258,13 +269,13 @@ from .card_pool_answer import SYSTEM as POOL_SYSTEM
 
 
 def make_deck_envelope(request, sources, today=None):
-    from .deck_research import build_profile, select_evidence, FUTURE_ENVELOPE_BYTES, Packet as DeckPacket
+    from .deck_research import build_profile, select_evidence, Packet as DeckPacket
     from .agent_context_sources import Unavailable
-    from .agent_qualification_config import INPUT_BYTES
+    INPUT_BYTES=DEEP.input_bytes
     try:
         profile=build_profile(sources,revision=request.revision,as_of=today or date.today(),
             archetype=request.archetype,window=request.window)
-        packet=select_evidence(profile,request.question)
+        packet=select_evidence(profile,request.question,cap_bytes=DEEP.context_bytes)
     except Unavailable as exc:
         raise ResearchUnavailable('context_changed' if str(exc)=='context_changed' else 'context_unavailable') from None
     except (KeyError, ValueError):
@@ -285,7 +296,7 @@ def make_deck_envelope(request, sources, today=None):
         content_hash: str
     envelope=DeckEnvelope(packet=packet,active_deck=active,content_hash='')
     envelope=envelope.model_copy(update={'content_hash':digest(envelope.model_dump(mode='json',exclude={'content_hash'}))})
-    if len(canonical(envelope).encode())>FUTURE_ENVELOPE_BYTES or len((DECK_SYSTEM+canonical(envelope)).encode())>INPUT_BYTES:
+    if len(canonical(envelope).encode())>DEEP.context_bytes or len((DECK_SYSTEM+canonical(envelope)).encode())>INPUT_BYTES:
         raise ResearchUnavailable('budget_exceeded')
     snapshot=profile.population.model_dump(mode='json',exclude={'references'})
     snapshot.update(packet_bytes=packet.serialized_bytes,packet_hash=packet.content_hash,profile_hash=profile.content_hash,
@@ -318,7 +329,7 @@ def make_envelope(request, sources, today=None):
     try:
         with sources.snapshot() as (dbs, errors):
             packet = build(Request(question=request.question, printing=request.printing,
-                variant=request.variant, window=request.window, as_of=today or date.today()), Borrowed(), cap_bytes=16384)
+                variant=request.variant, window=request.window, as_of=today or date.today()), Borrowed(), cap_bytes=STANDARD.context_bytes, workload=STANDARD.name)
             facts = {e.payload.kind: e for e in packet.evidence}
             if packet.status in ('budget_exceeded', 'inconsistent_snapshot'):
                 raise ResearchUnavailable(packet.status)
@@ -530,8 +541,10 @@ class ResearchService:
         if providers.secret_present(canonical(envelope)+canonical(snapshot)):
             return dict(status='secret_input_rejected', answer=None)
         system=POOL_SYSTEM if request.scope=='card_pool_research' else DECK_SYSTEM if snapshot is not None else SYSTEM
-        from .agent_qualification_config import INPUT_BYTES
-        if len((system+canonical(envelope)).encode())>INPUT_BYTES:
+        profile=workload(request.scope)
+        system=system.replace('131,072 UTF-8 bytes', f'{profile.answer_bytes:,} UTF-8 bytes')
+        INPUT_BYTES=profile.input_bytes
+        if len(canonical(envelope).encode())>profile.context_bytes or len((system+canonical(envelope)).encode())>INPUT_BYTES:
             return dict(status='budget_exceeded',answer=None)
         if request.scope=='card_pool_research' and (envelope.boundary or not any(e.kind=='card-pool-candidate' for e in envelope.packet.evidence)):
             outcome='unsupported_question' if envelope.boundary else 'insufficient_evidence'
@@ -546,13 +559,14 @@ class ResearchService:
             try: pool_facts=trusted_facts(envelope)
             except ContractError:
                 return dict(status='context_unavailable',answer=None,contract_diagnostics={'condition':'invalid_fact_evidence'})
-        result = providers.complete(selection, system, canonical(envelope), transport=self.transport, max_output=MAX_OUTPUT,
+        result = providers.complete(selection, system, canonical(envelope), transport=self.transport, max_output=profile.output_tokens, workload=profile.name,
             response_schema=response_model.model_json_schema() if selection.provider=='gemini' else None)
         # Do not expose arbitrary provider model labels or raw text in metadata.
         execution = {k: getattr(result, k) for k in ('latency_ms', 'input_tokens', 'output_tokens',
             'reasoning_tokens', 'estimated_cost_usd', 'actual_cost_usd')}
         execution.update(provider=selection.provider, model=selection.model,
-            finish_reason=result.finish_reason if result.finish_reason in ('stop', 'end_turn', 'length', 'max_tokens') else None)
+            finish_reason=result.finish_reason if result.finish_reason in ('stop', 'end_turn', 'length', 'max_tokens') else None,
+            workload=profile.name,context_bytes=len(canonical(envelope).encode()),input_bytes=len((system+canonical(envelope)).encode()),output_bytes=len(result.text.encode()),output_allowance_tokens=profile.output_tokens)
         response = dict(answer=None, execution=execution, envelope=envelope.model_dump(mode='json'))
         if snapshot is not None: response['snapshot']=snapshot
         if result.finish_reason in ('length', 'max_tokens'):

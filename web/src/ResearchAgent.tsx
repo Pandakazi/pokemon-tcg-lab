@@ -4,19 +4,20 @@ import { Link } from 'react-router'
 import { useDeck } from './DeckBuilder'
 import { useCompetitiveTimeframe } from './Competitive'
 import { ResearchCardText, type ResearchCard } from './ResearchCardText'
+import {useNamedCardReferences} from './useNamedCardReferences'
 
 type Selected = {printing:string;name:string;identity?:string;variant?:string;pool?:boolean}
 const Context = createContext<{selected:Selected|null;select:(card:Selected|null)=>void}>({selected:null,select:()=>{}})
 export const useResearchAgent=()=>useContext(Context)
-export function ResearchAgentProvider({children}:{children:ReactNode}) {
+export function ResearchAgentProvider({children,preserveSelection=false}:{children:ReactNode;preserveSelection?:boolean}) {
  const [selected,select]=useState<Selected|null>(null)
  const deck=useDeck(),previousDeck=useRef<string|undefined>(undefined)
  useEffect(()=>{
   const current=deck?.data?.deck
-  if(!current)return
+  if(!current||preserveSelection)return
   if(selected&&!selected.pool&&(previousDeck.current!==undefined&&previousDeck.current!==current.id||!current.entries.some(e=>e.identity===selected?.identity)))select(null)
   previousDeck.current=current.id
- },[deck?.data,selected])
+ },[deck?.data,selected,preserveSelection])
  return <Context.Provider value={{selected,select}}>{children}</Context.Provider>
 }
 type Status={version:string;available:boolean;reason:string|null;provider:string|null;model:string|null;archetypes?:{id:string;name:string}[]}
@@ -140,6 +141,7 @@ export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
  const envelope=result?.envelope
  const evidence=inspected==='active-deck'?envelope?.active_deck:envelope?.packet.evidence.find(e=>e.id===inspected)
  const refs=evidence?.references as string[]|undefined
+ const catalogCards=useNamedCardReferences(result?.answer?JSON.stringify(result.answer):'')
  const cards:ResearchCard[]=(envelope?.packet.evidence||[]).flatMap(e=>{
   try {
    const fields=Object.fromEntries((e.fields||[]).map(f=>[f.field,JSON.parse(f.value)]))
@@ -148,7 +150,7 @@ export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
  })
  const citations=(s:Statement)=>s.evidence.map((id,n)=><button key={id} aria-label={`Inspect evidence ${id}`} onClick={()=>setInspected(id)}>{cards.find(c=>c.id===id)?.name||`Evidence ${n+1}`}</button>)
  const cardFacts=result?.answer?.version==='pokelab-card-pool-answer-v2'?result.answer.card_facts||[]:[]
- const statements=(items:Statement[])=>items.map((s,i)=><div key={i} className="research-statement"><p>{submitted?.pool?<ResearchCardText text={s.text} cards={cards.filter(c=>s.evidence.includes(c.id))} inspect={setInspected}/>:s.text}</p>{!submitted?.pool&&<div>{citations(s)}</div>}</div>)
+ const statements=(items:Statement[])=>items.map((s,i)=><div key={i} className="research-statement"><p><ResearchCardText text={s.text} cards={[...cards.filter(c=>s.evidence.includes(c.id)),...catalogCards]} inspect={setInspected}/></p>{!submitted?.pool&&<div>{citations(s)}</div>}</div>)
  return <aside className={`agent-panel research-agent ${open?'':'collapsed'}`} aria-label="PokéLab Agent">
   <button aria-label="Toggle Agent panel" aria-expanded={open} onClick={toggle}>{open?'PokéLab Agent ›':'‹'}</button>
   <div hidden={!open}>
@@ -181,11 +183,11 @@ export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
       {component.name&&<strong>{component.name}</strong>}
       {component.cost!==null&&<p>Energy: {component.cost.length?component.cost.join(' · '):'No Energy symbols printed'}</p>}
       {component.damage!==null&&<p>Printed damage: {component.damage}</p>}
-      <p>{component.text}</p>
+      <p><ResearchCardText text={component.text} cards={[...cards,...catalogCards]} inspect={setInspected}/></p>
      </div>)}
     </div>)}</section>}
-    <section><h3>What cannot be established</h3><ul>{result.answer.limitations.map((l,i)=><li key={i}>{l}</li>)}</ul></section>
-    {submitted?.pool&&<details><summary>Inspect supporting evidence</summary>{cardFacts.map(card=><div key={card.evidence_id}>{citations({text:'',evidence:[card.evidence_id]})}</div>)}{[...result.answer.facts,...result.answer.interpretation].map((s,i)=><div key={i}><p>{s.text}</p>{citations(s)}</div>)}</details>}
+    <section><h3>What cannot be established</h3><ul>{result.answer.limitations.map((l,i)=><li key={i}><ResearchCardText text={l} cards={[...cards,...catalogCards]} inspect={setInspected}/></li>)}</ul></section>
+    {submitted?.pool&&<details><summary>Inspect supporting evidence</summary>{cardFacts.map(card=><div key={card.evidence_id}>{citations({text:'',evidence:[card.evidence_id]})}</div>)}{[...result.answer.facts,...result.answer.interpretation].map((s,i)=><div key={i}><p><ResearchCardText text={s.text} cards={[...cards.filter(c=>s.evidence.includes(c.id)),...catalogCards]} inspect={setInspected}/></p>{citations(s)}</div>)}</details>}
    </article>}
    {envelope&&<details><summary>Evidence coverage and snapshot</summary><p>As of {envelope.packet.request?.as_of||String(result?.snapshot?.as_of||'recorded snapshot')}. Statistics retain the populations recorded below.</p><EvidenceValue value={{omitted:[...envelope.packet.coverage.omitted,...envelope.omitted],unavailable:envelope.packet.coverage.unavailable}}/>
     {result?.synthesis_diagnostics&&<p>Optional synthesis items omitted: {Math.min(13,result.synthesis_diagnostics.omitted.length)}. Printed facts remain source-backed.</p>}

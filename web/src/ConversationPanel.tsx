@@ -5,6 +5,7 @@ import {useCompetitiveTimeframe} from './Competitive'
 import {EvidenceValue,ValidationDetails,messages,useResearchAgent} from './ResearchAgent'
 import {ResearchCardText,type ResearchCard} from './ResearchCardText'
 import {AgentMarkdown} from './AgentMarkdown'
+import {useNamedCardReferences} from './useNamedCardReferences'
 import {orderedDeck,deckListText} from './DeckListText'
 
 type Evidence={id:string;kind:'fact'|'evidence';title:string;printing?:string;value:Record<string,unknown>;[key:string]:unknown}
@@ -19,13 +20,14 @@ function AnswerView({result}:{result:Result}) {
  const showEvidence=requestedEvidence||!!inspected||!!result.envelope?.proof_requested
  const evidence=result.envelope?.evidence||[]
  const cards:ResearchCard[]=evidence.filter(e=>e.printing).map(e=>({id:e.id,name:e.title,printing:e.printing!}))
+ const catalogCards=useNamedCardReferences(result.answer?JSON.stringify(result.answer):'')
  const components:ResearchCard[]=[]
  for(const e of evidence)for(const key of ['attacks','abilities']){
   const values=e.value[key]
   if(Array.isArray(values))for(const c of values)if(c&&typeof c.name==='string'&&typeof c.effect==='string')components.push({id:e.id,name:c.name,printing:e.printing||'',printedText:c.effect})
  }
  // Ambiguous component names never silently resolve to a different printed effect.
- const aliases=[...cards,...components.filter(c=>components.filter(other=>other.name===c.name&&other.printedText!==c.printedText).length===0)]
+ const aliases=[...cards,...components.filter(c=>components.filter(other=>other.name===c.name&&other.printedText!==c.printedText).length===0),...catalogCards]
  return <>
  {!result.answer&&<><p role="alert">{messages[result.status]||'No completed answer is available. No automatic retry was made.'}</p><ValidationDetails value={result.contract_diagnostics}/></>}
  {result.answer&&<article aria-label="Agent answer">
@@ -68,9 +70,9 @@ function ProposalView({proposal:p,cards,inspect}:{proposal:Proposal;cards:Resear
  })
  // Only unambiguous exact-printing alternatives receive a preview.
  const alternativeCards=alternatives.filter(c=>!alternatives.some(other=>other.name===c.name&&other.printing!==c.printing))
- const proposalCards=[...cards,...[...p.cards,...p.adds,...p.removes].map(c=>({id:`proposal-${c.printing_id}`,name:c.canonical_name,printing:c.printing_id}))]
+ const proposalCards=[...cards.filter(c=>!c.candidates),...[...p.cards,...p.adds,...p.removes].map(c=>({id:`proposal-${c.printing_id}`,name:c.canonical_name,printing:c.printing_id})),...cards.filter(c=>c.candidates)]
  const text=(s:string)=><ResearchCardText text={s} cards={proposalCards} inspect={id=>{if(!id.startsWith('proposal-'))inspect(id)}}/>
- const alternativeText=(s:string)=><ResearchCardText text={s} cards={alternativeCards} inspect={()=>{}}/>
+ const alternativeText=(s:string)=><ResearchCardText text={s} cards={[...alternativeCards,...cards]} inspect={()=>{}}/>
  return <section aria-label="Proposed deck review" className="research-context">
   <h3>{p.kind==='diff'?'Proposed changes':p.kind==='list'?'Proposed deck':'Card premise review'}{p.name?` · ${p.name}`:''}</h3>
   <p>Proposal only — nothing has been applied or saved.</p>
@@ -88,8 +90,8 @@ function ProposalView({proposal:p,cards,inspect}:{proposal:Proposal;cards:Resear
   {!!p.hard_validation.length&&<div><h3>Construction issues</h3><ul>{p.hard_validation.map((s,i)=><li key={i}>{text(s)}</li>)}</ul></div>}
   {!!p.strategic_diagnostics.length&&<div><h3>Strategic checks — advisory</h3><ul>{p.strategic_diagnostics.map((s,i)=><li key={i}>{text(s)}</li>)}</ul></div>}
   {!!p.alternatives.length&&<details><summary>Role-preserving alternatives</summary><EvidenceValue value={p.alternatives} renderString={alternativeText}/></details>}
-  {!!p.premises.length&&<details><summary>Resolved card premises</summary><EvidenceValue value={p.premises}/></details>}
-  <details><summary>Validation scope</summary><p>Legality: {p.legality_status.replace(/_/g,' ').toLowerCase()}. Strategic quality is a separate judgment.</p><EvidenceValue value={p.limitations}/></details>
+  {!!p.premises.length&&<details><summary>Resolved card premises</summary><EvidenceValue value={p.premises} renderString={text}/></details>}
+  <details><summary>Validation scope</summary><p>Legality: {p.legality_status.replace(/_/g,' ').toLowerCase()}. Strategic quality is a separate judgment.</p><EvidenceValue value={p.limitations} renderString={text}/></details>
   </div>}
 
  </section>
@@ -99,24 +101,28 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
  const {selected,select}=useResearchAgent(),deck=useDeck(),{window}=useCompetitiveTimeframe()
  const [status,setStatus]=useState<{available:boolean;provider:string;model:string;reason?:string}|null>(null)
  const [statusError,setStatusError]=useState(false),[question,setQuestion]=useState(''),[turns,setTurns]=useState<Turn[]>([])
- const [includeDeck,setIncludeDeck]=useState(true),[pending,setPending]=useState(false),[error,setError]=useState('')
+ const [primaryContext,setPrimaryContext]=useState<'selected_card'|'active_deck'|'general'>('general')
+ useEffect(()=>{if(selected&&!selected.pool)setPrimaryContext('selected_card')},[selected])
+ const hasActiveDeck=!!deck?.data?.deck.entries.length
+ const primary=primaryContext==='selected_card'&&!selected?(hasActiveDeck?'active_deck':'general'):primaryContext==='active_deck'&&!hasActiveDeck?(selected?'selected_card':'general'):primaryContext
+ const [pending,setPending]=useState(false),[error,setError]=useState('')
  const session=useRef<string|undefined>(undefined),flight=useRef(false),alive=useRef(true)
- const usesDeck=includeDeck&&!!deck?.data
- const contextKey=JSON.stringify([selected?.printing,selected?.variant,usesDeck?deck?.data?.revision:null,window])
+ const usesDeck=primary!=='general'&&hasActiveDeck
+ const contextKey=JSON.stringify([primary,primary==='general'?null:selected?.printing,primary==='general'?null:selected?.variant,usesDeck?deck?.data?.revision:null,window])
  const settingsRevision=useAgentSettingsRevision()
  useEffect(()=>{alive.current=true;const controller=new AbortController()
   fetch('/api/v1/agent/status',{signal:controller.signal}).then(async r=>{if(!r.ok)throw new Error();return r.json()}).then(s=>{if(alive.current&&!controller.signal.aborted){setStatus(s);setStatusError(false);publishAgentStatus(s)}}).catch(()=>{if(alive.current&&!controller.signal.aborted)setStatusError(true)})
   return()=>{alive.current=false;controller.abort()}
  },[settingsRevision])
- const ready=status?.available&&!pending&&(!usesDeck||!deck?.pending&&!deck?.error)
- const ask=async()=>{
-  if(flight.current||!ready||!question.trim())return
+ const ready=status?.available&&!pending&&(primary==='general'||!deck?.active||!!deck.data||!!deck.error)&&(!usesDeck||!deck?.pending&&!deck?.error)
+ const ask=async(prompt=question)=>{
+  if(flight.current||!ready||!prompt.trim())return
   flight.current=true;setPending(true);setError('')
-  const submitted=question.trim(),snapshot=contextKey
+  const submitted=prompt.trim(),snapshot=contextKey
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),205000)
   try{
    const response=await fetch('/api/v1/agent/research',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-    body:JSON.stringify({scope:'conversation',question:submitted,conversation_id:session.current,printing:selected?.printing,variant:selected?.variant,include_deck:usesDeck,revision:usesDeck?deck?.data?.revision:undefined,window})})
+    body:JSON.stringify({scope:'conversation',primary_context:primary??undefined,question:submitted,conversation_id:session.current,printing:primary==='general'?undefined:selected?.printing,variant:primary==='general'?undefined:selected?.variant,include_deck:usesDeck,revision:usesDeck?deck?.data?.revision:undefined,window})})
    if(!response.ok)throw new Error()
    const result:Result=await response.json()
    if(alive.current){if(result.conversation_id)session.current=result.conversation_id;setTurns(old=>[...old.slice(-11),{question:submitted,result,contextKey:snapshot}]);setQuestion('')}
@@ -125,17 +131,29 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
  }
  return <aside className={`agent-panel research-agent conversation-agent ${open?'':'collapsed'}`} aria-label="PokéLab Agent">
   <button aria-label="Toggle Agent panel" aria-expanded={open} onClick={toggle}>{open?'PokéLab Agent ›':'‹'}</button>
-  <div hidden={!open}><h2>Let’s talk Pokémon</h2><p>Explore ideas, compare cards, or talk through a plan.</p>
+  <div hidden={!open}>
+   <fieldset className="agent-context-switch"><legend>What would you like to talk about?</legend>
+    <label aria-disabled={pending}><input type="radio" name="primary-context" checked={primary==='general'} disabled={pending} onChange={()=>setPrimaryContext('general')}/>Ask anything</label>
+    <label aria-disabled={!selected||pending}><input type="radio" name="primary-context" checked={primary==='selected_card'} disabled={!selected||pending} onChange={()=>setPrimaryContext('selected_card')}/>Selected Card{!selected&&<small aria-hidden="true" className="context-unavailable">Unavailable</small>}</label>
+    <label aria-disabled={!hasActiveDeck||pending}><input type="radio" name="primary-context" checked={primary==='active_deck'} disabled={!hasActiveDeck||pending} onChange={()=>setPrimaryContext('active_deck')}/>Active Deck{!hasActiveDeck&&<small aria-hidden="true" className="context-unavailable">Unavailable</small>}</label>
+   </fieldset>
+   {primary==='general'&&<p className="source-note">Start a new idea or ask a Pokémon question. Your selected card and active deck stay available when you switch back.</p>}
+   {!selected&&<small>Select a card with “Ask About This Card” to use Selected Card.</small>}
+   {!hasActiveDeck&&<small>{deck?.active?(deck.error?'Active Deck is unavailable. Reload the stored draft to use it.':deck.data?'Add cards in Deck Builder to use Active Deck.':'Loading Active Deck…'):'Open Deck Builder and add cards to use Active Deck. You can still ask a general question.'}</small>}
+   <h2>Let’s talk Pokémon</h2><p>Explore ideas, compare cards, or talk through a plan.</p>
    <p className="source-note">Read-only · Completion may use one repair pass · This conversation lasts only in this session.</p>
    <button disabled={pending} onClick={()=>{session.current=undefined;setTurns([]);setQuestion('');setError('')}}>New conversation</button>
    {selected&&<div className="research-context">{selected.name} · {selected.printing} · {selected.variant}<button onClick={()=>select(null)}>Clear selected card</button></div>}
-   {deck?.data&&<label className="research-deck-option"><input type="checkbox" checked={includeDeck} onChange={e=>setIncludeDeck(e.target.checked)}/>Use active deck: {deck.data.deck.name} · revision {deck.data.revision}</label>}
+   {deck?.data&&<p className="research-context">Active deck: {deck.data.deck.name} · revision {deck.data.revision}</p>}
    {status?.model&&<p className="source-note">Configured: {status.provider} / {status.model}</p>}
    {status&&!status.available&&<p>Agent unavailable: {status.reason?.replace(/_/g,' ')}.</p>}
    {statusError&&<p role="alert">Agent status unavailable. Check the API and reload.</p>}
    {turns.map((t,i)=><section className="conversation-turn" key={i}><h3>You</h3><p>{t.question}</p><h3>PokéLab</h3>{t.contextKey!==contextKey&&<p className="source-note">Earlier snapshot — current context has changed.</p>}<AnswerView result={t.result}/></section>)}
    {pending&&<p role="status">Thinking with the submitted context…</p>}{error&&<p role="alert">{error}</p>}
-   <form onSubmit={e=>{e.preventDefault();void ask()}}><label htmlFor="conversation-question">Ask PokéLab</label><textarea id="conversation-question" maxLength={2000} value={question} onChange={e=>setQuestion(e.target.value)} placeholder="What would you like to explore?"/><button disabled={!ready||!question.trim()}>Ask</button></form>
+   {primary&&<div className="agent-suggestions" aria-label="Suggested questions">{(primary==='selected_card'
+    ?['What does this card do?','Why would I play this card?','How many copies should I run?','What decks use this card?','What are good alternatives?']
+    :primary==='general'?['Build me a Pikachu deck','Help me choose a deck to play','How do I start playing Pokémon TCG?','Explain Pokémon TCG deckbuilding','What makes a good deck?']:['What is this deck trying to do?','What would you change?','What are my weakest cards?','How does this compare to the meta?','How do I pilot this deck?']).map(prompt=><button key={prompt} type="button" disabled={!ready} onClick={()=>void ask(prompt)}>{prompt}</button>)}</div>}
+   <form onSubmit={e=>{e.preventDefault();void ask()}}><label htmlFor="conversation-question">Ask PokéLab</label><textarea id="conversation-question" maxLength={2000} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void ask()}}} value={question} onChange={e=>setQuestion(e.target.value)} placeholder="What would you like to explore?"/><button disabled={!ready||!question.trim()}>Ask</button></form>
   </div>
  </aside>
 }

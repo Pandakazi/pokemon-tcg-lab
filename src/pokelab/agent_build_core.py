@@ -69,7 +69,9 @@ def resolve(pool,question,consensus=None,selected_core=None):
         if not chosen:return [],dict(status='unresolved',reason='selected_core_not_standard_legal')
         core=[r for r in core if theme(r['card']['name'])!=theme(chosen['card']['name'])]
         core.append(chosen)
-        return core,selection(chosen,selected_core.get('selection_source','user_selected'))
+        resolved=selection(chosen,selected_core.get('selection_source','user_selected'))
+        if selected_core.get('printing_id'):resolved['selected_core']['printing_id']=selected_core['printing_id']
+        return core,resolved
     if len(groups)!=1:return core,dict(status='multiple_requested' if pokemon else 'unresolved')
     # Explicit ex/Mega or regular/baby requests constrain this choice, never
     # silently favor an exact-name baby in an otherwise generic species request.
@@ -104,13 +106,14 @@ def selection(row,source):
     return dict(status='selected',selected_core=dict(candidate_id=row['functional_id'],canonical_name=row['card']['name'],display_name=row['card']['name']+(' with '+ability if ability else ''),format='standard',selection_source=source,status='RESOLVED'))
 
 
-REFERENT=r'(?:please )?(?:build (?:me )?(?:a )?(?:deck )?around (?:it|that card)|(?:build|make) (?:me )?(?:a )?deck (?:around|with) (?:it|that|that card)|use that one)'
+REFERENT=r"(?:please )?(?:build (?:me )?(?:a )?(?:deck )?around (?:it|that card|this engine|that engine)|(?:build|make) (?:me )?(?:a )?deck (?:around|with) (?:it|that|that card)|use that one|(?:build|make|create|construct|assemble) (?:one|it|that)|(?:let'?s|let us) (?:build|make|create) (?:one|it|that|a deck|the deck))"
 
 
 def new_build(question):
     """Fresh named builds; explicit modification/referents retain their source."""
     from .agent_consensus import build_request
-    return build_request(question) and not re.search(r'\b(?:this|that|current|existing) (?:deck|list)\b|\b(?:build|make|modify) (?:this|that)\b|\b(?:combine|merge|modify|replace|swap|work .+ into)\b',question,re.I)
+    from .agent_build_intent import current_command
+    return build_request(question) and not re.search(r'\b(?:this|that|current|existing) (?:deck|list)\b|\b(?:build|make|modify) (?:this|that)\b|\b(?:combine|merge|modify|replace|swap|work .+ into)\b',current_command(question) or question,re.I)
 
 
 def begin(request,history):

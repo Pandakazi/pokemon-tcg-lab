@@ -9,7 +9,7 @@ export function AgentMarkdown({text,cards,inspect}:{text:string;cards:ResearchCa
  const inline=(s:string):ReactNode[]=>s.split(/(\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_|`[^`\n]+`)/g).map((part,i)=>
   part.startsWith('**')||part.startsWith('__')?<strong key={i}>{plain(part.slice(2,-2))}</strong>:
   part.startsWith('*')||part.startsWith('_')?<em key={i}>{plain(part.slice(1,-1))}</em>:
-  part.startsWith('`')?<code key={i}>{part.slice(1,-1)}</code>:<span key={i}>{plain(part)}</span>)
+  part.startsWith('`')?<code key={i}>{plain(part.slice(1,-1))}</code>:<span key={i}>{plain(part)}</span>)
  const blocks:ReactNode[]=[];const lines=clean.split('\n')
  for(let i=0;i<lines.length;i++){
   const line=lines[i];if(!line.trim())continue

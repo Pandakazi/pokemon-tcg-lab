@@ -62,7 +62,7 @@ test('builder detail and variations never expose editable collection controls',a
  expect(await screen.findByRole('heading',{name:'Test Basic'})).toBeInTheDocument()
  expect(screen.getByText('Function total: 3')).toBeInTheDocument()
  expect(screen.getByText('normal — this variation: 2')).toBeInTheDocument()
- fireEvent.click(screen.getByRole('button',{name:'Variations'}))
+ fireEvent.click(screen.getByRole('tab',{name:'Variations'}))
  await screen.findByRole('link',{name:'Inspect test-1 normal'})
  expect(screen.queryByRole('button',{name:/Add one|Remove one/})).not.toBeInTheDocument()
  expect(screen.getByRole('link',{name:'Inspect test-1 normal'})).toHaveAttribute('href','/deck-builder/cards/test-1?variant=normal')

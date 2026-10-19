@@ -131,7 +131,7 @@ def live_gate(selection):
     return None
 
 
-def complete(selection, system, user, *, transport=None, max_output=1200, response_schema=None):
+def complete(selection, system, user, *, transport=None, max_output=1200, response_schema=None, workload=None):
     """Mocks must be httpx.MockTransport. All real sockets require the live gate."""
     selection=Selection.model_validate(selection.model_dump())
     fake=isinstance(transport,httpx.MockTransport)
@@ -139,7 +139,23 @@ def complete(selection, system, user, *, transport=None, max_output=1200, respon
     def failed(status): return Response(status=status,latency_ms=round((time.monotonic()-started)*1000))
     if transport is not None and not fake: return failed('unsupported_transport')
     if secret_present(system+user+selection.model): return failed('secret_input_rejected')
-    if len((system+user).encode())>INPUT_BYTES or type(max_output) is not int or not 1<=max_output<=4096: return failed('request_budget_exceeded')
+    from .agent_capacity import capacity, provider_budget_error
+    try: profile = capacity(workload) if workload is not None else None
+    except ValueError: return failed('request_budget_exceeded')
+    input_limit = profile.input_bytes if profile else INPUT_BYTES
+    output_limit = profile.output_tokens if profile else 4096
+    answer_limit = profile.answer_bytes if profile else OUTPUT_BYTES
+    response_limit = profile.response_bytes if profile else RESPONSE_BYTES
+    if profile and len(user.encode())>profile.context_bytes:return failed('context_budget_exceeded')
+    input_size = len((system+user).encode())
+    schema_size = len(json.dumps(response_schema,ensure_ascii=False).encode()) if response_schema is not None else 0
+    if input_size+schema_size>input_limit or type(max_output) is not int or not 1<=max_output<=output_limit:
+        return failed('request_budget_exceeded')
+    if profile:
+        reason = provider_budget_error(selection,profile,input_size,max_output,schema_size)
+        # MockTransport never reaches a provider. Unknown fixture IDs are allowed
+        # for offline regression only; verified models still exercise their caps.
+        if reason and not (fake and reason=='model_capacity_unverified'): return failed(reason)
     if not fake:
         blocked=live_gate(selection)
         if blocked: return failed(blocked)
@@ -182,7 +198,7 @@ def complete(selection, system, user, *, transport=None, max_output=1200, respon
                 stage = 'read_body'
                 for chunk in response.iter_bytes():
                     length+=len(chunk)
-                    if length>RESPONSE_BYTES: return failed('response_too_large')
+                    if length>response_limit: return failed('response_too_large')
                     chunks.append(chunk)
                 stage = 'decode_body'
                 raw=b''.join(chunks).decode('utf-8')
@@ -239,7 +255,7 @@ def complete(selection, system, user, *, transport=None, max_output=1200, respon
                 'reasoning_tokens':safe_count(details,'reasoning_tokens')})
             if secret_present(result.model_dump_json()): return failed('secret_response_quarantined')
             return result
-        if len(text.encode())>OUTPUT_BYTES: return failed('output_too_large')
+        if len(text.encode())>answer_limit: return failed('output_too_large')
         usage=data.get('usage') or {}
         def count(key):
             value=usage.get(key)

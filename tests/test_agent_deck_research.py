@@ -72,7 +72,7 @@ def test_golden_deck_context_uses_foundation_unchanged(setup,question):
     result=svc.run(query(question))
     assert result['status'] in ('answered','unsupported_question'),result
     assert len(calls)==1
-    expected=d.select_evidence(d.build_profile(sources,revision=7,as_of=TODAY,archetype=KEY),question)
+    expected=d.select_evidence(d.build_profile(sources,revision=7,as_of=TODAY,archetype=KEY),question,cap_bytes=a.DEEP.context_bytes)
     assert result['envelope']['packet']==expected.model_dump(mode='json')
     assert result['snapshot']['eligible_lists']==16 and result['snapshot']['excluded_unmapped']==1
     assert result['snapshot']['packet_hash']==expected.content_hash
@@ -166,7 +166,7 @@ def test_internal_assessment_and_combined_prompt_budget_remain_bounded(setup,mon
     result=svc.run(query())
     assert result['status']=='internal_assessment_failure' and result['answer'] is None
     assert result['execution']['output_tokens']==50 and 'PRIVATE_EXCEPTION' not in json.dumps(result)
-    monkeypatch.setattr(a,'DECK_SYSTEM','x'*32768)
+    monkeypatch.setattr(a,'DECK_SYSTEM','x'*(384*1024))
     result=svc.run(query())
     assert result['status']=='budget_exceeded' and len(calls)==1
 

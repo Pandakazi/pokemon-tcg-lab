@@ -7,7 +7,8 @@ def respond(service,request,history):
     text=None
     if re.fullmatch(r'(?:what is|what\'s|explain) (?:the )?evidence budget',q):
         from .agent_conversation import CONTEXT_BYTES
-        from .agent_qualification_config import INPUT_BYTES
+        from .agent_capacity import STANDARD
+        INPUT_BYTES=STANDARD.input_bytes
         text=('The evidence budget bounds the supporting context sent with a provider request. '
             f'PokéLab allows up to {CONTEXT_BYTES:,} bytes of conversational context within a {INPUT_BYTES:,}-byte total input limit. '
             'It preserves your question, authoritative deck, artifact identity, pending changes and construction constraints, '

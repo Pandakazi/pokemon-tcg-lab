@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "protocol": "Final generalization batch, frozen after approach selection and before its first run. No algorithm changes may be justified using this batch while calling it untouched.",
+  "partitions": [{"id": "final-holdout", "salt": "opaque-zeta-frozen", "distractors": 9}],
+  "variants": [
+    {"id": "grass-four", "symbol": "G", "type": "Grass", "scale": 4},
+    {"id": "lightning-two", "symbol": "L", "type": "Lightning", "scale": 2}
+  ]
+}
