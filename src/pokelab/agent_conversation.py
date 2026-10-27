@@ -26,6 +26,15 @@ CONTEXT_BYTES = STANDARD.context_bytes
 SYSTEM = """You are PokéLab's read-only Pokémon deckbuilding partner. Answer naturally:
 compare options, explain tradeoffs, preserve the user's concept, and recommend
 specific cards without demanding tournament proof or a matchup first.
+Use active-deck printed_cards for exact allocations and their complete printed text.
+Same names can have different attacks or abilities; bind every claim to the supplied printing.
+Set codes, artwork, rarity and collector numbers are presentation/provenance, not
+proof of engine fit or incompatibility. Compare actual attacks, abilities, costs,
+evolution requirements and verified legality; never criticize a slot just for its set.
+Outside-deck suggestions must be verified Standard legal in the supplied local data;
+when legality or exact text is unavailable, explicitly leave it unresolved.
+Do not infer healing damage from recovery/prevention of Special Conditions.
+Fields omitted by the source are unknown; never invent a missing Ability or assume its absence proves the card has none.
 The envelope's primary_context identifies the main subject: selected_card means
 the exact selected printing, active_deck means the current deck. The other object
 is supporting context only. general means an open question or new idea; do not
@@ -253,6 +262,21 @@ def context(request, sources, history, selected_core=None, strategic_intent=None
                 active = dict(id='active-deck', kind='fact', title='Active deck', value=dict(
                     revision=row['revision'], name=document['name'], dirty=document['dirty'],
                     entries=document['entries']), source='local workspace', content_hash=digest(document))
+                printed_cards = []
+                for entry in document['entries']:
+                    for allocation in entry.get('allocations', []):
+                        printing = allocation['printing_id']
+                        record = None if 'cards' in errors else dbs['cards'].execute(
+                            'SELECT raw,checked_at FROM cards WHERE id=?', (printing,)).fetchone()
+                        raw = json.loads(record['raw']) if record else {}
+                        printed_cards.append(dict(printing=printing, quantity=allocation['quantity'],
+                            variant=allocation.get('variant'), available=bool(record),
+                            checked_at=record['checked_at'] if record else None,
+                            source_omitted_fields=[k for k in ('attacks','abilities','effect','rules') if k not in raw],
+                            card={k:raw[k] for k in ('id','name','category','hp','stage','evolveFrom','types',
+                                'attacks','abilities','effect','rules','energyType','trainerType','legal','regulationMark',
+                                'weaknesses','resistances','retreat') if k in raw}))
+                active['value']['printed_cards'] = printed_cards
                 evidence.append(active)
             if 'cards' not in errors:
                 for printing in printings:
@@ -409,6 +433,10 @@ def run(service, request, selection, *, _repair=None, _selected_core=None, _stra
     except ResearchUnavailable as exc:
         if exc.reason=='budget_exceeded':return budget_failure(service,request,history,getattr(exc,'diagnostics',{'condition':'required_context_overflow','provider_called':False}))
         return dict(status=exc.reason, answer=None)
+    if getattr(service,'memory_context',None) is not None:
+        envelope['remembered_context']=service.memory_context
+        # Refit the complete packet after admitting bounded memory.
+        envelope.pop('context_budget',None)
     pending=None if envelope.get('new_build') else pending_repair(request.question,history)
     if pending and pending['report'].get('lifecycle')=='DRAFT':pending=None
     from .agent_deck_sandbox import small_repair
@@ -498,6 +526,12 @@ def run(service, request, selection, *, _repair=None, _selected_core=None, _stra
                 return failed
             return budget_failure(service,request,history,exc.diagnostics)
         envelope['content_hash']=digest({k:v for k,v in envelope.items() if k!='content_hash'})
+    if getattr(service,'memory_context',None) is not None:
+        from .professor_memory import INSTRUCTIONS
+        system += '\n'+INSTRUCTIONS
+        if service.memory_context.get('epoch') is not None and service.memory.epoch()!=service.memory_context['epoch']:
+            return dict(status='memory_changed',answer=None)
+        if len((system+canonical(envelope)).encode())>INPUT_BYTES:return budget_failure(service,request,history,{'condition':'memory_input_budget'})
     result = providers.complete(selection, system, canonical(envelope), transport=service.transport,
         max_output=profile.output_tokens, workload=profile.name, response_schema=wire_schema if selection.provider == 'gemini' else None)
     execution = {k:getattr(result,k) for k in ('latency_ms','input_tokens','output_tokens','reasoning_tokens','estimated_cost_usd','actual_cost_usd')}

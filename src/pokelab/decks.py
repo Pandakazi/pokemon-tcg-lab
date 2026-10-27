@@ -202,6 +202,9 @@ class Decks:
             for allocation in entry['allocations']:
                 ok = available(allocation['printing_id'], allocation['variant'], entry['identity'])
                 allocation['available'] = ok
+                source = snapshot.records.get(allocation['printing_id'], {}).get('card', {})
+                allocation['set_name'] = source.get('set', {}).get('name')
+                allocation['collector_number'] = source.get('localId')
                 allocation['owned'] = snapshot.ownership(allocation['printing_id'],allocation['variant']) if ok else None
             # Inspection anchor only; exact composition is always allocations[].
             anchor = next((a for a in entry['allocations'] if a['available']), entry['allocations'][0])

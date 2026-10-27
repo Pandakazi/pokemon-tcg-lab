@@ -5,6 +5,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .search_text import search_fold, register_search
 from .cards import BASE_URL, CardLookupError, check_id, check_search, public_card, summary
 
 
@@ -64,7 +65,7 @@ class SQLiteCards:
     def connect(self):
         db = sqlite3.connect(self.path, timeout=30)
         db.row_factory = sqlite3.Row
-        return db
+        return register_search(db)
 
     def metadata(self, key, value=None):
         with closing(self.connect()) as db, db:
@@ -145,8 +146,8 @@ class SQLiteCards:
         check_search(query, page, page_size, allow_empty=bool(filters))
         clauses, params = [], []
         if query.strip():
-            clauses.append("(instr(name_fold, ?) > 0 OR id = ? OR instr(lower(COALESCE(json_extract(raw,'$.illustrator'),'')), ?) > 0)")
-            params.extend((query.strip().casefold(), query.strip(),query.strip().lower()))
+            clauses.append("(instr(search_fold(name), ?) > 0 OR id = ? OR instr(search_fold(COALESCE(json_extract(raw,'$.illustrator'),'')), ?) > 0)")
+            params.extend((search_fold(query.strip()), query.strip(),search_fold(query.strip())))
         columns = {"set_id": "set_id", "collector_number": "number", "category": "category",
                    "trainer_type": "trainer_type", "regulation_mark": "regulation", "game": "game"}
         for key, column in columns.items():

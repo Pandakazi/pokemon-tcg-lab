@@ -187,3 +187,14 @@ def test_exact_add_remembers_preference_atomically_without_rewriting_existing_co
     mutate(restart,'new')
     assert allocations(add(restart,'sm2-1'))=={('sm2-2','reverse'):1}
     assert state.read_bytes()==ownership
+
+
+def test_read_labels_are_source_metadata_not_persisted_identity_changes(setup):
+    import json,sqlite3
+    cards,_,client=setup
+    result=exact(client,'sm2-1')
+    allocation=result['deck']['entries'][0]['allocations'][0]
+    raw=cards.get('sm2-1')['card']
+    assert allocation['set_name']==raw['set']['name']
+    assert allocation['collector_number']==raw['localId']
+    assert allocation['printing_id']=='sm2-1' and allocation['variant']=='normal'

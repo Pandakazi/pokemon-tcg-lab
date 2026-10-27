@@ -458,3 +458,5 @@ select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outlin
 .agent-context-switch{flex-wrap:wrap}
 .agent-context-switch label{flex:1 1 80px}
 @media(max-width:850px){.workspace-panes.agent-only{max-width:calc(100vw - 44px)}}
+
+.professor-context{font-size:12px;margin:10px 0;border-block:1px solid var(--line-20);padding:8px 0}.professor-context label{display:block;margin:6px 0}.professor-context input:not([type=checkbox]),.professor-context textarea,.professor-context select{max-width:100%;width:100%;color:var(--text);background:var(--panel);border:1px solid var(--line-30);padding:5px}.professor-context article{padding:8px 0;border-bottom:1px solid var(--line-20)}.professor-context button{margin:4px 4px 4px 0}.professor-context small{display:block}.professor-context textarea{min-height:60px}

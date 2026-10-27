@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {ProfessorContext,MemoryUsed,type MemoryReceipt,type UsedMemory} from './ProfessorContext'
 import {publishAgentStatus,useAgentSettingsRevision} from './AgentStatus'
 import {useDeck} from './DeckBuilder'
 import {useCompetitiveTimeframe} from './Competitive'
@@ -12,7 +13,7 @@ type Evidence={id:string;kind:'fact'|'evidence';title:string;printing?:string;va
 type Envelope={content_hash:string;selected:{printing:string;variant?:string}|null;revision:number|null;window:string;as_of:string;proof_requested:boolean;evidence:Evidence[];omissions:string[]}
 type ProposedCard={card_id:string;printing_id:string;canonical_name:string;quantity:number;category?:string;current_quantity?:number;validated?:boolean}
 type Proposal={status:string;lifecycle:string;kind:string;name:string;source_revision:number|null;validation_status:string;legality_status:string;total_cards:number;category_subtotals?:Record<string,number>;cards:ProposedCard[];adds:ProposedCard[];removes:ProposedCard[];unresolved:{name:string;quantity:number;role:string}[];hard_validation:string[];strategic_diagnostics:string[];repair_notes:string[];alternatives:unknown[];premises:unknown[];limitations?:string[]}
-type Result={status:string;conversation_id?:string;answer:null|{paragraphs:{text:string;evidence:string[]}[];facts:Evidence[];proposal?:Proposal;notices?:string[];historical_snapshot?:boolean;artifact_id?:string;completion?:{status:string;repair_attempts:number}};envelope?:Envelope;contract_diagnostics?:unknown;execution?:{provider:string;model:string;latency_ms:number}}
+type Result={status:string;conversation_id?:string;memory?:UsedMemory;memory_receipt?:MemoryReceipt;memory_context_cleared?:boolean;answer:null|{paragraphs:{text:string;evidence:string[]}[];facts:Evidence[];proposal?:Proposal;notices?:string[];historical_snapshot?:boolean;artifact_id?:string;completion?:{status:string;repair_attempts:number}};envelope?:Envelope;contract_diagnostics?:unknown;execution?:{provider:string;model:string;latency_ms:number}}
 type Turn={question:string;result:Result;contextKey:string}
 
 function AnswerView({result}:{result:Result}) {
@@ -20,20 +21,20 @@ function AnswerView({result}:{result:Result}) {
  const showEvidence=requestedEvidence||!!inspected||!!result.envelope?.proof_requested
  const evidence=result.envelope?.evidence||[]
  const cards:ResearchCard[]=evidence.filter(e=>e.printing).map(e=>({id:e.id,name:e.title,printing:e.printing!}))
- const catalogCards=useNamedCardReferences(result.answer?JSON.stringify(result.answer):'')
+ const catalogCards=useNamedCardReferences(result.answer?JSON.stringify(result.answer):'',cards.map(c=>c.printing))
  const components:ResearchCard[]=[]
  for(const e of evidence)for(const key of ['attacks','abilities']){
   const values=e.value[key]
   if(Array.isArray(values))for(const c of values)if(c&&typeof c.name==='string'&&typeof c.effect==='string')components.push({id:e.id,name:c.name,printing:e.printing||'',printedText:c.effect})
  }
  // Ambiguous component names never silently resolve to a different printed effect.
- const aliases=[...cards,...components.filter(c=>components.filter(other=>other.name===c.name&&other.printedText!==c.printedText).length===0),...catalogCards]
+ const aliases=[...catalogCards,...components.filter(c=>components.filter(other=>other.name===c.name&&other.printedText!==c.printedText).length===0)]
  return <>
  {!result.answer&&<><p role="alert">{messages[result.status]||'No completed answer is available. No automatic retry was made.'}</p><ValidationDetails value={result.contract_diagnostics}/></>}
  {result.answer&&<article aria-label="Agent answer">
   {result.answer.completion?.status==='incomplete'&&<p role="status">I could not finish a legal 60-card list within the bounded repair pass. This is still an incomplete proposal.</p>}
   {result.answer.historical_snapshot&&<p className="source-note">Previously proposed artifact — original validation snapshot, separate from the active deck.</p>}
-  {result.answer.notices?.map(code=><p className="source-note" key={code}>{({missing_artifact:'No structured list or changes were supplied. This remains a discussion, not a completed deck.',empirical_claim_unverified:'I do not have tournament evidence establishing that claim.',printed_fact_review:'That card detail needs a closer look; I have kept the relevant card information available below.'} as Record<string,string>)[code]}</p>)}
+  {result.answer.notices?.map(code=><p className="source-note" key={code}>{({missing_artifact:'No structured list or changes were supplied. This remains a discussion, not a completed deck.',empirical_claim_unverified:'I do not have tournament evidence establishing that claim.',printed_fact_review:'That card detail needs a closer look; I have kept the relevant card information available below.',printing_judgment_withheld:'A claim based only on set or printing differences was withheld. Compare the actual mechanics.',unsupported_healing_withheld:'An unsupported damage-healing claim was withheld. Check the supplied exact card text.'} as Record<string,string>)[code]}</p>)}
   {result.answer.proposal&&<ProposalView proposal={result.answer.proposal} cards={aliases} inspect={inspect}/>}
   {result.answer.paragraphs.map((p,i)=><div key={i}><AgentMarkdown text={p.text} cards={aliases} inspect={inspect}/>{p.evidence.length>0&&<button className="source-note" aria-label={`Inspect support for paragraph ${i+1}`} onClick={()=>inspect(p.evidence[0])}> · evidence</button>}</div>)}
   {!showEvidence&&evidence.length>0&&<button className="source-note" onClick={()=>setRequestedEvidence(true)}>Show sources</button>}
@@ -106,6 +107,7 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
  const hasActiveDeck=!!deck?.data?.deck.entries.length
  const primary=primaryContext==='selected_card'&&!selected?(hasActiveDeck?'active_deck':'general'):primaryContext==='active_deck'&&!hasActiveDeck?(selected?'selected_card':'general'):primaryContext
  const [pending,setPending]=useState(false),[error,setError]=useState('')
+ const [useMemory,setUseMemory]=useState(true),[memoryReceipt,setMemoryReceipt]=useState<MemoryReceipt|undefined>(undefined)
  const session=useRef<string|undefined>(undefined),flight=useRef(false),alive=useRef(true)
  const usesDeck=primary!=='general'&&hasActiveDeck
  const contextKey=JSON.stringify([primary,primary==='general'?null:selected?.printing,primary==='general'?null:selected?.variant,usesDeck?deck?.data?.revision:null,window])
@@ -122,10 +124,10 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),205000)
   try{
    const response=await fetch('/api/v1/agent/research',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-    body:JSON.stringify({scope:'conversation',primary_context:primary??undefined,question:submitted,conversation_id:session.current,printing:primary==='general'?undefined:selected?.printing,variant:primary==='general'?undefined:selected?.variant,include_deck:usesDeck,revision:usesDeck?deck?.data?.revision:undefined,window})})
+    body:JSON.stringify({scope:'conversation',use_memory:useMemory,primary_context:primary??undefined,question:submitted,conversation_id:session.current,printing:primary==='general'?undefined:selected?.printing,variant:primary==='general'?undefined:selected?.variant,include_deck:usesDeck,revision:usesDeck?deck?.data?.revision:undefined,window})})
    if(!response.ok)throw new Error()
    const result:Result=await response.json()
-   if(alive.current){if(result.conversation_id)session.current=result.conversation_id;setTurns(old=>[...old.slice(-11),{question:submitted,result,contextKey:snapshot}]);setQuestion('')}
+   if(alive.current){if(result.memory_receipt)setMemoryReceipt(result.memory_receipt);if(result.conversation_id)session.current=result.conversation_id;setTurns(old=>[...old.slice(-11),{question:submitted,result,contextKey:snapshot}]);setQuestion('')}
   }catch{if(alive.current)setError(controller.signal.aborted?messages.request_timeout:'The request could not complete. No automatic retry was made.')}
   finally{clearTimeout(timer);flight.current=false;if(alive.current)setPending(false)}
  }
@@ -141,14 +143,15 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
    {!selected&&<small>Select a card with “Ask About This Card” to use Selected Card.</small>}
    {!hasActiveDeck&&<small>{deck?.active?(deck.error?'Active Deck is unavailable. Reload the stored draft to use it.':deck.data?'Add cards in Deck Builder to use Active Deck.':'Loading Active Deck…'):'Open Deck Builder and add cards to use Active Deck. You can still ask a general question.'}</small>}
    <h2>Let’s talk Pokémon</h2><p>Explore ideas, compare cards, or talk through a plan.</p>
-   <p className="source-note">Read-only · Completion may use one repair pass · This conversation lasts only in this session.</p>
+   <p className="source-note">Deck/collection read-only · Clear preferences can be remembered from chat with Undo · Completion may use one repair pass · Chat lasts only in this session.</p>
    <button disabled={pending} onClick={()=>{session.current=undefined;setTurns([]);setQuestion('');setError('')}}>New conversation</button>
+   <ProfessorContext receipt={memoryReceipt} refreshKey={deck?.data?.revision} useMemory={useMemory} onUseMemory={value=>{setUseMemory(value);session.current=undefined}} onChanged={()=>{session.current=undefined}} pending={pending}/>
    {selected&&<div className="research-context">{selected.name} · {selected.printing} · {selected.variant}<button onClick={()=>select(null)}>Clear selected card</button></div>}
    {deck?.data&&<p className="research-context">Active deck: {deck.data.deck.name} · revision {deck.data.revision}</p>}
    {status?.model&&<p className="source-note">Configured: {status.provider} / {status.model}</p>}
    {status&&!status.available&&<p>Agent unavailable: {status.reason?.replace(/_/g,' ')}.</p>}
    {statusError&&<p role="alert">Agent status unavailable. Check the API and reload.</p>}
-   {turns.map((t,i)=><section className="conversation-turn" key={i}><h3>You</h3><p>{t.question}</p><h3>PokéLab</h3>{t.contextKey!==contextKey&&<p className="source-note">Earlier snapshot — current context has changed.</p>}<AnswerView result={t.result}/></section>)}
+   {turns.map((t,i)=><section className="conversation-turn" key={i}><h3>You</h3><p>{t.question}</p><h3>PokéLab</h3>{t.contextKey!==contextKey&&<p className="source-note">Earlier snapshot — current context has changed.</p>}<AnswerView result={t.result}/><MemoryUsed memory={t.result.memory} cleared={t.result.memory_context_cleared}/></section>)}
    {pending&&<p role="status">Thinking with the submitted context…</p>}{error&&<p role="alert">{error}</p>}
    {primary&&<div className="agent-suggestions" aria-label="Suggested questions">{(primary==='selected_card'
     ?['What does this card do?','Why would I play this card?','How many copies should I run?','What decks use this card?','What are good alternatives?']

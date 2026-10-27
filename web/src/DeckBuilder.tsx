@@ -1,10 +1,12 @@
+import {PrintingLabel,type PrintingMetadata} from './PrintingLabel'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { finishLabel, loadDetail, type Card, type Ownership } from './api'
 import { CardImage } from './CardTile'
+import { useCardPreview } from './AssociatedCardPreview'
 import { useCompetitiveHover, CompetitivePopup } from './Competitive'
 
-type Allocation = {printing_id:string;variant:string;quantity:number;available:boolean;owned:Ownership|null}
+type Allocation = PrintingMetadata & {printing_id:string;variant:string;quantity:number;available:boolean;owned:Ownership|null}
 type Entry = {identity:string;quantity:number;allocations:Allocation[];printing_id:string;variant:string;name:string;category:string;presentation_available:boolean;owned:Ownership|null}
 export type Workspace = {schema_version:2;runtime_revision?:string;defaults:Record<string,{printing_id:string;variant:string;available:boolean}>;revision:number;deck:{id:string;name:string;format:string;entries:Entry[];has_saved:boolean;dirty:boolean};validation:{state:'EMPTY'|'IN PROGRESS'|'VALID'|'INVALID';total:number;categories:Record<string,number>;reasons:string[];unknown:string[];limitations:string[]};saved:{id:string;name:string;updated_at:string}[]}
 type Command = {action:'quantity'|'remove'|'default_printing'|'rename'|'save'|'new'|'open';printing_id?:string;variant?:string;identity?:string;delta?:number;name?:string;deck_id?:string;discard?:boolean;exact?:boolean}
@@ -97,6 +99,21 @@ function TrayArtwork({entry}:{entry:Entry}) {
  <CompetitivePopup id={entry.printing_id} name={entry.name} deckIdentity={entry.identity} hover={hover}/></>
 }
 
+// Keep navigation intact while previewing the exact printing/finish of this link.
+function TrayPreviewLink({printing,variant,name,available,to,state,children,title}:{printing:string;variant:string;name:string;available:boolean;to:string;state:unknown;children:ReactNode;title?:string}) {
+ const [requested,setRequested]=useState(false),[card,setCard]=useState<Card|null>(null)
+ const hover=useCardPreview(name,undefined,undefined,<>{card?<CardImage card={card} eager previewEnabled={false} finish={variant}/>:<p>{available?'Artwork unavailable':'Presentation unavailable'}</p>}<small><PrintingLabel printing={printing} set_name={card?.set.name} collector_number={card?.localId} variant={variant}/></small></>,{hideName:true})
+ useEffect(()=>{
+  if(!requested||!available)return
+  const abort=new AbortController()
+  loadDetail(printing,abort.signal,variant).then(result=>{if(!abort.signal.aborted)setCard(result.card)}).catch(()=>{})
+  return()=>abort.abort()
+ },[requested,available,printing,variant])
+ return <><Link to={to} state={state} title={title} aria-describedby={hover.open?hover.tooltipId:undefined}
+  onPointerEnter={e=>{setRequested(true);hover.enter(e.currentTarget)}} onPointerLeave={hover.leave}
+  onFocus={e=>{setRequested(true);hover.show(e.currentTarget)}} onBlur={hover.leave}>{children}</Link>{hover.preview}</>
+}
+
 export function DeckTray() {
  const builder=useBuilder(),location=useLocation()
  const [opening,setOpening]=useState(false),[renaming,setRenaming]=useState(false),[name,setName]=useState('')
@@ -129,8 +146,8 @@ export function DeckTray() {
   <div className={`deck-entries ${trayView==='gallery'?'tray-gallery':''}`}>{!data.deck.entries.length&&<p>Choose cards from the Library to begin.</p>}
    {['Pokemon','Trainer','Energy'].map(category=>{const entries=data.deck.entries.filter(e=>e.category===category);return entries.length?<section key={category}><h3>{category==='Pokemon'?'Pokémon':category}</h3>{entries.map(entry=><article key={entry.identity}>
     {trayView==='gallery'&&<TrayArtwork entry={entry}/>}
-    <Link to={`${detailPath(entry.printing_id,true)}?variant=${encodeURIComponent(entry.variant)}`} state={{library:location.pathname==='/deck-builder'?location.pathname+location.search:location.state?.library||'/deck-builder'}} title={entry.name}>{entry.name}</Link>
-    {trayView==='list'&&entry.allocations.map(a=><small key={`${a.printing_id}:${a.variant}`}><Link to={`${detailPath(a.printing_id,true)}?variant=${encodeURIComponent(a.variant)}`} state={{library:location.state?.library||'/deck-builder'}}>{a.printing_id} · {finishLabel(a.variant)}</Link> ×{a.quantity}{!a.available?' · Presentation unavailable':''}</small>)}
+    {trayView==='list'?<TrayPreviewLink key={`${entry.printing_id}:${entry.variant}`} printing={entry.printing_id} variant={entry.variant} name={entry.name} available={entry.presentation_available} to={`${detailPath(entry.printing_id,true)}?variant=${encodeURIComponent(entry.variant)}`} state={{library:location.pathname==='/deck-builder'?location.pathname+location.search:location.state?.library||'/deck-builder'}} title={entry.name}>{entry.name}</TrayPreviewLink>:<Link to={`${detailPath(entry.printing_id,true)}?variant=${encodeURIComponent(entry.variant)}`} state={{library:location.pathname==='/deck-builder'?location.pathname+location.search:location.state?.library||'/deck-builder'}} title={entry.name}>{entry.name}</Link>}
+    {trayView==='list'&&entry.allocations.map(a=><small key={`${a.printing_id}:${a.variant}`}><TrayPreviewLink printing={a.printing_id} variant={a.variant} name={entry.name} available={a.available} to={`${detailPath(a.printing_id,true)}?variant=${encodeURIComponent(a.variant)}`} state={{library:location.state?.library||'/deck-builder'}}><PrintingLabel printing={a.printing_id} set_name={a.set_name} collector_number={a.collector_number} variant={a.variant}/></TrayPreviewLink> ×{a.quantity}{!a.available?' · Presentation unavailable':''}</small>)}
     <div className="deck-stepper"><button disabled={!!error||!entry.presentation_available} aria-label={`Decrease ${entry.name} in tray`} onClick={()=>send({action:'quantity',printing_id:entry.printing_id,variant:entry.variant,delta:-1})}>−</button><output>{entry.quantity}</output><button disabled={!!error||!entry.presentation_available} aria-label={`Increase ${entry.name} in tray`} onClick={()=>send({action:'quantity',printing_id:entry.printing_id,variant:entry.variant,delta:1})}>+</button><button disabled={!!error} aria-label={`Remove all ${entry.name}`} onClick={()=>send({action:'remove',identity:entry.identity})}>Remove</button></div>
     {trayView==='list'&&<small>Owned (function): {entry.owned?.functional_total??'unknown'} · Ownership does not limit deck building</small>}
    </article>)}</section>:null})}

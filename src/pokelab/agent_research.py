@@ -21,6 +21,7 @@ FLIGHT = Lock()
 class ResearchRequest(Frozen):
     scope: Literal['selected_card_research', 'active_deck_research', 'card_pool_research', 'conversation'] = 'selected_card_research'
     conversation_id: str | None = Field(None, pattern=r'^[a-f0-9]{32}$')
+    use_memory: bool = True
     question: str = Field(min_length=1, max_length=2000)
     printing: str | None = Field(None, min_length=1, max_length=100)
     archetype: str | None = Field(None, min_length=1, max_length=100)
@@ -453,10 +454,12 @@ def assess(text, envelope):
 
 
 class ResearchService:
-    def __init__(self, paths, format_start=None, *, transport=None, selection=None):
+    def __init__(self, paths, format_start=None, *, transport=None, selection=None, memory=None):
         self.paths, self.format_start = paths, format_start
         self.transport, self.selection = transport, selection
         self.settings = None
+        self.memory = memory
+        self.memory_context = None
         from .agent_conversation import Conversations
         self.conversations = Conversations()
 
@@ -514,6 +517,12 @@ class ResearchService:
             FLIGHT.release()
 
     def _run(self, request):
+        if request.scope == 'conversation' and self.memory is not None:
+            from .professor_memory import run_with_memory
+            return run_with_memory(self,request,self._run_base)
+        return self._run_base(request)
+
+    def _run_base(self, request):
         if request.scope == 'conversation':
             # Product explanations need neither credentials nor card retrieval.
             from .agent_system_questions import respond

@@ -17,7 +17,7 @@ function setup(path='/deck-builder',intercept?:(body:any)=>Promise<void>){
     const body=JSON.parse(options.body as string);await intercept?.(body)
     expect(body.revision).toBe(workspace.revision)
     const quantity=(workspace.deck.entries[0]?.quantity||0)+(body.delta||0)
-    workspace={...workspace,revision:workspace.revision+1,deck:{...workspace.deck,dirty:true,entries:quantity?[{allocations:[{printing_id:card.id,variant:'normal',quantity,available:true,owned:card.ownership!}],identity:card.deck_identity!,printing_id:card.id,variant:'normal',quantity,name:card.name,category:card.category,presentation_available:true,owned:card.ownership!}]:[]}}
+    workspace={...workspace,revision:workspace.revision+1,deck:{...workspace.deck,dirty:true,entries:quantity?[{allocations:[{printing_id:card.id,variant:'normal',quantity,available:true,owned:card.ownership!,set_name:'Verified Test Set',collector_number:'001'}],identity:card.deck_identity!,printing_id:card.id,variant:'normal',quantity,name:card.name,category:card.category,presentation_available:true,owned:card.ownership!}]:[]}}
    }
    result=workspace
   }else if(url.includes('/variations'))result={cards:[card],unassigned:[{...card,ownership:{...card.ownership!,variant:'unspecified'}}],total:1,page:1,page_size:24,next_page:null}
@@ -101,4 +101,15 @@ test('unfinished rename cannot be silently discarded by New or Open',async()=>{
  expect(screen.getByRole('button',{name:'Save'})).toBeDisabled()
  fireEvent.click(screen.getByRole('button',{name:'Cancel'}))
  expect(screen.getByRole('button',{name:'New'})).toBeEnabled()
+})
+
+
+test('tray uses source set and collector labels while retaining the exact allocation link',async()=>{
+ setup()
+ const plus=await screen.findByRole('button',{name:'Add Test Basic to deck'})
+ await waitFor(()=>expect(plus).toBeEnabled());fireEvent.click(plus)
+ const link=await screen.findByRole('link',{name:/Verified Test Set #001/})
+ expect(link).toHaveAttribute('href','/deck-builder/cards/test-1?variant=normal')
+ expect(link).toHaveTextContent('normal')
+ expect(link).not.toHaveTextContent('test-1')
 })

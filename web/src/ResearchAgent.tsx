@@ -1,3 +1,4 @@
+import {PrintingLabel} from './PrintingLabel'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import {publishAgentStatus,useAgentSettingsRevision} from './AgentStatus'
 import { Link } from 'react-router'
@@ -31,6 +32,8 @@ type Result={status:string;reason?:string;contract_diagnostics?:unknown;synthesi
  active_deck:{id:string;name:string;revision:number;dirty:boolean;references:string[];[key:string]:unknown};omitted:string[]};
  execution?:{provider:string;model:string;latency_ms:number;input_tokens:number|null;output_tokens:number|null}}
 export const messages:Record<string,string>={
+ memory_changed:'Memory or deck context changed while processing. The answer was discarded; submit again with current context.',
+ memory_unavailable:'Remembered context is unavailable. Restate the needed preferences or retry after restoring the memory store.',
  conversation_expired:'This conversation expired or the server restarted. Start a new conversation; no provider call was made.',
  comparison_unavailable:'Choose an explicit cached comparison archetype with eligible local lists. No provider call was made.',
  busy:'Another research request is still running. No additional request was sent to a provider.',
@@ -95,7 +98,10 @@ export function ValidationDetails({value}:{value:unknown}) {
 export function EvidenceValue({value,renderString}:{value:unknown;renderString?:(value:string)=>ReactNode}) {
  if(value===null||value===undefined)return <span>Unknown</span>
  if(Array.isArray(value))return value.length?<ul>{value.map((v,i)=><li key={i}><EvidenceValue value={v} renderString={renderString}/></li>)}</ul>:<span>None recorded</span>
- if(typeof value==='object')return <dl>{Object.entries(value).map(([k,v])=><div key={k}><dt>{k.replace(/_/g,' ')}</dt><dd><EvidenceValue value={v} renderString={renderString}/></dd></div>)}</dl>
+ if(typeof value==='object'){
+  const record=value as Record<string,unknown>,printing=typeof record.printing_id==='string'?record.printing_id:typeof record.printing==='string'?record.printing:null
+  return <dl>{printing&&<div><dt>Printing</dt><dd><PrintingLabel printing={printing} set_name={typeof record.set_name==='string'?record.set_name:undefined} collector_number={typeof record.collector_number==='string'||typeof record.collector_number==='number'?record.collector_number:undefined} variant={typeof record.variant==='string'?record.variant:undefined} quantity={typeof record.quantity==='number'?record.quantity:undefined}/></dd></div>}{Object.entries(value).filter(([k])=>!printing||!['printing_id','printing','variant','quantity','set_name','collector_number'].includes(k)).map(([k,v])=><div key={k}><dt>{k.replace(/_/g,' ')}</dt><dd><EvidenceValue value={v} renderString={renderString}/></dd></div>)}</dl>
+ }
  return <span>{typeof value==='string'&&renderString?renderString(value):String(value)}</span>
 }
 export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
@@ -150,7 +156,7 @@ export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
  })
  const citations=(s:Statement)=>s.evidence.map((id,n)=><button key={id} aria-label={`Inspect evidence ${id}`} onClick={()=>setInspected(id)}>{cards.find(c=>c.id===id)?.name||`Evidence ${n+1}`}</button>)
  const cardFacts=result?.answer?.version==='pokelab-card-pool-answer-v2'?result.answer.card_facts||[]:[]
- const statements=(items:Statement[])=>items.map((s,i)=><div key={i} className="research-statement"><p><ResearchCardText text={s.text} cards={[...cards.filter(c=>s.evidence.includes(c.id)),...catalogCards]} inspect={setInspected}/></p>{!submitted?.pool&&<div>{citations(s)}</div>}</div>)
+ const statements=(items:Statement[])=>items.map((s,i)=><div key={i} className="research-statement"><p><ResearchCardText text={s.text} cards={[...catalogCards,...cards.filter(c=>s.evidence.includes(c.id))]} inspect={setInspected}/></p>{!submitted?.pool&&<div>{citations(s)}</div>}</div>)
  return <aside className={`agent-panel research-agent ${open?'':'collapsed'}`} aria-label="PokéLab Agent">
   <button aria-label="Toggle Agent panel" aria-expanded={open} onClick={toggle}>{open?'PokéLab Agent ›':'‹'}</button>
   <div hidden={!open}>
@@ -183,11 +189,11 @@ export function ResearchPanel({open,toggle}:{open:boolean;toggle:()=>void}) {
       {component.name&&<strong>{component.name}</strong>}
       {component.cost!==null&&<p>Energy: {component.cost.length?component.cost.join(' · '):'No Energy symbols printed'}</p>}
       {component.damage!==null&&<p>Printed damage: {component.damage}</p>}
-      <p><ResearchCardText text={component.text} cards={[...cards,...catalogCards]} inspect={setInspected}/></p>
+      <p><ResearchCardText text={component.text} cards={[...catalogCards,...cards]} inspect={setInspected}/></p>
      </div>)}
     </div>)}</section>}
-    <section><h3>What cannot be established</h3><ul>{result.answer.limitations.map((l,i)=><li key={i}><ResearchCardText text={l} cards={[...cards,...catalogCards]} inspect={setInspected}/></li>)}</ul></section>
-    {submitted?.pool&&<details><summary>Inspect supporting evidence</summary>{cardFacts.map(card=><div key={card.evidence_id}>{citations({text:'',evidence:[card.evidence_id]})}</div>)}{[...result.answer.facts,...result.answer.interpretation].map((s,i)=><div key={i}><p><ResearchCardText text={s.text} cards={[...cards.filter(c=>s.evidence.includes(c.id)),...catalogCards]} inspect={setInspected}/></p>{citations(s)}</div>)}</details>}
+    <section><h3>What cannot be established</h3><ul>{result.answer.limitations.map((l,i)=><li key={i}><ResearchCardText text={l} cards={[...catalogCards,...cards]} inspect={setInspected}/></li>)}</ul></section>
+    {submitted?.pool&&<details><summary>Inspect supporting evidence</summary>{cardFacts.map(card=><div key={card.evidence_id}>{citations({text:'',evidence:[card.evidence_id]})}</div>)}{[...result.answer.facts,...result.answer.interpretation].map((s,i)=><div key={i}><p><ResearchCardText text={s.text} cards={[...catalogCards,...cards.filter(c=>s.evidence.includes(c.id))]} inspect={setInspected}/></p>{citations(s)}</div>)}</details>}
    </article>}
    {envelope&&<details><summary>Evidence coverage and snapshot</summary><p>As of {envelope.packet.request?.as_of||String(result?.snapshot?.as_of||'recorded snapshot')}. Statistics retain the populations recorded below.</p><EvidenceValue value={{omitted:[...envelope.packet.coverage.omitted,...envelope.omitted],unavailable:envelope.packet.coverage.unavailable}}/>
     {result?.synthesis_diagnostics&&<p>Optional synthesis items omitted: {Math.min(13,result.synthesis_diagnostics.omitted.length)}. Printed facts remain source-backed.</p>}

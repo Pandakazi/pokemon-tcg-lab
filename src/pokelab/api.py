@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 
+from tcg_lab.search_text import register_search
 from tcg_lab.card_db import SQLiteCards
 from tcg_lab.cards import CardLookupError, check_id, public_card, summary
 from .collection import Collection, identity
@@ -55,7 +56,7 @@ class ReadOnlyCards(SQLiteCards):
         if db.execute('PRAGMA user_version').fetchone()[0] != 1:
             db.close()
             raise CardLookupError('Unsupported database version')
-        return db
+        return register_search(db)
 
     def _search_page(self, db, where, params, page, page_size):
         """One newest eligible printing per conservative engine identity.
@@ -88,7 +89,7 @@ class ReadOnlyCards(SQLiteCards):
         return total, rows
 
 
-def create_app(database=None, state_database=None, competitive_database=None, format_start=None, deck_database=None):
+def create_app(database=None, state_database=None, competitive_database=None, format_start=None, deck_database=None, memory_database=None):
     app = FastAPI(title='PokéLab API', version='0.1.0')
     cards = ReadOnlyCards(database or os.getenv('TCG_CARDS_DB_PATH', 'data/cards.sqlite3'))
     images = TCGdexImages()
@@ -108,6 +109,12 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
     from .agent_research import ResearchService, ResearchRequest, DEADLINE_SECONDS
     agent = ResearchService(dict(cards=cards.path, collection=collection.path,
         workspace=decks.path, competitive=competitive.path), competitive.format_start.isoformat() if competitive.format_start else None)
+    from .professor_memory import ContextStore,MemoryError,MemoryConflict
+    agent.memory=ContextStore(memory_database or os.getenv('POKELAB_CONTEXT_DB_PATH') or collection.path.with_name('professor-context.sqlite3'),decks.path,[cards.path,collection.path,competitive.path])
+    # Startup owns memory initialization; Agent snapshots never migrate stores.
+    if cards.path.exists():
+        try:agent.memory.setup()
+        except (OSError,sqlite3.Error,MemoryError):pass
     app.state.research_agent = agent
     from .agent_settings import AgentSettings, ApplySettings
     app.state.agent_settings = AgentSettings()
@@ -214,6 +221,33 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
             raise HTTPException(422, detail='Invalid disconnect request.')
         result = app.state.agent_settings.disconnect()
         return JSONResponse(result, status_code=200 if result['ok'] else 409, headers={'Cache-Control': 'no-store'})
+
+    @app.get('/api/v1/professor/context')
+    def professor_context(request: HttpRequest):
+        from fastapi.responses import JSONResponse
+        from urllib.parse import urlsplit
+        if request.url.hostname not in ('127.0.0.1','localhost','::1') or request.headers.get('sec-fetch-site')=='cross-site':
+            raise HTTPException(403,detail='Professor context requires a local origin.')
+        origin=request.headers.get('origin')
+        if origin and urlsplit(origin).hostname!=request.url.hostname:
+            raise HTTPException(403,detail='Professor context requires a same-host local origin.')
+        try:result=app.state.research_agent.memory.view()
+        except (OSError,sqlite3.Error,MemoryError):result=dict(status='unavailable',entries=[],enabled=False,warning='Memory unavailable; stored files are preserved.')
+        return JSONResponse(result,headers={'Cache-Control':'no-store'})
+
+    @app.post('/api/v1/professor/context')
+    async def professor_context_change(request: HttpRequest):
+        from fastapi.responses import JSONResponse
+        raw=await settings_body(request)
+        try:
+            command=json.loads(raw)
+            if not isinstance(command,dict):raise MemoryError('Invalid memory command.')
+            receipt=app.state.research_agent.memory.change(command)
+            return JSONResponse(dict(receipt=receipt,context=app.state.research_agent.memory.view()),headers={'Cache-Control':'no-store'})
+        except MemoryConflict as error:raise HTTPException(409,detail=str(error)) from None
+        except MemoryError as error:raise HTTPException(422,detail=str(error)) from None
+        except (OSError,sqlite3.Error):raise HTTPException(503,detail='Memory could not be changed. Nothing was confirmed.') from None
+        except (ValueError,TypeError):raise HTTPException(422,detail='Invalid memory command.') from None
 
     @app.post('/api/v1/agent/research')
     async def agent_research(request: HttpRequest):
@@ -467,7 +501,16 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
         try:
             with closing(cards.connect()) as db:
                 cards._ready(db)
-                return named_card_references(db, query.text)
+                preferred = []
+                # Read the existing workspace only; preview lookup never initializes or edits it.
+                if decks.path.exists():
+                    with closing(sqlite3.connect(decks.path.resolve().as_uri() + '?mode=ro', uri=True)) as workspace:
+                        row = workspace.execute('SELECT document FROM workspace WHERE id=1').fetchone()
+                        if row:
+                            document = json.loads(row[0])
+                            preferred = [a['printing_id'] for e in document.get('entries', [])
+                                for a in e.get('allocations', []) if a.get('quantity', 0) > 0]
+                return named_card_references(db, query.text, preferred, query.printings)
         except (sqlite3.Error, OSError, ValueError, CardLookupError):
             raise unavailable() from None
 

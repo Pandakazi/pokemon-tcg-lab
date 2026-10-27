@@ -106,6 +106,11 @@ def present(prose,parsed,report,rejected,issues,envelope,sources,request):
             if invalid_dependency and re.match(r'(?:It|This|That|Doing so|They)\b',unit,re.I):continue
             invalid_dependency=False
             if EMPIRICAL.search(unit):qualified=True;continue
+            from .agent_grounding import grounding_issue
+            issue = grounding_issue(unit, envelope)
+            if issue:
+                if issue not in answer['notices']: answer['notices'].append(issue)
+                continue
             reviews,facts=review(unit,sources,request,envelope)
             if reviews:
                 answer['fact_reviews'].extend(reviews)
