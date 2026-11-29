@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import Field, ValidationError, model_validator
 from .agent_context_models import Frozen, Packet, FieldValue
 from . import agent_providers as providers
+from .conversation_logger import ConversationLogger
 from .rules.models import digest
 
 ENVELOPE_BYTES = 24576
@@ -448,6 +449,10 @@ class ResearchService:
         self.settings = None
         from .agent_conversation import Conversations
         self.conversations = Conversations()
+        log_directory = os.getenv("POKELAB_CONVERSATION_LOG_DIR")
+        if not log_directory:
+            log_directory = os.path.join(os.path.dirname(os.path.abspath(self.paths["cards"])), "conversation-logs")
+        self.conversation_logger = ConversationLogger(log_directory)
 
     def configured(self):
         if self.settings is not None and self.settings.managed:
@@ -491,12 +496,28 @@ class ResearchService:
 
     def run(self, request):
         if not FLIGHT.acquire(blocking=False):
+            if request.scope == 'conversation':
+                def log_busy():
+                    with self.conversation_logger.capture(request) as capture:
+                        capture.finish(dict(status='busy', answer=None))
+                if self.settings is not None:
+                    with self.settings.activate():
+                        log_busy()
+                else:
+                    log_busy()
             return dict(status='busy', answer=None)
         try:
+            def execute():
+                if request.scope == 'conversation':
+                    with self.conversation_logger.capture(request) as capture:
+                        result = self._run(request)
+                        capture.finish(result)
+                        return result
+                return self._run(request)
             if self.settings is not None:
                 with self.settings.activate():
-                    return self._run(request)
-            return self._run(request)
+                    return execute()
+            return execute()
         except Exception:
             return dict(status='internal_processing_failure', answer=None)
         finally:
