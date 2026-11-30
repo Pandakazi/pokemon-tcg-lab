@@ -17,6 +17,7 @@ export function CardDetail() {
  const [variationsOpen,setVariationsOpen]=useState(false),[revision,setRevision]=useState(0)
  const [data,setData]=useState<Detail|null>(null), [error,setError]=useState(''), [attempt,setAttempt]=useState(0)
  const title=useRef<HTMLHeadingElement>(null)
+ const focusAgentInput=()=>requestAnimationFrame(()=>document.querySelector<HTMLTextAreaElement>('.agent-panel:not(.collapsed) textarea')?.focus())
  useEffect(()=>{
   const controller=new AbortController();setData(null);setError('')
   loadDetail(printingId,controller.signal,variant).then(result=>{if(!controller.signal.aborted)setData(result)})
@@ -42,8 +43,8 @@ export function CardDetail() {
     {card.ownership && <button className="detail-variations-toggle" aria-expanded={variationsOpen} aria-controls="detail-variations" onClick={()=>setVariationsOpen(v=>!v)}>Variations</button>}
    </div>
     <section><p className="source-note">CARD DETAILS · EXACT PRINTING</p><h1 ref={title} tabIndex={-1}>{card.name}</h1>
-     <button onClick={()=>{agent.select({printing:card.id,name:card.name,identity:card.deck_identity,variant:card.ownership?.variant,pool:!builder});document.getElementById('research-question')?.focus()}}>Ask about this card</button>
-     <button onClick={()=>{agent.select({printing:card.id,name:card.name,identity:card.deck_identity,variant:card.ownership?.variant,pool:true});document.getElementById('research-question')?.focus()}}>Research similar cards</button>
+     <button onClick={()=>{agent.select({printing:card.id,name:card.name,identity:card.deck_identity,variant:card.ownership?.variant,pool:!builder});focusAgentInput()}}>Ask about this card</button>
+     <button onClick={()=>{agent.select({printing:card.id,name:card.name,identity:card.deck_identity,variant:card.ownership?.variant,pool:true});focusAgentInput()}}>Research similar cards</button>
      <p>{classification(card)}</p><dl>
       <dt>Printing ID</dt><dd><code>{card.id}</code></dd>
       <dt>Set</dt><dd>{card.set.name || card.set.id} ({card.set.id}{card.set.code?` / ${card.set.code}`:''})</dd>

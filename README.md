@@ -281,3 +281,14 @@ Phase 4 on `phase-4-competitive` and its unchanged certification tag.
 The complete accepted Phase 5 history is retained on `phase5-deck-builder` and main.
 SQLite files, credentials, personal profiles, generated executables and dependencies
 are excluded from Git. Never put provider keys in browser configuration.
+
+## Agent conversation logs
+
+The conversational Agent appends every turn to a UTF-8 text file under
+`data/conversation-logs/`, using one file per conversation ID. Logs preserve the
+user's question, raw provider response(s), safe provider/model metadata, and
+PokéLab's final result. They persist across server restarts and remain until you
+delete them. API credentials are redacted; system prompts, evidence packets,
+provider headers, and exception text are not stored. These are local plaintext
+files. To choose another folder, set `POKELAB_CONVERSATION_LOG_DIR` before
+starting the API server. The default `data/` directory is excluded from Git.

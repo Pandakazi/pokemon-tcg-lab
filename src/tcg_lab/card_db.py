@@ -1,5 +1,8 @@
 """Local canonical card records. Reads never contact the network."""
+import ctypes
+import errno
 import json
+import os
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -10,6 +13,47 @@ from .cards import BASE_URL, CardLookupError, check_id, check_search, public_car
 
 def utcnow():
     return datetime.now(timezone.utc).isoformat()
+
+
+def _process_is_alive(pid):
+    """Return True/False only when process existence is known; None means unknown."""
+    if type(pid) is not int or pid <= 0:
+        return None
+    if os.name == "nt":
+        try:
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            open_process = kernel32.OpenProcess
+            open_process.argtypes = (ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong)
+            open_process.restype = ctypes.c_void_p
+            wait_for_single_object = kernel32.WaitForSingleObject
+            wait_for_single_object.argtypes = (ctypes.c_void_p, ctypes.c_ulong)
+            wait_for_single_object.restype = ctypes.c_ulong
+            close_handle = kernel32.CloseHandle
+            close_handle.argtypes = (ctypes.c_void_p,)
+            close_handle.restype = ctypes.c_int
+            handle = open_process(0x00100000, 0, pid)  # SYNCHRONIZE
+            if not handle:
+                return False if ctypes.get_last_error() == 87 else None  # ERROR_INVALID_PARAMETER
+            try:
+                result = wait_for_single_object(handle, 0)
+                if result == 258:  # WAIT_TIMEOUT: process is still running
+                    return True
+                if result == 0:  # WAIT_OBJECT_0: process has exited
+                    return False
+                return None
+            finally:
+                close_handle(handle)
+        except Exception:
+            return None
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return None
+    except OSError as exc:
+        return False if exc.errno == errno.ESRCH else None
 
 
 def parse_card(card, expected_id=None):
@@ -74,10 +118,32 @@ class SQLiteCards:
             row = db.execute("SELECT value FROM metadata WHERE key=?", (key,)).fetchone()
             return json.loads(row[0]) if row else None
 
+    def _sync_status(self):
+        last_sync = self.metadata("last_sync")
+        if isinstance(last_sync, dict) and last_sync.get("status") == "running":
+            pid = last_sync.get("pid")
+            started_at = last_sync.get("started_at")
+            sync_id = last_sync.get("sync_id")
+            alive = _process_is_alive(pid)
+            latest = self.metadata("last_sync")
+            same_run = (isinstance(latest, dict) and latest.get("status") == "running"
+                        and latest.get("pid") == pid)
+            if same_run and sync_id is not None:
+                same_run = latest.get("sync_id") == sync_id
+            elif same_run:
+                same_run = started_at is not None and latest.get("started_at") == started_at
+            if same_run:
+                last_sync = latest
+                if alive is False and started_at is not None:
+                    last_sync = dict(latest, status="interrupted", detected_at=utcnow())
+            else:
+                last_sync = latest
+        return last_sync
+
     def status(self):
         with closing(self.connect()) as db:
             count = db.execute("SELECT count(*) FROM cards").fetchone()[0]
-        return {"cards": count, "last_sync": self.metadata("last_sync")}
+        return {"cards": count, "last_sync": self._sync_status()}
 
     def put_set(self, record):
         if not isinstance(record, dict) or not record.get("id") or not isinstance(record.get("serie"), dict):
@@ -211,7 +277,7 @@ class SQLiteCards:
         result = {"cards": [dict(summary(json.loads(r["raw"]), include_image), game=r["game"]) for r in rows],
                   "page": page, "page_size": page_size, "total": total,
                   "next_page": page + 1 if page * page_size < total else None, "scope": "local TCGdex database"}
-        status = self.metadata("last_sync")
+        status = self._sync_status()
         if status:
             result["sync"] = {k: status[k] for k in ("status", "finished_at", "missing") if k in status}
         else:

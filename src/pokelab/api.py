@@ -128,9 +128,37 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
         except (sqlite3.Error,OSError,ValueError):
             raise HTTPException(503,detail='Local export metadata is unavailable. Nothing was copied.') from None
 
+    from starlette.requests import Request as HttpRequest
+
+    async def competitive_sync_body(request: HttpRequest):
+        from urllib.parse import urlsplit
+        local = ('localhost', '127.0.0.1', '::1')
+        host = request.url.hostname
+        origin = request.headers.get('origin')
+        if host not in local or request.headers.get('sec-fetch-site') == 'cross-site':
+            raise HTTPException(403, detail='Competitive sync requires a local origin.')
+        if origin:
+            parsed = urlsplit(origin)
+            if parsed.scheme not in ('http', 'https') or parsed.hostname != host or parsed.hostname not in local:
+                raise HTTPException(403, detail='Competitive sync requires a same-host local origin.')
+        if request.headers.get('content-type', '').split(';')[0].lower() != 'application/json':
+            raise HTTPException(415, detail='JSON required.')
+        raw = bytearray()
+        async for chunk in request.stream():
+            raw.extend(chunk)
+            if len(raw) > 8192:
+                raise HTTPException(413, detail='Competitive sync request too large.')
+        try:
+            body = json.loads(raw)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            raise HTTPException(422, detail='Invalid competitive sync request.') from None
+        if body != {}:
+            raise HTTPException(422, detail='Invalid competitive sync request.')
+
     @app.post('/api/v1/competitive/sync')
-    def competitive_manual_sync():
+    async def competitive_manual_sync(request: HttpRequest):
         from fastapi.responses import JSONResponse
+        await competitive_sync_body(request)
         try:result=app.state.competitive_sync.run()
         except (OSError,sqlite3.Error,ValueError):
             return JSONResponse(status_code=503,content={'status':'failed','message':'Competitive data could not be refreshed. Previous data is still available.'})
@@ -139,8 +167,6 @@ def create_app(database=None, state_database=None, competitive_database=None, fo
     @app.get('/api/v1/agent/status')
     def agent_status():
         return app.state.research_agent.status()
-
-    from starlette.requests import Request as HttpRequest
 
     async def settings_body(request):
         from urllib.parse import urlsplit

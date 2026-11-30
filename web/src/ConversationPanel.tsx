@@ -126,7 +126,7 @@ export function ConversationPanel({open,toggle}:{open:boolean;toggle:()=>void}) 
  return <aside className={`agent-panel research-agent conversation-agent ${open?'':'collapsed'}`} aria-label="PokéLab Agent">
   <button aria-label="Toggle Agent panel" aria-expanded={open} onClick={toggle}>{open?'PokéLab Agent ›':'‹'}</button>
   <div hidden={!open}><h2>Let’s talk Pokémon</h2><p>Explore ideas, compare cards, or talk through a plan.</p>
-   <p className="source-note">Read-only · Completion may use one repair pass · This conversation lasts only in this session.</p>
+   <p className="source-note">Read-only · Completion may use one repair pass · Chat context lasts only for this session. A plaintext transcript is saved on disk and remains there until you delete it.</p>
    <button disabled={pending} onClick={()=>{session.current=undefined;setTurns([]);setQuestion('');setError('')}}>New conversation</button>
    {selected&&<div className="research-context">{selected.name} · {selected.printing} · {selected.variant}<button onClick={()=>select(null)}>Clear selected card</button></div>}
    {deck?.data&&<label className="research-deck-option"><input type="checkbox" checked={includeDeck} onChange={e=>setIncludeDeck(e.target.checked)}/>Use active deck: {deck.data.deck.name} · revision {deck.data.revision}</label>}

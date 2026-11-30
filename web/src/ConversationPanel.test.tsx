@@ -66,6 +66,7 @@ test('export-only Basic Energy substitution is disclosed beside Copied',async()=
 test('default conversational UI needs no deck or taxonomy and sends one explicit call',async()=>{
  const {calls,agent}=setup()
  expect(agent.queryByLabelText('Research area')).toBeNull()
+ expect(agent.getByText(/Chat context lasts only for this session.*plaintext transcript is saved on disk.*until you delete it/)).toBeVisible()
  await ask();await agent.findByRole('article',{name:'Agent answer'})
  expect(calls).toHaveLength(1);expect(calls[0]).toMatchObject({scope:'conversation',include_deck:false})
  expect(agent.queryByRole('region',{name:'Sources and card facts'})).toBeNull()

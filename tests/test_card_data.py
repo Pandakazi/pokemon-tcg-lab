@@ -1,6 +1,7 @@
 """Deterministic TCGdex HTTP fixtures; no live network needed for the suite."""
 import copy
 import json
+import os
 import sqlite3
 from contextlib import closing
 
@@ -59,14 +60,20 @@ def transport(records, calls, *, fail=None, conditional=False):
 
 def sync(db, records, **kwargs):
     calls = []
+    progress = kwargs.pop("progress", lambda _: None)
     with httpx.Client(transport=transport(records, calls)) as client:
-        report = synchronize(db, client=client, progress=lambda _: None, **kwargs)
+        report = synchronize(db, client=client, progress=progress, **kwargs)
     return report, calls
 
 
 def test_initial_sync_roundtrip_and_no_images_downloaded(db):
-    report, calls = sync(db, [card(), card("base1-58", "Pikachu")])
+    running_reports = []
+    report, calls = sync(db, [card(), card("base1-58", "Pikachu")],
+                         progress=lambda message: running_reports.append(db.metadata("last_sync"))
+                         if message.startswith("TCGdex catalog:") else None)
     assert report["status"] == "complete" and report["catalog"] == 2
+    assert running_reports[0]["pid"] == os.getpid() and running_reports[0]["sync_id"]
+    assert "pid" not in db.metadata("last_sync") and "sync_id" not in db.metadata("last_sync")
     assert all(r.url.host == "api.tcgdex.net" for r in calls)
     with closing(db.connect()) as sql:
         raw = json.loads(sql.execute("SELECT raw FROM cards WHERE id='sm2-59'").fetchone()[0])
@@ -239,6 +246,138 @@ def test_sync_lock_releases_after_process_or_context(db):
     finally:
         lock.close()
     assert sync(db, [card()])[0]["status"] == "complete"
+
+
+def test_retry_marks_abandoned_sync_interrupted_before_catalog_failure_without_changing_cards(db):
+    db.put(card())
+    original_card = db.get("sm2-59")
+    stale = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00", "updated": 12}
+    db.metadata("last_sync", stale)
+    calls = []
+    with httpx.Client(transport=httpx.MockTransport(lambda req: calls.append(req) or httpx.Response(200, json=[]))) as client:
+        with pytest.raises(SyncError, match="catalog"):
+            synchronize(db, client=client, progress=lambda _: None)
+
+    recovered = db.metadata("last_sync")
+    assert recovered["status"] == "interrupted"
+    assert recovered["started_at"] == stale["started_at"] and recovered["updated"] == 12
+    assert recovered["recovered_at"]
+    assert db.get("sm2-59") == original_card
+    assert len(calls) == 1
+
+
+def test_live_sync_lock_rejects_retry_without_changing_stale_metadata(db):
+    stale = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00", "updated": 12}
+    db.metadata("last_sync", stale)
+    calls = []
+    lock = sqlite3.connect(str(db.path) + ".sync-lock.sqlite3")
+    try:
+        lock.execute("BEGIN IMMEDIATE")
+        with httpx.Client(transport=httpx.MockTransport(lambda req: calls.append(req) or httpx.Response(200, json=[]))) as client:
+            with pytest.raises(SyncError, match="already running"):
+                synchronize(db, client=client, progress=lambda _: None)
+    finally:
+        lock.close()
+
+    assert db.metadata("last_sync") == stale
+    assert calls == []
+
+
+def test_status_preserves_running_sync_for_live_pid_without_persisting(db, monkeypatch):
+    running = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00",
+               "pid": os.getpid(), "sync_id": "first"}
+    db.metadata("last_sync", running)
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", lambda pid: True)
+
+    assert db.status()["last_sync"] == running
+    assert db.metadata("last_sync") == running
+
+
+def test_status_projects_dead_sync_as_interrupted_without_persisting_or_changing_cards(db, monkeypatch):
+    db.put(card())
+    original_card = db.get("sm2-59")
+    running = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00",
+               "pid": 87654321, "sync_id": "first"}
+    db.metadata("last_sync", running)
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", lambda pid: False)
+
+    projected = db.status()["last_sync"]
+
+    assert projected["status"] == "interrupted"
+    assert projected["started_at"] == running["started_at"]
+    assert projected["detected_at"]
+    assert db.metadata("last_sync") == running
+    assert db.get("sm2-59") == original_card
+
+
+def test_search_projects_dead_sync_as_interrupted_without_persisting_or_changing_cards(db, monkeypatch):
+    db.put(card())
+    original_card = db.get("sm2-59")
+    running = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00",
+               "pid": 87654321, "sync_id": "dead"}
+    db.metadata("last_sync", running)
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", lambda pid: False)
+
+    assert db.search("Dhelmise")["sync"]["status"] == "interrupted"
+    assert db.metadata("last_sync") == running
+    assert db.get("sm2-59") == original_card
+
+
+def test_status_rereads_report_before_projecting_interrupted(db, monkeypatch):
+    running = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00",
+               "pid": 87654321, "sync_id": "first"}
+    complete = {"status": "complete", "started_at": running["started_at"], "finished_at": "2026-11-29T12:01:00+00:00"}
+    db.metadata("last_sync", running)
+
+    def finish_before_projection(pid):
+        db.metadata("last_sync", complete)
+        return False
+
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", finish_before_projection)
+
+    assert db.status()["last_sync"] == complete
+
+
+def test_status_does_not_project_a_new_sync_with_reused_pid_and_started_at(db, monkeypatch):
+    started_at = "2026-11-29T12:00:00+00:00"
+    old = {"status": "running", "started_at": started_at, "pid": 87654321, "sync_id": "old"}
+    current = {"status": "running", "started_at": started_at, "pid": 87654321, "sync_id": "current"}
+    db.metadata("last_sync", old)
+
+    def replace_with_current_sync(pid):
+        db.metadata("last_sync", current)
+        return False
+
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", replace_with_current_sync)
+
+    assert db.status()["last_sync"] == current
+
+
+def test_status_uses_started_at_for_pid_only_legacy_report(db, monkeypatch):
+    legacy = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00", "pid": 87654321}
+    db.metadata("last_sync", legacy)
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", lambda pid: False)
+
+    assert db.status()["last_sync"]["status"] == "interrupted"
+
+
+def test_status_keeps_legacy_report_without_pid_running(db, monkeypatch):
+    legacy = {"status": "running", "started_at": "2026-11-29T12:00:00+00:00"}
+    db.metadata("last_sync", legacy)
+    monkeypatch.setattr("tcg_lab.card_db._process_is_alive", lambda pid: None)
+
+    assert db.status()["last_sync"] == legacy
+    assert db.metadata("last_sync") == legacy
+
+
+def test_retry_ignores_non_object_last_sync_metadata(db):
+    legacy = ["unexpected", "metadata"]
+    db.metadata("last_sync", legacy)
+    with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=[]))) as client:
+        with pytest.raises(SyncError, match="catalog"):
+            synchronize(db, client=client, progress=lambda _: None)
+
+    assert db.metadata("last_sync") == legacy
 
 
 def test_snapshot_filters_reuse_local_semantics():

@@ -131,7 +131,7 @@ def live_gate(selection):
     return None
 
 
-def complete(selection, system, user, *, transport=None, max_output=1200, response_schema=None):
+def _complete(selection, system, user, *, transport=None, max_output=1200, response_schema=None):
     """Mocks must be httpx.MockTransport. All real sockets require the live gate."""
     selection=Selection.model_validate(selection.model_dump())
     fake=isinstance(transport,httpx.MockTransport)
@@ -274,3 +274,15 @@ def complete(selection, system, user, *, transport=None, max_output=1200, respon
         return failed('transport_or_response_error').model_copy(update={'diagnostics':diagnostics})
     finally:
         logging.disable(previous)
+
+def complete(selection, system, user, *, transport=None, max_output=1200, response_schema=None):
+    """Run provider transport and capture safe output only during Agent conversations."""
+    response = _complete(selection, system, user, transport=transport,
+        max_output=max_output, response_schema=response_schema)
+    try:
+        from .conversation_logger import record_provider_call
+        record_provider_call(selection, response)
+    except Exception:
+        # A diagnostic log must never interfere with provider handling.
+        pass
+    return response
