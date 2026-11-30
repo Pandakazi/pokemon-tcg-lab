@@ -9,6 +9,7 @@ from pathlib import Path
 import sqlite3
 import sys
 import time
+import uuid
 from urllib.parse import quote
 
 from dotenv import load_dotenv
@@ -56,13 +57,23 @@ def synchronize(cards, *, client=None, workers=4, max_age_days=7, refresh=False,
         except sqlite3.OperationalError as exc:
             raise SyncError("Another card sync is already running; wait for it to finish.") from exc
         try:
+            previous = cards.metadata("last_sync")
+            if isinstance(previous, dict) and previous.get("status") == "running":
+                previous.update(status="interrupted", recovered_at=utcnow())
+                previous.pop("pid", None)
+                previous.pop("sync_id", None)
+                cards.metadata("last_sync", previous)
             if client is None:
                 with httpx.Client(timeout=30, follow_redirects=False, limits=httpx.Limits(max_connections=workers),
                                   headers={"User-Agent": "pokemon-tcg-lab/1 card-sync"}) as http:
                     return _sync(cards, http, workers, max_age_days, refresh, progress)
             return _sync(cards, client, workers, max_age_days, refresh, progress)
         except KeyboardInterrupt:
-            report = cards.metadata("last_sync") or {}
+            report = cards.metadata("last_sync")
+            if not isinstance(report, dict):
+                report = {}
+            report.pop("pid", None)
+            report.pop("sync_id", None)
             report.update(status="interrupted", interrupted_at=utcnow())
             cards.metadata("last_sync", report)
             raise
@@ -86,7 +97,8 @@ def _sync(cards, client, workers, max_age_days, refresh, progress):
         cards.metadata("last_attempt", {"status": "failed", "started_at": started})
         raise SyncError("Could not read the TCGdex catalog. Existing database is unchanged; retry sync when online.") from exc
     previous = cards.cached()
-    report = {"status": "running", "started_at": started, "catalog": len(ids),
+    report = {"status": "running", "started_at": started, "pid": os.getpid(),
+              "sync_id": uuid.uuid4().hex, "catalog": len(ids),
               "updated": 0, "unchanged": 0, "skipped": 0, "failed": 0, "missing": 0}
     cards.metadata("last_sync", report)
     progress(f"TCGdex catalog: {len(ids)} printings. Fetching set metadata (no images)...")
@@ -159,6 +171,8 @@ def _sync(cards, client, workers, max_age_days, refresh, progress):
     report["retained_unlisted"] = len(present.keys() - set(ids))
     report["finished_at"] = utcnow()
     report["status"] = "complete" if report["failed"] == 0 and report["missing"] == 0 else "partial"
+    report.pop("pid", None)
+    report.pop("sync_id", None)
     cards.metadata("last_sync", report)
     if report["status"] == "complete":
         cards.metadata("last_complete_sync", report["finished_at"])

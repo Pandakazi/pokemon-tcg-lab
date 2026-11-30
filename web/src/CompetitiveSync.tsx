@@ -19,7 +19,7 @@ export function CompetitiveSync() {
  const sync=async()=>{
   if(flight.current||!state||remaining||state.status==='running')return
   flight.current=true;setPending(true);setError('');setManualFailure(false)
-  try{const r=await fetch('/api/v1/competitive/sync',{method:'POST'}),s:SyncState=await r.json()
+  try{const r=await fetch('/api/v1/competitive/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),s:SyncState=await r.json()
    if(!r.ok&&r.status!==409)throw new Error()
    if(alive.current){setState(s);setNow(Date.now())}
   }catch{if(alive.current){setManualFailure(true);setError('Competitive data couldn’t be refreshed. Your previous data is still available.')}}

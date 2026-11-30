@@ -1,9 +1,13 @@
 import { act, fireEvent, render, screen, cleanup } from '@testing-library/react'
+import {useEffect,useState} from 'react'
 import { MemoryRouter, Routes, Route } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { CardTile } from './CardTile'
 import { CardDetail } from './CardDetail'
 import { CompetitiveProvider, CompetitiveDashboard, UsageTrend, type Research } from './Competitive'
+import { DeckProvider } from './DeckBuilder'
+import { ResearchAgentProvider, useResearchAgent } from './ResearchAgent'
+import { ConversationPanel } from './ConversationPanel'
 import type { Card } from './api'
 
 const card:Card={id:'test-1',name:'Test Card',category:'Trainer',localId:1,set:{id:'test'},legal:{standard:true},legality_provenance:{source:'TCGdex',checked_at:'2026-09-24'},image_url:'/image.webp'}
@@ -77,6 +81,23 @@ test('Card Detail artwork has no competitive hover and still enlarges on click',
  const variations=screen.getByRole('button',{name:'Variations'})
  expect(variations.closest('.detail-art')).toBe(art)
  expect(variations.closest('.competitive-dashboard')).toBeNull()
+})
+
+test('Card Detail Agent actions focus the open conversation input',async()=>{
+ const owned={...card,ownership:{functional_id:'f1',library_id:'l1',variant:'normal',quantity:0,functional_total:0,library_total:0}}
+ vi.stubGlobal('fetch',vi.fn().mockImplementation(async input=>String(input).includes('/agent/status')
+  ?{ok:true,json:async()=>({available:true,provider:'fixture',model:'offline'})}
+  :{ok:true,json:async()=>({card:owned,source:'TCGdex',checked_at:'today',fetched_at:'today'})}))
+ const Workspace=()=>{
+  const [open,setOpen]=useState(false),agent=useResearchAgent()
+  useEffect(()=>{if(agent.selected)setOpen(true)},[agent.selected])
+  return <><Routes><Route path="/cards/:printingId" element={<CardDetail/>}/></Routes><ConversationPanel open={open} toggle={()=>setOpen(value=>!value)}/></>
+ }
+ render(<MemoryRouter initialEntries={['/cards/test-1']}><CompetitiveProvider><DeckProvider><ResearchAgentProvider>
+  <Workspace/>
+ </ResearchAgentProvider></DeckProvider></CompetitiveProvider></MemoryRouter>);await advance(0)
+ fireEvent.click(screen.getByRole('button',{name:'Ask about this card'}));await advance(20)
+ expect(document.activeElement).toBe(document.getElementById('conversation-question'))
 })
 
 test('archetype insufficient sample uses singular and plural; 15 reports prevalence',async()=>{

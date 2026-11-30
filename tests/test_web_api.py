@@ -1,11 +1,58 @@
 from contextlib import closing
 import sqlite3
+from unittest.mock import Mock
+from urllib.parse import urlsplit
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pokelab.api import create_app
 from tcg_lab.card_db import SQLiteCards
 from test_card_data import card, set_record
+
+
+def asgi_post(app, url, *, headers=None, body=b''):
+    """Invoke the registered async endpoint without starting a Windows event loop."""
+    from fastapi import HTTPException
+    from starlette.requests import Request
+
+    parsed = urlsplit(url)
+    path = parsed.path or '/'
+    host = parsed.hostname or 'localhost'
+    port = parsed.port or (443 if parsed.scheme == 'https' else 80)
+    request_headers = [(b'host', host.encode('ascii'))]
+    request_headers.extend((name.lower().encode('ascii'), value.encode('latin-1'))
+        for name, value in (headers or {}).items())
+    if not any(name == b'content-length' for name, _ in request_headers):
+        request_headers.append((b'content-length', str(len(body)).encode('ascii')))
+    scope = {
+        'type': 'http', 'asgi': {'version': '3.0'}, 'http_version': '1.1',
+        'method': 'POST', 'scheme': parsed.scheme or 'http', 'path': path,
+        'raw_path': path.encode('ascii'), 'query_string': parsed.query.encode('ascii'),
+        'root_path': '', 'headers': request_headers,
+        'client': ('127.0.0.1', 12345), 'server': (host, port),
+    }
+    request_events = [{'type': 'http.request', 'body': body, 'more_body': False}]
+    async def receive():
+        if request_events:
+            return request_events.pop(0)
+        return {'type': 'http.disconnect'}
+
+    route = next(route for route in app.routes
+        if getattr(route, 'path', None) == path and 'POST' in getattr(route, 'methods', ()))
+    request = Request(scope, receive)
+    coroutine = route.endpoint(request)
+    try:
+        coroutine.send(None)
+    except StopIteration as completed:
+        response = completed.value
+    except HTTPException as error:
+        return httpx.Response(error.status_code, json={'detail': error.detail},
+            request=httpx.Request('POST', url))
+    else:
+        coroutine.close()
+        raise AssertionError('Competitive sync endpoint unexpectedly yielded to an event loop')
+    return httpx.Response(response.status_code, headers=dict(response.headers),
+        content=response.body, request=httpx.Request('POST', url))
 
 
 @pytest.fixture
@@ -42,6 +89,37 @@ def test_status_pagination_contract_and_no_upstream(cache, monkeypatch):
         assert record['legality_provenance']['checked_at']
         assert not {'image', 'image_url', 'attacks', 'abilities', 'pricing'} & record.keys()
     assert cache.path.read_bytes() == before
+
+
+@pytest.mark.parametrize(('url','headers','body','status_code'), [
+    ('http://remote.example/api/v1/competitive/sync', {'content-type':'application/json'}, b'{}', 403),
+    ('http://localhost/api/v1/competitive/sync', {'content-type':'application/json','origin':'https://evil.example'}, b'{}', 403),
+    ('http://localhost/api/v1/competitive/sync', {'content-type':'application/json','sec-fetch-site':'cross-site'}, b'{}', 403),
+    ('http://localhost/api/v1/competitive/sync', {'origin':'http://localhost'}, b'{}', 415),
+    ('http://localhost/api/v1/competitive/sync', {'content-type':'application/json'}, b'{', 422),
+    ('http://localhost/api/v1/competitive/sync', {'content-type':'application/json'}, b'{"unexpected":true}', 422),
+    ('http://localhost/api/v1/competitive/sync', {'content-type':'application/json'}, b' '*8193, 413),
+])
+def test_competitive_sync_rejects_invalid_requests_before_run(cache, url, headers, body, status_code):
+    app = create_app(cache.path)
+    app.state.competitive_sync.run = Mock(side_effect=AssertionError('sync must not run'))
+    response = asgi_post(app, url, headers=headers, body=body)
+    assert response.status_code == status_code
+    app.state.competitive_sync.run.assert_not_called()
+
+
+def test_competitive_sync_accepts_local_json_request(cache):
+    app = create_app(cache.path)
+    result = {'status':'complete','source':'limitless-main'}
+    app.state.competitive_sync.run = Mock(return_value=result)
+    response = asgi_post(app,
+        'http://localhost/api/v1/competitive/sync',
+        headers={'content-type':'application/json','origin':'http://localhost'},
+        body=b'{}',
+    )
+    assert response.status_code == 200
+    assert response.json() == result
+    app.state.competitive_sync.run.assert_called_once_with()
 
 
 @pytest.mark.parametrize('params', ['page=0', 'page=10001', 'page=x', 'page_size=0', 'page_size=51', 'include_image=bad'])

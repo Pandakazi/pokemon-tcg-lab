@@ -70,6 +70,36 @@ def test_followup_refreshes_referents_and_does_not_need_new_query(sources):
     assert len(calls)==2
 
 
+def test_service_logger_appends_provider_and_final_results_for_two_turns(sources, tmp_path, monkeypatch):
+    log_directory = tmp_path / 'conversation-logs'
+    monkeypatch.setenv('POKELAB_CONVERSATION_LOG_DIR', str(log_directory))
+
+    turn_count = 0
+    def answer_for_turn(value):
+        nonlocal turn_count
+        turn_count += 1
+        label = 'first' if turn_count == 1 else 'second'
+        return {**value, 'paragraphs': [dict(text=f'Provider response {label}; final answer {label}.', evidence=[])]}
+
+    svc, calls = service(sources, transform=answer_for_turn)
+    first = svc.run(request('What cards can move damage counters?'))
+    assert first['status'] == 'answered', first
+    second = svc.run(request('Which of those looks easiest to build around?',
+        conversation_id=first['conversation_id']))
+    assert second['status'] == 'answered', second
+
+    transcript_path = log_directory / f"{first['conversation_id']}.txt"
+    transcript = transcript_path.read_text(encoding='utf-8')
+    assert second['conversation_id'] == first['conversation_id']
+    assert len(calls) == 2
+    assert transcript.count('=== Turn ') == 2
+    assert transcript.count('Raw model response:') == 2
+    assert transcript.count('Pok\u00e9Lab result:') == 2
+    assert 'Provider response first; final answer first.' in transcript
+    assert 'Provider response second; final answer second.' in transcript
+    assert transcript.count('"status": "answered"') == 2
+
+
 def test_concept_coaching_audit_proof_continuity(sources):
     svc,calls=service(sources);key=None
     questions=['Build me a weird Pikachu damage-manipulation deck.',
